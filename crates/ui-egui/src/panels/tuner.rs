@@ -168,7 +168,7 @@ fn fallback_notice(app: &SoundApp) -> Option<String> {
 
 /// `ui.tuner {input?, reference?}`: chooses the input channel, from 1, and what A4 is, in Hz, if given. Returns
 /// `{open, status, input, reference, note, name, cents, hz, notice}`, what the open window shows. `status` is "closed",
-/// "no input", "waiting" (for the output device, before the input can open), "hidden" (SoundCraft's window is hidden or
+/// "no input", "waiting" (for the output device, before the input can open), "hidden" (MOGA Sonido's window is hidden or
 /// minimised, and nothing is listened to until it shows), "listening" or "heard". `note` is a MIDI number; it, the name,
 /// the cents and the frequency are null unless a note is heard. `notice` is null unless another input than the expected
 /// one is listened to, which it then says.

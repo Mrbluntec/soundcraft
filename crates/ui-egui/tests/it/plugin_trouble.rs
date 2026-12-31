@@ -98,7 +98,7 @@ fn an_opened_session_names_a_plugin_that_refuses_its_saved_settings() {
     assert_said(&h, "Opened refusing. Fixture Gain on Vox didn't accept its saved settings and plays with its defaults.");
 }
 
-/// The plugin loads, but has more ports than SoundCraft offers, so it isn't started.
+/// The plugin loads, but has more ports than MOGA Sonido offers, so it isn't started.
 #[test]
 fn an_opened_session_names_a_plugin_that_does_not_start() {
     let h = opened("inert", &[("Vox", Insert::new("clap:org.soundcraft.test.wide65ports"))]);

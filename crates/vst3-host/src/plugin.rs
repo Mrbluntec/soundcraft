@@ -105,7 +105,7 @@ fn program_value(program: u8, steps: i32) -> Option<f64> {
     (i32::from(program) <= steps).then(|| f64::from(program) / f64::from(steps))
 }
 
-/// How a SoundCraft parameter value maps to the VST3 normalized value.
+/// How a MOGA Sonido parameter value maps to the VST3 normalized value.
 #[derive(Debug, Clone, Copy, PartialEq)]
 enum Mapping {
     /// Toggle/choice index `0..=steps` ↔ `index / steps`.
@@ -855,7 +855,7 @@ impl Plugin for Vst3Plugin {
         let i = self.info.params.iter().position(|p| p.id == id)?;
         let pi = self.info.params.get(i)?;
         // Identity-mapped parameters are the ones whose real units exist only in the plugin's
-        // text. Other mappings already have accurate SoundCraft ranges and formatting.
+        // text. Other mappings already have accurate MOGA Sonido ranges and formatting.
         if !matches!(self.maps.get(i)?, Mapping::Plain) || pi.min != 0.0 || pi.max != 1.0 {
             return None;
         }
@@ -1157,7 +1157,7 @@ struct Vst3Editor {
     window: bool,
     host: ComWrapper<HostContext>,
     info: &'static PluginInfo,
-    /// Position of each SoundCraft param id in `info.params` (looked up once per row and frame).
+    /// Position of each MOGA Sonido param id in `info.params` (looked up once per row and frame).
     index: HashMap<&'static str, usize>,
     /// The plugin's own unit label of each param (same order as `ids`).
     units: Vec<String>,

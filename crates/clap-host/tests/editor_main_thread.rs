@@ -66,7 +66,7 @@ fn main() {
     assert!(logged("track name: Tom"), "the name without the NUL");
     assert!(logged("title: Tom — Fixture Gain"), "the title without the NUL");
     // The fixture "edits" the gain in its GUI; the edit arrives as an output event of the next
-    // block and is reported (in SoundCraft units) by idle.
+    // block and is reported (in MOGA Sonido units) by idle.
     let io = block(&mut p);
     assert!((io[0][10] - 0.25).abs() < 1e-6, "{}", io[0][10]);
     // Only the main thread drives the editor, on every platform (#901). Another thread, named or

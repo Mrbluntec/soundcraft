@@ -3765,7 +3765,7 @@ fn a_compressor_keeps_its_gain_while_the_interface_monitors() {
     assert!(back > 0.0 && back < held * 1.1, "{back} on the way back, {held} before");
 }
 
-/// A fader or send turned down while the interface monitors is down when SoundCraft plays the input again: the
+/// A fader or send turned down while the interface monitors is down when MOGA Sonido plays the input again: the
 /// first block does not come from the old level.
 #[test]
 fn a_fader_moved_while_the_interface_monitors_does_not_start_from_its_old_level() {
@@ -3860,7 +3860,7 @@ fn low_latency_monitoring_blocks_the_live_software_copy_and_sends() {
     assert!((eng.busses[&bus].buf[0][100] - with_send).abs() < 1e-6);
 }
 
-/// In a punch the interface plays only what the punch covers: SoundCraft drops its own late copy there, to the
+/// In a punch the interface plays only what the punch covers: MOGA Sonido drops its own late copy there, to the
 /// sample, and the clips around it stay.
 #[test]
 fn low_latency_monitoring_leaves_only_the_punch_to_the_interface() {

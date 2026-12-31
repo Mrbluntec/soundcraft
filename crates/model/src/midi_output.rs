@@ -5,7 +5,7 @@ use crate::{EditState, TrackId};
 /// Edit flags `midi.out.<track id>=<channel>:<device>` hold each track's MIDI output.
 const PREFIX: &str = "midi.out.";
 
-/// Where a MIDI or instrument track plays its clips outside SoundCraft: one output port and one
+/// Where a MIDI or instrument track plays its clips outside MOGA Sonido: one output port and one
 /// channel. Every event of the track goes out on that channel, whatever channel it was recorded
 /// on. A track without one sends no MIDI to external gear.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]

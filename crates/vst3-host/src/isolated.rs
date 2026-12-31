@@ -759,13 +759,13 @@ fn outcome_of_try(config: &'static Config, desc: &Vst3Descriptor) -> Result<Outc
 
 /// What is kept on disk of an earlier try of `desc`, whose file is `now`.
 fn kept_try(config: &Config, desc: &Vst3Descriptor, now: Option<Stamp>) -> Option<Outcome> {
-    // A crash can be SoundCraft's doing, so another build tries again.
+    // A crash can be MOGA Sonido's doing, so another build tries again.
     let holds = |t: &Try| matches!(t.outcome, Outcome::Found(_)) || t.version == this_build(config);
     let same = |t: &Try| t.id == desc.id && t.path.0 == desc.path && Some(t.stamp) == now && holds(t);
     read_tries(&tries_file(config.cache.as_deref()?)).into_iter().find(same).map(|t| t.outcome)
 }
 
-/// Tells this build of SoundCraft from the others. Nightly builds share a version, so the app's own file counts too.
+/// Tells this build of MOGA Sonido from the others. Nightly builds share a version, so the app's own file counts too.
 fn this_build(config: &Config) -> String {
     let file = stamp(&config.exe).map(|s| format!(" {}-{}", s.size, s.modified_ns)).unwrap_or_default();
     format!("{}{file}", env!("CARGO_PKG_VERSION"))
@@ -812,7 +812,7 @@ struct Try {
     id: String,
     path: NativePath,
     stamp: Stamp,
-    /// The SoundCraft version that tried it.
+    /// The MOGA Sonido version that tried it.
     version: String,
     outcome: Outcome,
 }

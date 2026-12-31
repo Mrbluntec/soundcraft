@@ -1,13 +1,13 @@
 //! Agents in the open window: the shared agent link lets agents into this window.
 //!
 //! Who lets them in: with the suite's `AI-MCP` flag the ArtCraft Launcher's switch; without it
-//! SoundCraft's own consent, *Let AI agents use this window* on the AI Agents page of Preferences (saved as
+//! MOGA Sonido's own consent, *Let AI agents use this window* on the AI Agents page of Preferences (saved as
 //! `connectAgents` beside the agent settings, off by default). The switch, the control
 //! server, its token and the connection file `soundcraft-cli mcp` finds the window by are the
-//! framework's (`craft_automation::agents::AgentSwitch` and `AgentLink`). SoundCraft supplies its
+//! framework's (`craft_automation::agents::AgentSwitch` and `AgentLink`). MOGA Sonido supplies its
 //! agent settings (saved by the desktop app, [`SETTINGS_COMMAND`]), runs the requests that arrive
 //! through its own control methods ([`crate::control`]), and keeps them inside the agent folders:
-//! the folders set on the AI Agents page of Preferences, or `Documents/ArtCraft/Agents/SoundCraft`
+//! the folders set on the AI Agents page of Preferences, or `Documents/ArtCraft/Agents/MOGA Sonido`
 //! for an empty one ([`AgentScope`], made by the desktop app with the same folder checks a
 //! headless agent session runs under).
 
@@ -39,7 +39,7 @@ pub struct Agents {
     /// The status shown while the launch options manage the control channel.
     launch: AgentLinkStatus,
     switch: AgentSwitch,
-    /// SoundCraft's own consent (`connectAgents`), which counts only without the `AI-MCP` flag.
+    /// MOGA Sonido's own consent (`connectAgents`), which counts only without the `AI-MCP` flag.
     connect_agents: bool,
     settings: AgentSettings,
     save: SaveFn,
@@ -53,7 +53,7 @@ pub struct Agents {
 impl Agents {
     /// The link for the window, keeping its token and connection file in `settings_dir`, naming
     /// `app` (the version string) in the connection file, following `switch` (with the `AI-MCP`
-    /// flag) or SoundCraft's own saved consent `connect_agents` (without it) with the saved
+    /// flag) or MOGA Sonido's own saved consent `connect_agents` (without it) with the saved
     /// `settings`; `save` stores them when the AI Agents page changes them, `scope_for` makes what
     /// agent requests may do with the agent folders.
     pub fn new(
@@ -75,7 +75,7 @@ impl Agents {
             scope_for,
             channel: None,
             scope: None,
-            default_folder: craft_control::agents::default_folder("SoundCraft"),
+            default_folder: craft_control::agents::default_folder("MOGA Sonido"),
         }
     }
 
@@ -99,7 +99,7 @@ impl Agents {
         &self.settings
     }
 
-    /// SoundCraft's own saved consent (*Let AI agents use this window*), which counts only without the `AI-MCP`
+    /// MOGA Sonido's own saved consent (*Let AI agents use this window*), which counts only without the `AI-MCP`
     /// flag.
     pub fn connect_agents(&self) -> bool {
         self.connect_agents
@@ -115,8 +115,8 @@ impl Agents {
         self.switch.mcp_flag()
     }
 
-    /// Whether agents may use SoundCraft now: with the `AI-MCP` flag the launcher's switch,
-    /// without it SoundCraft's own consent (*Let AI agents use this window*).
+    /// Whether agents may use MOGA Sonido now: with the `AI-MCP` flag the launcher's switch,
+    /// without it MOGA Sonido's own consent (*Let AI agents use this window*).
     pub fn allowed(&self) -> bool {
         self.switch.allows(self.connect_agents)
     }
@@ -230,7 +230,7 @@ mod tests {
     fn agents(dir: &Path, switch: AgentSwitch, scope_for: ScopeFn) -> Agents {
         let mut settings = AgentSettings::default();
         settings.control_port = 0;
-        Agents::new(Some(dir.to_path_buf()), "SoundCraft test".into(), switch, false, settings, Box::new(|_, _| Ok(())), scope_for)
+        Agents::new(Some(dir.to_path_buf()), "MOGA Sonido test".into(), switch, false, settings, Box::new(|_, _| Ok(())), scope_for)
             .with_default_folder(Some(dir.join("Agents")))
     }
 

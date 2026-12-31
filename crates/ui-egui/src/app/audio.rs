@@ -389,7 +389,7 @@ impl SoundApp {
             self.stop_play_unasked();
             self.settle_take_tail();
             let said =
-                output_status(recording, self.last_take_kept, playing, &cause, crate::localization::text("SoundCraft reopens it when it is back."));
+                output_status(recording, self.last_take_kept, playing, &cause, crate::localization::text("MOGA Sonido reopens it when it is back."));
             let said = self.with_shown_stop_note(said);
             self.say_audio_problem(said, recording);
             return;
@@ -429,7 +429,7 @@ impl SoundApp {
         let (cause, then) = match trouble {
             OutputTrouble::Bug => (
                 crate::localization::text("the audio engine hit an internal error (see the log)").to_string(),
-                crate::localization::text("Use Reconnect audio device in Setup › Playback Engine, or restart SoundCraft."),
+                crate::localization::text("Use Reconnect audio device in Setup › Playback Engine, or restart MOGA Sonido."),
             ),
             OutputTrouble::Gone => (
                 format!("“{}” {}.", name, crate::localization::text("is unavailable")),
@@ -511,13 +511,13 @@ impl SoundApp {
     /// a Reconnect by hand. The caller stops the transport and lets go of the input.
     fn reopen_after_reset(&mut self, cause: &str, side: ResetSide, recording: bool, playing: bool) -> &'static str {
         if self.reopen_pending.is_some() {
-            return crate::localization::text("SoundCraft reopens it in a moment.");
+            return crate::localization::text("MOGA Sonido reopens it in a moment.");
         }
         let now = std::time::Instant::now();
         if may_reopen(self.auto_reopened, now) {
             self.auto_reopened = Some(now);
             self.reopen_pending = Some(PendingReopen { cause: cause.to_string(), side, recording, playing });
-            crate::localization::text("SoundCraft reopens it in a moment.")
+            crate::localization::text("MOGA Sonido reopens it in a moment.")
         } else {
             crate::localization::text("Use Reconnect audio device in Setup › Playback Engine.")
         }
@@ -569,7 +569,7 @@ impl SoundApp {
             self.end_take_tail();
         }
         // How to get the device back: said after what Stop told about the take when quitting and
-        // opening SoundCraft again, which reopens the devices too, isn't what recovers that take.
+        // opening MOGA Sonido again, which reopens the devices too, isn't what recovers that take.
         let mut reconnect = None;
         let (what, then) = match trouble {
             Trouble::Device(what) => {
@@ -656,7 +656,7 @@ impl SoundApp {
     /// Why a recording stopped, in front of what Stop said about the take it couldn't read back,
     /// which becomes the notice later faults follow. When the take isn't waiting in a saved plan (the
     /// session has no autosave folder, or the autosave couldn't be written), quitting and opening
-    /// SoundCraft again isn't the way back for the device either: `reconnect`, how to get it back,
+    /// MOGA Sonido again isn't the way back for the device either: `reconnect`, how to get it back,
     /// follows then.
     pub(super) fn stopped_with_take_unread(&mut self, cause: &str, reconnect: Option<&str>) -> String {
         // Some causes are whole sentences.
@@ -1050,8 +1050,8 @@ fn reset_reopen_status(pending: &PendingReopen, kept: bool, silent: bool) -> Str
     let PendingReopen { cause, side, recording, playing } = pending;
     let then = match (silent, side) {
         (true, _) => crate::localization::text("Use Reconnect audio device in Setup › Playback Engine."),
-        (false, ResetSide::Output) => crate::localization::text("SoundCraft reopened it."),
-        (false, ResetSide::Input) => crate::localization::text("SoundCraft reopened the device. The input opens again when you record or monitor."),
+        (false, ResetSide::Output) => crate::localization::text("MOGA Sonido reopened it."),
+        (false, ResetSide::Input) => crate::localization::text("MOGA Sonido reopened the device. The input opens again when you record or monitor."),
     };
     match side {
         ResetSide::Output => output_status(*recording, kept, *playing, cause, then),
@@ -1079,9 +1079,9 @@ fn idle_recovery_status(outcome: soundcraft_playback::IdleRecovery, name: &str, 
     let slow = crate::localization::text("stopped providing audio at its configured rate");
     let (cause, then) = match outcome {
         IdleRecovery::None => return None,
-        IdleRecovery::Reopened => (crate::localization::text("is available again"), crate::localization::text("SoundCraft reopened it.")),
-        IdleRecovery::ReopenedSlow => (slow, crate::localization::text("SoundCraft reopened it.")),
-        IdleRecovery::Waiting => (crate::localization::text("is unavailable"), crate::localization::text("SoundCraft reopens it when it is back.")),
+        IdleRecovery::Reopened => (crate::localization::text("is available again"), crate::localization::text("MOGA Sonido reopened it.")),
+        IdleRecovery::ReopenedSlow => (slow, crate::localization::text("MOGA Sonido reopened it.")),
+        IdleRecovery::Waiting => (crate::localization::text("is unavailable"), crate::localization::text("MOGA Sonido reopens it when it is back.")),
         IdleRecovery::GaveUp => (slow, crate::localization::text("Use Reconnect audio device in Setup › Playback Engine.")),
     };
     let (recording, playing) = stopped.unwrap_or((false, false));
@@ -1148,7 +1148,7 @@ pub(crate) fn save_left_audio_out(reply: &serde_json::Value) -> bool {
     reply["warning"].as_str().is_some_and(|why| reply["unread_plugins"].is_null() || why.contains('\n'))
 }
 
-/// An input SoundCraft opened: its audio system, device and rate.
+/// An input MOGA Sonido opened: its audio system, device and rate.
 #[derive(Debug, Clone, PartialEq, Eq)]
 struct OpenInput {
     system: Option<String>,
@@ -1156,7 +1156,7 @@ struct OpenInput {
     rate: u32,
 }
 
-/// What SoundCraft measured about the open input's signal (see `SoundApp::watch_signal`).
+/// What MOGA Sonido measured about the open input's signal (see `SoundApp::watch_signal`).
 #[derive(Debug, Default)]
 pub(crate) struct SignalWatch {
     /// The last input that delivered a signal.
@@ -1367,7 +1367,7 @@ impl SoundApp {
         // macOS delivers silence while it doesn't let the app use the microphone.
         let then = if cfg!(target_os = "macos") {
             let mic = crate::localization::text(
-                "Check that the microphone isn't muted and that SoundCraft may use it (System Settings › Privacy & Security › Microphone).",
+                "Check that the microphone isn't muted and that MOGA Sonido may use it (System Settings › Privacy & Security › Microphone).",
             );
             format!("{mic} {then}")
         } else {
@@ -1716,7 +1716,7 @@ const LOW_LATENCY_MONITORING: &str = "options.low_latency_monitoring";
 /// What Low Latency Monitoring does with the open devices.
 #[derive(Debug)]
 pub(crate) struct LowLatency {
-    /// The interface plays the monitored inputs, and SoundCraft doesn't.
+    /// The interface plays the monitored inputs, and MOGA Sonido doesn't.
     direct: bool,
     output: String,
     input: String,
@@ -1732,18 +1732,18 @@ impl LowLatency {
     fn note(&self) -> String {
         if self.direct {
             crate::localized_format!(
-                "Low Latency Monitoring: SoundCraft no longer plays monitored inputs on “{device}”; only the interface's own monitor mix does. An interface without one plays them nowhere.",
+                "Low Latency Monitoring: MOGA Sonido no longer plays monitored inputs on “{device}”; only the interface's own monitor mix does. An interface without one plays them nowhere.",
                 device = self.input
             )
         } else if self.input == self.output {
             // The output has moved to another device since, or the name stands for more than one interface.
             crate::localized_format!(
-                "Low Latency Monitoring has no effect: it isn't certain that you listen on “{device}” itself, so SoundCraft plays monitored inputs itself.",
+                "Low Latency Monitoring has no effect: it isn't certain that you listen on “{device}” itself, so MOGA Sonido plays monitored inputs itself.",
                 device = self.input
             )
         } else {
             crate::localized_format!(
-                "Low Latency Monitoring has no effect: “{input}” and “{output}” are not known to be one interface, so SoundCraft plays monitored inputs itself.",
+                "Low Latency Monitoring has no effect: “{input}” and “{output}” are not known to be one interface, so MOGA Sonido plays monitored inputs itself.",
                 input = self.input,
                 output = self.output
             )
@@ -1805,7 +1805,7 @@ fn reconnected(stall: Option<Stall>, now: web_time::Instant) -> Option<Stall> {
 
 /// How soon after a Reconnect a stall counts as the same one coming back. Seen on Windows after
 /// sleep and wake (Model 12, WASAPI): the reopened output stopped again within 2 s, twice; only
-/// unplugging and replugging the interface brought it back, and a fresh SoundCraft stalled on it
+/// unplugging and replugging the interface brought it back, and a fresh MOGA Sonido stalled on it
 /// too, so it was the driver's state, which Reconnect cannot reset.
 const STALLED_AGAIN: std::time::Duration = std::time::Duration::from_secs(60);
 
@@ -1985,9 +1985,9 @@ mod reset_tests {
     #[test]
     fn a_reset_reopen_that_found_no_output_says_to_reconnect() {
         // The reopen falls back to the silent clock when no output stream starts: then nothing
-        // plays, and the status line says to reconnect instead of "SoundCraft reopened it.".
+        // plays, and the status line says to reconnect instead of "MOGA Sonido reopened it.".
         let idle = pending(ResetSide::Output, false, false);
-        assert_eq!(reset_reopen_status(&idle, true, false), "Audio output: “Model Mixer ASIO” asked to be reopened. SoundCraft reopened it.");
+        assert_eq!(reset_reopen_status(&idle, true, false), "Audio output: “Model Mixer ASIO” asked to be reopened. MOGA Sonido reopened it.");
         assert_eq!(
             reset_reopen_status(&idle, true, true),
             "Audio output: “Model Mixer ASIO” asked to be reopened. Use Reconnect audio device in Setup › Playback Engine."
@@ -1998,17 +1998,17 @@ mod reset_tests {
     fn a_reset_reopen_keeps_what_it_stopped_and_which_side_asked() {
         assert_eq!(
             reset_reopen_status(&pending(ResetSide::Output, true, true), true, false),
-            "Recording stopped: “Model Mixer ASIO” asked to be reopened. The take is kept up to there. SoundCraft reopened it."
+            "Recording stopped: “Model Mixer ASIO” asked to be reopened. The take is kept up to there. MOGA Sonido reopened it."
         );
         assert_eq!(
             reset_reopen_status(&pending(ResetSide::Output, false, true), true, false),
-            "Playback stopped: “Model Mixer ASIO” asked to be reopened. SoundCraft reopened it."
+            "Playback stopped: “Model Mixer ASIO” asked to be reopened. MOGA Sonido reopened it."
         );
         // An input's reset is not an output problem, and the reopen leaves the input to open with
         // the next record or monitor.
         let input = reset_reopen_status(&pending(ResetSide::Input, false, false), true, false);
         assert!(input.starts_with("Audio input: “Model Mixer ASIO” asked to be reopened."), "{input}");
-        assert!(!input.contains("SoundCraft reopened it."), "{input}");
+        assert!(!input.contains("MOGA Sonido reopened it."), "{input}");
         let take = reset_reopen_status(&pending(ResetSide::Input, true, true), true, false);
         assert!(take.starts_with("Recording stopped: “Model Mixer ASIO” asked to be reopened. The take is kept up to there."), "{take}");
     }
@@ -2016,16 +2016,16 @@ mod reset_tests {
     #[test]
     fn an_idle_recovery_says_whether_the_device_is_back() {
         // A device that goes away while idle (a Model 12 switched to its USB storage mode, or
-        // unplugged) and comes back is reopened by SoundCraft on its own: the status line says
+        // unplugged) and comes back is reopened by MOGA Sonido on its own: the status line says
         // whether it is back instead of keeping the advice to reconnect.
         assert_eq!(idle_recovery_status(IdleRecovery::None, "Model Mixer ASIO", None, true), None, "a quiet frame keeps the status");
         assert_eq!(
             idle_recovery_status(IdleRecovery::Waiting, "Model Mixer ASIO", None, true).as_deref(),
-            Some("Audio output: “Model Mixer ASIO” is unavailable. SoundCraft reopens it when it is back.")
+            Some("Audio output: “Model Mixer ASIO” is unavailable. MOGA Sonido reopens it when it is back.")
         );
         assert_eq!(
             idle_recovery_status(IdleRecovery::Reopened, "Model Mixer ASIO", None, true).as_deref(),
-            Some("Audio output: “Model Mixer ASIO” is available again. SoundCraft reopened it.")
+            Some("Audio output: “Model Mixer ASIO” is available again. MOGA Sonido reopened it.")
         );
         // A driver still slow after the reopens allowed in a row is left to the user.
         assert_eq!(
@@ -2041,11 +2041,11 @@ mod reset_tests {
         // The stream was open the whole time: no “available again”, and a take a clock failure
         // stopped is still said to be kept.
         let quiet = idle_recovery_status(IdleRecovery::ReopenedSlow, "Model Mixer ASIO", None, true).unwrap();
-        assert_eq!(quiet, "Audio output: “Model Mixer ASIO” stopped providing audio at its configured rate. SoundCraft reopened it.");
+        assert_eq!(quiet, "Audio output: “Model Mixer ASIO” stopped providing audio at its configured rate. MOGA Sonido reopened it.");
         let take = idle_recovery_status(IdleRecovery::ReopenedSlow, "Model Mixer ASIO", Some((true, true)), true).unwrap();
         assert_eq!(
             take,
-            "Recording stopped: “Model Mixer ASIO” stopped providing audio at its configured rate. The take is kept up to there. SoundCraft reopened it."
+            "Recording stopped: “Model Mixer ASIO” stopped providing audio at its configured rate. The take is kept up to there. MOGA Sonido reopened it."
         );
         let given_up = idle_recovery_status(IdleRecovery::GaveUp, "Model Mixer ASIO", Some((false, true)), true).unwrap();
         assert!(given_up.starts_with("Playback stopped: “Model Mixer ASIO” stopped providing audio at its configured rate."), "{given_up}");
@@ -2054,7 +2054,7 @@ mod reset_tests {
         let away = idle_recovery_status(IdleRecovery::Waiting, "Model Mixer ASIO", Some((true, true)), true).unwrap();
         assert_eq!(
             away,
-            "Recording stopped: “Model Mixer ASIO” is unavailable. The take is kept up to there. SoundCraft reopens it when it is back."
+            "Recording stopped: “Model Mixer ASIO” is unavailable. The take is kept up to there. MOGA Sonido reopens it when it is back."
         );
         let back = idle_recovery_status(IdleRecovery::Reopened, "Model Mixer ASIO", Some((true, true)), true).unwrap();
         assert!(back.starts_with("Recording stopped: “Model Mixer ASIO” is available again. The take is kept up to there."), "{back}");
@@ -2151,7 +2151,7 @@ mod reset_tests {
         assert!(may_reopen(Some(now), now + AUTO_REOPEN_GAP), "a later reset reopens it again");
     }
 
-    const REOPENS: &str = "SoundCraft reopens it in a moment.";
+    const REOPENS: &str = "MOGA Sonido reopens it in a moment.";
     const LEFT_TO_USER: &str = "Use Reconnect audio device in Setup › Playback Engine.";
     const CAUSE: &str = "“ASIO4ALL v2” asked to be reopened";
 
@@ -2206,12 +2206,12 @@ mod reset_tests {
 
     #[test]
     fn the_cause_and_the_advice_are_separate_sentences() {
-        let (cause, then) = ("“UFX” asked to be reopened", "SoundCraft reopened it.");
-        assert_eq!(output_status(false, true, true, cause, then), "Playback stopped: “UFX” asked to be reopened. SoundCraft reopened it.");
-        assert_eq!(output_status(false, true, false, cause, then), "Audio output: “UFX” asked to be reopened. SoundCraft reopened it.");
+        let (cause, then) = ("“UFX” asked to be reopened", "MOGA Sonido reopened it.");
+        assert_eq!(output_status(false, true, true, cause, then), "Playback stopped: “UFX” asked to be reopened. MOGA Sonido reopened it.");
+        assert_eq!(output_status(false, true, false, cause, then), "Audio output: “UFX” asked to be reopened. MOGA Sonido reopened it.");
         assert_eq!(
             output_status(true, true, true, cause, then),
-            "Recording stopped: “UFX” asked to be reopened. The take is kept up to there. SoundCraft reopened it."
+            "Recording stopped: “UFX” asked to be reopened. The take is kept up to there. MOGA Sonido reopened it."
         );
         assert_eq!(input_status(false, true, "“Mic In” is unavailable", "Reconnect it."), "Audio input: “Mic In” is unavailable. Reconnect it.");
         assert_eq!(
@@ -2752,7 +2752,7 @@ mod signal_tests {
 
     fn silence_status(rate: u32, to: u32) -> String {
         let mic = if cfg!(target_os = "macos") {
-            "Check that the microphone isn't muted and that SoundCraft may use it (System Settings › Privacy & Security › Microphone). "
+            "Check that the microphone isn't muted and that MOGA Sonido may use it (System Settings › Privacy & Security › Microphone). "
         } else {
             ""
         };

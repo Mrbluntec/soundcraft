@@ -1,4 +1,4 @@
-//! Reusable interchange plan -> SoundCraft session. No processes, UI, or filesystem access.
+//! Reusable interchange plan -> MOGA Sonido session. No processes, UI, or filesystem access.
 //! Readers supply rational seconds. Endpoints are rounded independently (nearest, ties away
 //! from zero), so adjacent edits share exactly the same boundary without cumulative drift. The
 //! composition's start is rounded up, so it reads as its own timecode.
@@ -45,7 +45,7 @@ impl Rational {
 fn sample(n: i128, d: i128, round: i128, hz: u32) -> Result<i64> {
     let v = n.checked_mul(hz.into()).and_then(|n| n.checked_add(round)).and_then(|n| n.checked_div(d)).ok_or_else(|| invalid("time overflow"))?;
     if v > i128::from(MAX_POSITION) {
-        return Err(invalid("time exceeds SoundCraft limit"));
+        return Err(invalid("time exceeds MOGA Sonido limit"));
     }
     i64::try_from(v).map_err(|_| invalid("time overflow"))
 }

@@ -3059,7 +3059,7 @@ impl Side {
     }
 
     /// Lets the open editor windows run their timers and paint, in turn: once [`WINDOWS_FOR`] is used
-    /// up, the rest waits for the next call, which goes on after the window served last. SoundCraft
+    /// up, the rest waits for the next call, which goes on after the window served last. MOGA Sonido
     /// answers nothing meanwhile, so many or slow windows must not all run in one UI frame.
     pub(crate) fn service_windows(&mut self) {
         let mut open: Vec<_> = self.editors.iter().filter(|(_, e)| e.is_open()).map(|(&key, _)| key).collect();
@@ -3308,7 +3308,7 @@ impl Side {
         self.forget_stale(&soundcraft_mix::instance_specs(s), false);
     }
 
-    /// Editors can be opened directly, without a SoundCraft plugin window. Closes their UI on
+    /// Editors can be opened directly, without a MOGA Sonido plugin window. Closes their UI on
     /// inactive tracks while retaining the live instance and its stored state.
     fn close_inactive_editors(&mut self, s: &Session) {
         for (&(track, _), editor) in &mut self.editors {

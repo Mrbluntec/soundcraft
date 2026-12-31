@@ -876,7 +876,7 @@ impl Instance {
 
     /// Tells the unit what the `channels` channels of a bus are (mono, stereo), so it doesn't
     /// have to guess (some show the layout in their view). True when the unit took it; false
-    /// when it refused it or SoundCraft has no layout for that many channels. Units that take no
+    /// when it refused it or MOGA Sonido has no layout for that many channels. Units that take no
     /// layout refuse it, which is fine; other refusals are only logged.
     fn set_channel_layout(&self, scope: u32, channels: usize) -> bool {
         let Some(tag) = channel_layout::tag_for(channels) else { return false };
@@ -1575,7 +1575,7 @@ impl StateLink {
         made
     }
 
-    /// Hides the view's window while SoundCraft asks something, or shows it again. Main thread only.
+    /// Hides the view's window while MOGA Sonido asks something, or shows it again. Main thread only.
     pub fn set_aside(&self, aside: bool) {
         if let Some(e) = &self.lock().editor {
             objc2::rc::autoreleasepool(|_| e.set_aside(aside));
@@ -1935,8 +1935,8 @@ mod window {
             self.get().is_some() && unsafe { self.delegate.as_ref() }.is_some_and(|d| !d.ivars().get())
         }
 
-        /// Hides the window while SoundCraft asks something, or shows it again without making it key:
-        /// it floats above SoundCraft's windows, so it would cover the question. While the app is
+        /// Hides the window while MOGA Sonido asks something, or shows it again without making it key:
+        /// it floats above MOGA Sonido's windows, so it would cover the question. While the app is
         /// inactive AppKit hides it anyway, so it comes back once the app is active.
         pub fn set_aside(&self, aside: bool) {
             let (Some(mtm), Some((w, _))) = (MainThreadMarker::new(), self.get()) else { return };

@@ -1,4 +1,4 @@
-//! SoundCraft's settings folder, found the same way by the desktop app and by `soundcraft-cli mcp`:
+//! MOGA Sonido's settings folder, found the same way by the desktop app and by `soundcraft-cli mcp`:
 //! the CLI reads the agent settings and the connection file the app keeps there
 //! ([`crate::agents`]). A validated Nightly profile, which only the app knows about, comes first
 //! in the app (`apps/soundcraft/src/config.rs`); the CLI serves the Stable app.
@@ -59,8 +59,8 @@ pub fn config_dir_with(platform: Platform, env: impl Fn(&str) -> Option<OsString
         }
     }
     match platform {
-        Platform::Mac => env("HOME").map(|h| PathBuf::from(h).join("Library/Application Support/SoundCraft")),
-        Platform::Windows => env("APPDATA").map(|a| PathBuf::from(a).join("SoundCraft")),
+        Platform::Mac => env("HOME").map(|h| PathBuf::from(h).join("Library/Application Support/MOGA Sonido")),
+        Platform::Windows => env("APPDATA").map(|a| PathBuf::from(a).join("MOGA Sonido")),
         Platform::Other => {
             env("XDG_CONFIG_HOME").map(PathBuf::from).or_else(|| env("HOME").map(|h| PathBuf::from(h).join(".config"))).map(|c| c.join("soundcraft"))
         }

@@ -85,7 +85,7 @@ fn shown(h: &Harness<'_, SoundApp>, label: &str) -> bool {
 }
 
 /// The menu titles, in bar order.
-const TITLES: &[&str] = &["SoundCraft", "File", "Edit", "View", "Track", "Clip", "Event", "AudioSuite", "Options", "Setup", "Window"];
+const TITLES: &[&str] = &["MOGA Sonido", "File", "Edit", "View", "Track", "Clip", "Event", "AudioSuite", "Options", "Setup", "Window"];
 
 fn focused_title(h: &Harness<'_, SoundApp>) -> Option<&'static str> {
     TITLES.iter().copied().find(|t| h.query_by_label(t).is_some_and(|n| n.accesskit_node().is_focused()))
@@ -94,11 +94,11 @@ fn focused_title(h: &Harness<'_, SoundApp>) -> Option<&'static str> {
 #[test]
 fn f10_then_down_opens_the_first_menu() {
     let mut h = harness();
-    assert!(!shown(&h, "About SoundCraft"));
+    assert!(!shown(&h, "About MOGA Sonido"));
     key(&mut h, Key::F10, Modifiers::NONE);
-    assert_eq!(focused_title(&h), Some("SoundCraft"), "F10 puts the focus on the first title");
+    assert_eq!(focused_title(&h), Some("MOGA Sonido"), "F10 puts the focus on the first title");
     key(&mut h, Key::ArrowDown, Modifiers::NONE);
-    assert!(shown(&h, "About SoundCraft"), "Down opens the focused title's menu");
+    assert!(shown(&h, "About MOGA Sonido"), "Down opens the focused title's menu");
 }
 
 #[test]
@@ -115,7 +115,7 @@ fn alt_with_a_letter_opens_that_menu() {
     assert!(shown(&h, "Cut Special"), "Alt+E opens Edit");
 }
 
-/// SoundCraft's own Alt+letter shortcuts come before the bar's access keys: Alt+L is Loop Record, not a menu.
+/// MOGA Sonido's own Alt+letter shortcuts come before the bar's access keys: Alt+L is Loop Record, not a menu.
 #[test]
 fn an_alt_letter_shortcut_still_runs() {
     let mut h = harness();
@@ -126,7 +126,7 @@ fn an_alt_letter_shortcut_still_runs() {
 }
 
 /// An Alt+letter shortcut whose command cannot run now (Alt+T Transpose, with nothing selected) is still its shortcut's
-/// key: it goes to SoundCraft, not to the bar as the access key of the Track menu.
+/// key: it goes to MOGA Sonido, not to the bar as the access key of the Track menu.
 #[test]
 fn an_alt_letter_shortcut_that_cannot_run_does_not_open_a_menu() {
     let mut h = harness();
@@ -191,7 +191,7 @@ fn rows_expose_role_name_and_state() {
     key(&mut h, Key::E, Modifiers::ALT);
     // The row names the step ("Undo New Track"); "Undo History" is another row.
     let undo = h.get_by(|n| n.label().is_some_and(|l| l.starts_with("Undo ") && l != "Undo History"));
-    assert!(!undo.accesskit_node().is_disabled(), "with a step to undo, Undo is enabled: SoundCraft gives the runtime its state");
+    assert!(!undo.accesskit_node().is_disabled(), "with a step to undo, Undo is enabled: MOGA Sonido gives the runtime its state");
 }
 
 #[test]

@@ -201,7 +201,7 @@ fn canvas_placement(node: &Node<Panel>) -> Option<Result<(), &'static str>> {
     }
 }
 
-/// Check a workspace against craft-behavior's rules and SoundCraft's own: saved settings cannot
+/// Check a workspace against craft-behavior's rules and MOGA Sonido's own: saved settings cannot
 /// float, hide, collapse or share the protected document view.
 pub fn validate(workspace: &Workspace) -> Result<(), String> {
     workspace.validate().map_err(|error| error.to_string())?;
@@ -475,7 +475,7 @@ impl DockOperation {
 }
 
 /// Run a docking command. A hidden panel that is opened or activated comes back with
-/// [`set_visible`], so it gets SoundCraft's default place when it has no recorded one.
+/// [`set_visible`], so it gets MOGA Sonido's default place when it has no recorded one.
 fn run(workspace: &mut Workspace, command: &DockCommand) -> Result<(), String> {
     let action = match command {
         DockCommand::Operation(DockOperation::Open { panel } | DockOperation::Activate { panel }) if !workspace.layout().contains(panel) => {
@@ -875,7 +875,7 @@ struct DockSpecs {
 impl PanelSpecs<Panel> for DockSpecs {
     fn spec(&self, panel: &Panel) -> PanelSpec {
         let label = Panel::ALL.iter().position(|p| p == panel).and_then(|index| self.labels.get(index)).cloned().unwrap_or_default();
-        // Every panel is SoundCraft's own egui code: the dock runs it with the window's style.
+        // Every panel is MOGA Sonido's own egui code: the dock runs it with the window's style.
         let spec = PanelSpec::new(label).limits(panel_limits(panel)).host_body();
         if *panel == Panel::Canvas { spec.canvas() } else { spec }
     }

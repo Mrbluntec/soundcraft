@@ -1,4 +1,4 @@
-//! Agent control for SoundCraft.
+//! Agent control for MOGA Sonido.
 //!
 //! - [`Backend`]: something that answers control-protocol methods (`engine.execute`,
 //!   `session.inspect`, `ui.*`…). [`Headless`] runs an in-process engine; [`Remote`] talks to a
@@ -7,7 +7,7 @@
 //!   that lets agents in (its own Let AI agents use this window setting, or the ArtCraft Launcher's switch with the suite's
 //!   `AI-MCP` flag), and otherwise uses a [`Headless`] engine.
 //! - [`mcp::Server`]: a Model Context Protocol server over stdio (newline-delimited JSON-RPC 2.0)
-//!   exposing SoundCraft as tools and resources.
+//!   exposing MOGA Sonido as tools and resources.
 //! - [`args`]: the control and automation launch flags and their environment variables, as clap
 //!   types.
 #![deny(clippy::unwrap_used, clippy::expect_used, clippy::panic, clippy::unimplemented, clippy::todo, clippy::unreachable)]
@@ -56,11 +56,11 @@ pub struct Headless {
 }
 
 /// What a `ui.*` method answers headless.
-const NEEDS_APP: &str = "needs the open SoundCraft window: open SoundCraft, let agents in (without the suite's AI-MCP \
+const NEEDS_APP: &str = "needs the open MOGA Sonido window: open MOGA Sonido, let agents in (without the suite's AI-MCP \
 flag, Let AI agents use this window and Allow Agent Control on Settings › AI Agents; with it, the ArtCraft Launcher's \
 Settings › AI agents switch), then run plain `soundcraft-cli mcp`";
 /// The same for plain `mcp`'s headless session, which looked for the window and found none.
-const NO_WINDOW: &str = "needs the open SoundCraft window, and this session has none: open SoundCraft and let agents \
+const NO_WINDOW: &str = "needs the open MOGA Sonido window, and this session has none: open MOGA Sonido and let agents \
 in (without the suite's AI-MCP flag, Let AI agents use this window and Allow Agent Control on Settings › AI Agents; \
 with it, the ArtCraft Launcher's Settings › AI agents switch), then restart the MCP session, or start `soundcraft-cli mcp --when-closed launch`";
 
@@ -172,9 +172,9 @@ pub enum RemoteError {
     /// The host name didn't resolve.
     #[error("{addr}: {source}")]
     Resolve { addr: String, source: io::Error },
-    #[error("cannot reach SoundCraft at {addr}: no addresses found")]
+    #[error("cannot reach MOGA Sonido at {addr}: no addresses found")]
     NoAddress { addr: String },
-    #[error("cannot reach SoundCraft at {addr}: {source}")]
+    #[error("cannot reach MOGA Sonido at {addr}: {source}")]
     Unreachable { addr: String, source: io::Error },
     /// Reading or writing the connection failed.
     #[error(transparent)]
@@ -196,7 +196,7 @@ pub enum RemoteError {
     #[error("the reply does not answer this request (its id is {got}, not {expected})")]
     OutOfStep { expected: u64, got: String },
     /// The request is longer than the agents channel accepts; it wasn't sent.
-    #[error("the request is larger than the {max} bytes the SoundCraft window accepts from agents; nothing was sent: split it into smaller calls")]
+    #[error("the request is larger than the {max} bytes the MOGA Sonido window accepts from agents; nothing was sent: split it into smaller calls")]
     TooLarge { max: usize },
     /// The challenge sign-in failed, or there is no token to sign in with; the request wasn't sent.
     #[error("{0}")]
@@ -443,7 +443,7 @@ fn sign_in_with_any(mut conn: Connection, addr: &str, read_timeout: Duration, to
         }
     }
     let hint = if hint.is_empty() { String::new() } else { format!(". {hint}") };
-    Err(RemoteError::SignIn(format!("{addr} could not prove it holds SoundCraft's token; nothing was sent to it{hint}")))
+    Err(RemoteError::SignIn(format!("{addr} could not prove it holds MOGA Sonido's token; nothing was sent to it{hint}")))
 }
 
 /// The challenge handshake on a fresh agents-channel connection: `auth.challenge` with our nonce,
@@ -466,7 +466,7 @@ fn sign_in(conn: &mut Connection, addr: &str, token: &str) -> Result<bool, Remot
     }
     let proof = security::handshake_proof(token, ProofRole::Client, &client_nonce, &server_nonce).map_err(failed)?;
     handshake_step(conn, security::AUTH_METHOD, json!({"proof": proof}))?
-        .map_err(|e| RemoteError::SignIn(format!("SoundCraft refused the token: {e}")))?;
+        .map_err(|e| RemoteError::SignIn(format!("MOGA Sonido refused the token: {e}")))?;
     Ok(true)
 }
 
@@ -513,9 +513,9 @@ impl Backend for Remote {
     }
     fn describe(&self) -> String {
         if self.token.is_some() {
-            format!("the open SoundCraft window (agents channel at {})", self.addr)
+            format!("the open MOGA Sonido window (agents channel at {})", self.addr)
         } else {
-            format!("SoundCraft app at {}", self.addr)
+            format!("MOGA Sonido app at {}", self.addr)
         }
     }
 }
@@ -596,10 +596,10 @@ mod tests {
     fn headless_window_commands_say_they_need_the_window() {
         let mut h = Headless::new(Engine::default());
         let e = h.call("engine.execute", json!({"command": "window.plugin", "params": {"track": 1, "slot": 0}})).unwrap_err();
-        assert!(e.contains("needs the open SoundCraft window"), "{e}");
+        assert!(e.contains("needs the open MOGA Sonido window"), "{e}");
         // Nothing plays or records here either, so Record doesn't answer as if it had.
         let e = h.call("engine.execute", json!({"command": "transport.record"})).unwrap_err();
-        assert!(e.contains("needs the open SoundCraft window"), "{e}");
+        assert!(e.contains("needs the open MOGA Sonido window"), "{e}");
         // A typo is not a window command: it stays an unknown command.
         let e = h.call("engine.execute", json!({"command": "window.plguin"})).unwrap_err();
         assert!(e.contains("unknown command"), "{e}");
@@ -617,7 +617,7 @@ mod tests {
         let mut h = Headless::new(Engine::default()).with_devices(Box::new(Recorder));
         let mut run = |id: &str| h.call("engine.execute", json!({"command": id, "params": {"seconds": 2}}));
         assert_eq!(run("transport.record"), Ok(json!({"seconds": 2})));
-        assert!(run("transport.toggle").unwrap_err().contains("needs the open SoundCraft window"));
+        assert!(run("transport.toggle").unwrap_err().contains("needs the open MOGA Sonido window"));
         assert!(run("engine.commands").is_ok());
     }
 
@@ -637,7 +637,7 @@ mod tests {
         let wav = wav.to_string_lossy().into_owned();
 
         let mut h = Headless::new(Engine::default()).without_window();
-        assert!(h.call("ui.src_quality", json!({"quality": "best"})).unwrap_err().contains("needs the open SoundCraft window"));
+        assert!(h.call("ui.src_quality", json!({"quality": "best"})).unwrap_err().contains("needs the open MOGA Sonido window"));
         let r = h.call("engine.execute", json!({"command": "setup.src_quality", "params": {"quality": "best"}})).unwrap();
         assert_eq!(r["quality"], "best");
         h.call("engine.execute", json!({"command": "file.import_audio", "params": {"path": wav}})).unwrap();
@@ -664,7 +664,7 @@ mod tests {
         let mut r = Remote::new(&ControlTarget { host: Some("127.0.0.1".into()), port: 1 });
         let e = r.request("session.inspect", json!({})).unwrap_err();
         assert!(matches!(e, RemoteError::Unreachable { .. }), "{e:?}");
-        assert!(e.to_string().starts_with("cannot reach SoundCraft at 127.0.0.1:1: "), "{e}");
+        assert!(e.to_string().starts_with("cannot reach MOGA Sonido at 127.0.0.1:1: "), "{e}");
     }
 
     #[test]

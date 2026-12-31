@@ -1,6 +1,6 @@
 # Session backups and recovery
 
-SoundCraft keeps the last ten replaced session files in the project's `Backups`
+MOGA Sonido keeps the last ten replaced session files in the project's `Backups`
 folder. For unsaved work the desktop autosaver also keeps up to ten distinct
 checkpoints per open recovery folder. At least four slots follow the newest
 edits. During continuous editing, the others keep restore points around one,
@@ -11,9 +11,9 @@ when power fails.
 
 ## After an unexpected exit
 
-1. Restart SoundCraft with the same profile. **Recover Unsaved Work** offers the
+1. Restart MOGA Sonido with the same profile. **Recover Unsaved Work** offers the
    newest usable checkpoint for each abandoned session. **Later** keeps it
-   for another launch. Once another open copy of SoundCraft has recovered or
+   for another launch. Once another open copy of MOGA Sonido has recovered or
    discarded a session, this one stops offering it. A history that stays on
    disk after its recovery is offered again at a later start, until a save
    or **Discard** retires it.
@@ -34,16 +34,16 @@ when power fails.
    or saving an earlier version leaves the newest version available.
 5. If a take was skipped or is still pending, the startup prompt stays
    available. Save your partial recovery, reconnect any offline Media
-   Folder and restart SoundCraft. Reopen the same checkpoint you used the
+   Folder and restart MOGA Sonido. Reopen the same checkpoint you used the
    first time. Choose **Recover** for the newest version, or expand
    **Earlier versions** and select the same version number for an older edit.
    Later edits stay in your saved copy. Save this second recovery separately
    and reapply any later edits you want to keep.
 6. **Discard** followed by **Delete all recovery versions** removes the whole
    history. Use it only when you no longer need any version or take. If the
-   folder contains a separate project or files SoundCraft cannot identify,
+   folder contains a separate project or files MOGA Sonido cannot identify,
    it leaves the folder in place. Save recovered projects outside this folder.
-   SoundCraft refuses to save a project inside an active recovery folder.
+   MOGA Sonido refuses to save a project inside an active recovery folder.
 
 The ten-checkpoint limit applies to each folder separately. Multiple abandoned
 sessions and their audio can still use substantial disk space.
@@ -54,27 +54,27 @@ project, recordings and externally linked media on another device.
 
 ## What survives an interrupted write
 
-If another program locks an old version, SoundCraft tries a different
+If another program locks an old version, MOGA Sonido tries a different
 older version so it can keep saving new edits. If every older version is
 locked, or a crash interrupts rotation, there can be an eleventh version.
-Recovery offers it if it is complete. SoundCraft retries cleanup before
+Recovery offers it if it is complete. MOGA Sonido retries cleanup before
 writing more versions or audio. Recovery skips partly removed versions,
 and Discard refuses to delete unrecognized files.
 
-When Save As needs to create folders for a recovered project, SoundCraft
+When Save As needs to create folders for a recovered project, MOGA Sonido
 records which parent directories still need confirmation. If the save is
 interrupted, reopening the same checkpoint and saving again checks them
 even if the folders now exist. If the recovery folder is unavailable,
-you can still save to a working drive. SoundCraft places a small
+you can still save to a working drive. MOGA Sonido places a small
 `.soundcraft-confirm-…` file beside each new folder on that drive.
 Leave these files in place if the save is interrupted. When you recover
-and save again, SoundCraft checks the folders before removing its markers.
+and save again, MOGA Sonido checks the folders before removing its markers.
 An incomplete marker from an interrupted save stays in place and does
-not block another attempt. If SoundCraft can write the project but cannot
+not block another attempt. If MOGA Sonido can write the project but cannot
 confirm a new folder, it reports the error and keeps the recovery copy.
 Try saving again when the folder is available.
 If a streamed copy cannot be opened or is shorter
-than the recovered audio, SoundCraft keeps playing the original stream.
+than the recovered audio, MOGA Sonido keeps playing the original stream.
 
 The writer syncs new audio before publishing a numbered directory containing
 the session, its original path, the project file length, the base for relative
@@ -82,7 +82,7 @@ media paths and any recording plan. A BLAKE3 checksum covers these fields.
 Each new recording plan keeps the folders for that take, so a later
 recording in another project folder does not change where recovery looks.
 When a recording is in progress, a second checksum also covers the session
-and its references separately. If only the plan is unreadable, SoundCraft
+and its references separately. If only the plan is unreadable, MOGA Sonido
 opens the verified session as a copy, explains where to look for the take
 and keeps the recovery folder for another attempt. Recovery skips incomplete
 staging directories and sessions that fail verification.

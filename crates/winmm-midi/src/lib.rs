@@ -1,6 +1,6 @@
 //! MIDI input ports on Windows, through WinMM (`midiIn*`).
 //!
-//! SoundCraft reads MIDI input on Windows through this crate instead of midir, because of how a
+//! MOGA Sonido reads MIDI input on Windows through this crate instead of midir, because of how a
 //! connection is closed. A WinMM input handle only closes once the driver has given back every
 //! SysEx buffer queued on it, and when its device went away the buffers may never come back:
 //! `midiInClose` then fails, the handle stays open, and on some systems a new handle to the
@@ -20,11 +20,11 @@
 //! a message is passed on in pieces, one per buffer the driver gives back (the first begins with
 //! `F0`, the last ends with `F7`), the way midir's WinMM input does: the crate keeps no message of
 //! its own and sets no size limit, so the receiver joins the pieces, bounds them, and knows when
-//! the first one arrived. An invalid message (`MIM_LONGERROR`) passes nothing on. SoundCraft
+//! the first one arrived. An invalid message (`MIM_LONGERROR`) passes nothing on. MOGA Sonido
 //! opens its ports with SysEx (`soundcraft-playback`'s Windows `sys::connect`): its MIDI feed
 //! joins the pieces and applies the budget of the record pass.
 //!
-//! This is one of SoundCraft's isolated `unsafe` crates: `unsafe` is denied crate-wide and
+//! This is one of MOGA Sonido's isolated `unsafe` crates: `unsafe` is denied crate-wide and
 //! allowed only in the private `ffi` module (the WinMM calls and the callback). The close
 //! decisions (`close`) and what becomes of a SysEx buffer the driver gives back (`sysex`) are
 //! plain code, tested on every system (`close` against a stand-in for WinMM).

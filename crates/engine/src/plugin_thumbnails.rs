@@ -68,7 +68,7 @@ pub fn import(file: &Path) -> Result<RgbaImage, String> {
     limits.max_image_height = Some(MAX_SIDE);
     limits.max_alloc = Some(MAX_FILE_BYTES * 8);
     reader.limits(limits);
-    let picture = reader.decode().map_err(|e| format!("`{}` is not a picture SoundCraft can read: {e}", file.display()))?;
+    let picture = reader.decode().map_err(|e| format!("`{}` is not a picture MOGA Sonido can read: {e}", file.display()))?;
     Ok(picture.to_rgba8())
 }
 
@@ -93,7 +93,7 @@ pub fn read_stored(file: &Path) -> Result<RgbaImage, String> {
     limits.max_image_width = Some(MAX_WIDTH);
     limits.max_image_height = Some(MAX_HEIGHT);
     reader.limits(limits);
-    Ok(reader.decode().map_err(|e| format!("`{}` is not a picture SoundCraft can read: {e}", file.display()))?.to_rgba8())
+    Ok(reader.decode().map_err(|e| format!("`{}` is not a picture MOGA Sonido can read: {e}", file.display()))?.to_rgba8())
 }
 
 /// Scales `picture` to fit and writes it as `plugin`'s thumbnail, replacing the old one only once

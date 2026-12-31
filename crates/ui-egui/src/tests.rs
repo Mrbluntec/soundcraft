@@ -5394,7 +5394,7 @@ fn another_knob_turned_right_after_undo_counts() {
 }
 
 /// One knob can move two values, which the plugin reports in turns: one Undo takes the turn back.
-/// A turn after a pause is a step of its own, also while a control in SoundCraft's window has the keyboard, as
+/// A turn after a pause is a step of its own, also while a control in MOGA Sonido's window has the keyboard, as
 /// one does once a plugin's window was opened with it.
 #[test]
 fn a_knob_that_moves_two_values_is_one_undo_step() {
@@ -5415,7 +5415,7 @@ fn one_step_per_turn(keyboard: bool) {
         for id in &ids {
             let p = info.param(id).unwrap();
             app.store_editor_changes(vec![(kick, 1, id.clone(), p.min + (p.max - p.min) * share)], Vec::new());
-            // Every frame ends the gestures of a pointer that is up in SoundCraft's own window.
+            // Every frame ends the gestures of a pointer that is up in MOGA Sonido's own window.
             app.end_idle_merge();
         }
     };
@@ -5435,7 +5435,7 @@ fn one_step_per_turn(keyboard: bool) {
 }
 
 /// A knob turned in a plugin's window during playback, reported once a frame, is one step in every automation mode. A
-/// fader dragged right after it in SoundCraft's window is another.
+/// fader dragged right after it in MOGA Sonido's window is another.
 #[test]
 fn a_turn_during_playback_is_one_step_also_with_a_track_in_touch() {
     let steps = |mode: &str, values: usize| {
@@ -5456,7 +5456,7 @@ fn a_turn_during_playback_is_one_step_also_with_a_track_in_touch() {
             play_frames(&mut app, 1);
         }
         let turn = app.engine.undo_history().len() - before;
-        // The pointer goes down in SoundCraft's window.
+        // The pointer goes down in MOGA Sonido's window.
         app.end_plugin_turn();
         let snare = app.engine.session().track_by_name("Snare").unwrap().id;
         app.engine.execute_merged("mix.pan", &json!({"tracks": [snare.0], "pan": 0.5}), "pan:drag").unwrap();
@@ -5477,7 +5477,7 @@ fn keys_with_a_value(app: &mut SoundApp) -> (TrackId, &'static soundcraft_dsp::P
 }
 
 /// An instrument's values are stored at every short pause of a turn. That is still one step, however long it goes on
-/// between two pauses; after a real pause the next turn is another. With a control in SoundCraft's window that has the
+/// between two pauses; after a real pause the next turn is another. With a control in MOGA Sonido's window that has the
 /// keyboard, or a track in Touch, too.
 #[test]
 fn an_instruments_turn_is_one_undo_step() {
@@ -5755,7 +5755,7 @@ fn an_autosave_due_during_a_freeze_follows_it() {
 }
 
 /// A knob turned in a plugin's window during playback with a track in Touch, and right after it a control dragged in
-/// SoundCraft's own window with a real press: two steps.
+/// MOGA Sonido's own window with a real press: two steps.
 #[test]
 fn a_press_in_soundcrafts_window_ends_a_turn_in_a_plugins() {
     use egui::{Event, Modifiers, PointerButton, accesskit::Role, vec2};
@@ -6094,7 +6094,7 @@ fn an_instruments_knob_turned_away_and_back_right_after_undo_counts() {
     }
 }
 
-/// A knob turned in an instrument's window after a control in SoundCraft's window was used that still has the keyboard,
+/// A knob turned in an instrument's window after a control in MOGA Sonido's window was used that still has the keyboard,
 /// a text box say, is a step of its own. The values an instrument moves along with a knob in its panel are not.
 #[test]
 fn an_instruments_turn_leaves_the_step_of_a_control_with_the_keyboard() {

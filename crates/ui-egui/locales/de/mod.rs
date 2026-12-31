@@ -2,14 +2,14 @@
 //!
 //! Provenance: 1,388 of the entries come from the earlier German table in
 //! devfrp/soundcraft#1, which was built on #143, with its `{}` placeholders renamed to the named
-//! fields the catalogs use. The other entries were written for SoundCraft from the plain meaning of
+//! fields the catalogs use. The other entries were written for MOGA Sonido from the plain meaning of
 //! the English source, without consulting another product's translations or glossaries.
 //!
-//! Licence: MIT OR Apache-2.0, the same terms as the SoundCraft code. The catalog is bundled only
-//! in the SoundCraft UI; the English source strings in the code stay the canonical text.
+//! Licence: MIT OR Apache-2.0, the same terms as the MOGA Sonido code. The catalog is bundled only
+//! in the MOGA Sonido UI; the English source strings in the code stay the canonical text.
 //!
 //! Review status: AI-assisted and not yet read by a native German speaker. Wording may need
-//! correction, and the catalog is meant to move to storytold/craft-i18n once SoundCraft cuts over.
+//! correction, and the catalog is meant to move to storytold/craft-i18n once MOGA Sonido cuts over.
 
 /// Returns the German translation for a source-language UI string.
 pub(super) fn translate(source: &str) -> Option<&'static str> {
@@ -63,10 +63,10 @@ pub(super) fn translate(source: &str) -> Option<&'static str> {
         "ARA Plugins" => "ARA-Plug-ins",
         "Ableton Link" => "Ableton Link",
         "About" => "Über",
-        "About SoundCraft" => "Über SoundCraft",
+        "About MOGA Sonido" => "Über MOGA Sonido",
         "Hide Others" => "Andere ausblenden",
-        "Hide SoundCraft" => "SoundCraft ausblenden",
-        "Quit SoundCraft" => "SoundCraft beenden",
+        "Hide MOGA Sonido" => "MOGA Sonido ausblenden",
+        "Quit MOGA Sonido" => "MOGA Sonido beenden",
         "Services" => "Dienste",
         "Settings..." => "Einstellungen...",
         "Show All" => "Alle einblenden",
@@ -1116,13 +1116,13 @@ pub(super) fn translate(source: &str) -> Option<&'static str> {
         "Solo Mode" => "Solo-Modus",
         "Solo Safe" => "Solo Safe",
         "Sort" => "Sortieren",
-        "SoundCraft" => "SoundCraft",
-        "SoundCraft Session" => "SoundCraft-Session",
-        "SoundCraft hit an internal error (see the log). Restart SoundCraft to be safe." => {
-            "In SoundCraft ist ein interner Fehler aufgetreten (siehe Protokoll). Starte SoundCraft sicherheitshalber neu."
+        "MOGA Sonido" => "MOGA Sonido",
+        "MOGA Sonido Session" => "MOGA Sonido-Session",
+        "MOGA Sonido hit an internal error (see the log). Restart MOGA Sonido to be safe." => {
+            "In MOGA Sonido ist ein interner Fehler aufgetreten (siehe Protokoll). Starte MOGA Sonido sicherheitshalber neu."
         }
-        "SoundCraft hit an internal error (see the log). Your changes were autosaved: save them, then restart SoundCraft." => {
-            "In SoundCraft ist ein interner Fehler aufgetreten (siehe Protokoll). Deine Änderungen wurden automatisch gesichert: Speichere sie und starte SoundCraft dann neu."
+        "MOGA Sonido hit an internal error (see the log). Your changes were autosaved: save them, then restart MOGA Sonido." => {
+            "In MOGA Sonido ist ein interner Fehler aufgetreten (siehe Protokoll). Deine Änderungen wurden automatisch gesichert: Speichere sie und starte MOGA Sonido dann neu."
         }
         "SoundFlow" => "SoundFlow",
         "Soundbase" => "Soundbase",
@@ -1278,8 +1278,8 @@ pub(super) fn translate(source: &str) -> Option<&'static str> {
         "Upper Gain" => "Oberes Gain",
         "Upper Solo" => "Oberes Solo",
         "Use" => "Verwenden",
-        "Use Reconnect audio device in Setup › Playback Engine, or restart SoundCraft." => {
-            "Nutze „Audiogerät neu verbinden“ unter Setup › Wiedergabe-Engine oder starte SoundCraft neu."
+        "Use Reconnect audio device in Setup › Playback Engine, or restart MOGA Sonido." => {
+            "Nutze „Audiogerät neu verbinden“ unter Setup › Wiedergabe-Engine oder starte MOGA Sonido neu."
         }
         "Use Reconnect audio device in Setup › Playback Engine." => "Nutze „Audiogerät neu verbinden“ unter Setup › Wiedergabe-Engine.",
         "User Time Stamp" => "Benutzer-Zeitstempel",
@@ -1756,7 +1756,7 @@ pub(super) fn translate(source: &str) -> Option<&'static str> {
         "Linked Systems" => "Verbundene Systeme",
         "Live Peak" => "Live-Peak",
         "Live RMS" => "Live-RMS",
-        "Loading SoundCraft…" => "SoundCraft wird geladen …",
+        "Loading MOGA Sonido…" => "MOGA Sonido wird geladen …",
         "Local Waveform Cache Versions" => "Versionen des lokalen Wellenform-Caches",
         "Lock File Extension" => "Dateiendung für Sperrdateien",
         "Logging" => "Protokollierung",
@@ -1976,8 +1976,8 @@ pub(super) fn translate(source: &str) -> Option<&'static str> {
         "Solo Independent of Linked State" => "Solo unabhängig vom Kopplungszustand",
         "Solo for {}" => "Solo für {}",
         "Some" => "Einige",
-        "SoundCraft Preferences" => "SoundCraft-Einstellungen",
-        "SoundCraft failed to start: {}" => "SoundCraft konnte nicht starten: {}",
+        "MOGA Sonido Preferences" => "MOGA Sonido-Einstellungen",
+        "MOGA Sonido failed to start: {}" => "MOGA Sonido konnte nicht starten: {}",
         "Spanish" => "Spanisch",
         "Speed Ramp" => "Tempo-Rampe",
         "Speed Up" => "Schneller",
@@ -2364,11 +2364,11 @@ error_templates! {
     "none of the requested tracks hold MIDI" => "Keine der angegebenen Spuren enthält MIDI",
     "not a MIDI clip" => "Kein MIDI-Clip",
     "not a MIDI or instrument track" => "Keine MIDI- oder Instrumentenspur",
-    "not a SoundCraft clip group file" => "Keine SoundCraft-Clip-Gruppen-Datei",
+    "not a MOGA Sonido clip group file" => "Keine MOGA Sonido-Clip-Gruppen-Datei",
     "not a clip group file: {why}" => "Keine Clip-Gruppen-Datei: {why}",
     "not a regular file" => "Keine normale Datei",
-    "not a take SoundCraft recorded" => "Keine von SoundCraft aufgenommene Aufnahme",
-    "not in a folder SoundCraft records into" => "Nicht in einem Ordner, in den SoundCraft aufnimmt",
+    "not a take MOGA Sonido recorded" => "Keine von MOGA Sonido aufgenommene Aufnahme",
+    "not in a folder MOGA Sonido records into" => "Nicht in einem Ordner, in den MOGA Sonido aufnimmt",
     "nothing to clear: pass `clips` or `sources`, or select them in the Clip List" => "Nichts zu löschen: Gib `clips` oder `sources` an oder wähle sie in der Clip-Liste aus",
     "nothing to import" => "Nichts zu importieren",
     "nothing to move into that folder" => "Nichts, was in diesen Ordner verschoben werden kann",
@@ -2458,7 +2458,7 @@ error_templates! {
     "{name}: too long for a sample (ten minutes of 192 kHz stereo at most)" => "{name}: zu lang für ein Sample (höchstens zehn Minuten 192 kHz Stereo)",
     "{path} already exists: pass `replace: true` to replace it" => "{path} existiert schon: Gib `replace: true` an, um es zu ersetzen",
     "{path} is not valid Unicode" => "{path} ist kein gültiges Unicode",
-    "{path}: not a SoundCraft track preset" => "{path}: keine SoundCraft-Spur-Voreinstellung",
+    "{path}: not a MOGA Sonido track preset" => "{path}: keine MOGA Sonido-Spur-Voreinstellung",
     "{path}: not a regular file" => "{path}: keine normale Datei",
     "{path}: too large to import" => "{path}: zu groß zum Importieren",
     "“{name}” would need {reps} loops to fill that; a clip loops at most {max} times" => "„{name}“ bräuchte {reps} Loops, um das zu füllen; ein Clip loopt höchstens {max}-mal",

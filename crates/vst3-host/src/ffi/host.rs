@@ -49,7 +49,7 @@ impl Class for HostContext {
 }
 
 /// On Linux the host context is also the plugin's `IWaylandHost` (VST3 3.8): Wayland editors draw
-/// on the connection it hands out, the one SoundCraft's editor windows are on.
+/// on the connection it hands out, the one MOGA Sonido's editor windows are on.
 #[cfg(target_os = "linux")]
 impl Class for HostContext {
     type Interfaces = (sv::IHostApplication, sv::IComponentHandler, sb::IWaylandHost);
@@ -96,7 +96,7 @@ impl IHostApplicationTrait for HostContext {
         // SAFETY: the plugin passes a pointer to a writable String128 (or null, handled).
         match unsafe { name.as_mut() } {
             Some(n) => {
-                write_c16("SoundCraft", n);
+                write_c16("MOGA Sonido", n);
                 sb::kResultOk
             }
             None => sb::kInvalidArgument,

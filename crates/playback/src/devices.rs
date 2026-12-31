@@ -566,7 +566,7 @@ fn with_installed(mut outputs: Vec<DeviceInfo>, mut inputs: Vec<DeviceInfo>, ins
 /// reports every operation through one [`cpal::Error`]: `DeviceNotAvailable` means the device went
 /// away, and `StreamInvalidated` explicitly requires the stream to be rebuilt. Neither is left as a
 /// dead stream silently logging: a device that went away is reported for the user to reconnect,
-/// and an invalidated stream on a present device (see [`stream_reset`]) is reopened by SoundCraft
+/// and an invalidated stream on a present device (see [`stream_reset`]) is reopened by MOGA Sonido
 /// itself, on every audio system. A rerouted default device
 /// (`DeviceChanged`) keeps playing, and an xrun is transient, so neither is a lost stream.
 /// `HostUnavailable`, `DeviceBusy` and `BackendError` stay log-only until their retry/rebuild
@@ -841,7 +841,7 @@ pub(crate) fn buffer_size(want: Option<u32>, supported: &cpal::SupportedBufferSi
     }
 }
 
-/// Buffer sizes Core Audio devices ran at before SoundCraft first set one, by device id; `None`
+/// Buffer sizes Core Audio devices ran at before MOGA Sonido first set one, by device id; `None`
 /// when that size could not be read before the first fixed size.
 static DEFAULT_BUFFERS: DefaultBuffers = std::sync::Mutex::new(Vec::new());
 
@@ -862,7 +862,7 @@ fn lock_known(known: &DefaultBuffers) -> std::sync::MutexGuard<'_, Vec<(String, 
     known.lock().unwrap_or_else(std::sync::PoisonError::into_inner)
 }
 
-/// The device's own default buffer when SoundCraft has to ask for it by size, so that choosing
+/// The device's own default buffer when MOGA Sonido has to ask for it by size, so that choosing
 /// the default after a fixed size goes back to it; `None` when cpal's `BufferSize::Default` is
 /// enough.
 ///
@@ -960,7 +960,7 @@ fn remember_default(known: &DefaultBuffers, key: &str, want: cpal::BufferSize, p
 }
 
 /// The buffer sizes to open a stream with, in order: the chosen fixed size, then the device
-/// default by size when SoundCraft has to ask for it so (`default`, from [`default_buffer`]),
+/// default by size when MOGA Sonido has to ask for it so (`default`, from [`default_buffer`]),
 /// then cpal's default.
 pub(crate) fn buffer_attempts(want: cpal::BufferSize, default: Option<u32>) -> Vec<cpal::BufferSize> {
     let fixed = matches!(want, cpal::BufferSize::Fixed(_)).then_some(want);

@@ -9,7 +9,7 @@
 //! the arrows move it, Page Up and Page Down turn its Q, Delete removes it, D makes it dynamic and S
 //! sweeps it.
 //!
-//! Not drawn here, because SoundCraft's CleanQ has no engine part for them yet: the analyser (its
+//! Not drawn here, because MOGA Sonido's CleanQ has no engine part for them yet: the analyser (its
 //! Pre, Post and Hold buttons and the press on its trace), the auto gain's read-out and a dynamic
 //! band's live movement (no live value reaches the window).
 

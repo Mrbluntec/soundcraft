@@ -33,7 +33,7 @@ pub struct Settings {
     /// Where the drive of each folder was mounted when it was last seen, for the folders on a
     /// drive mounted in a folder ([`super::mount_of`]). An unplugged drive can leave that mount point
     /// behind as an ordinary folder on the system disk, which this tells from the Media Folder.
-    /// SoundCraft fills it in: `media.configure` ignores what it is given here.
+    /// MOGA Sonido fills it in: `media.configure` ignores what it is given here.
     pub mounts: BTreeMap<PathBuf, PathBuf>,
 }
 

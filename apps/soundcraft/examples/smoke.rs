@@ -1,4 +1,4 @@
-//! Starts a built SoundCraft and checks that it works: its window draws the demo session, the demo
+//! Starts a built MOGA Sonido and checks that it works: its window draws the demo session, the demo
 //! song bounces to a file that isn't silent, and the app quits cleanly with no panic in its log. It
 //! drives the app over its control channel, with a settings folder of its own.
 //!

@@ -197,7 +197,7 @@ fn a_right_click_on_play_turns_looping_on_while_it_plays() {
     assert!(h.query_by_role_and_label(Role::Button, "Play (Loop Playback)").is_some(), "Play says so");
 }
 
-/// What SoundCraft can't do yet is greyed out, with the reason.
+/// What MOGA Sonido can't do yet is greyed out, with the reason.
 #[test]
 fn the_time_code_switch_and_the_macro_buttons_are_off_and_say_why() {
     let h = harness(demo());

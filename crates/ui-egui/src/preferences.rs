@@ -1,4 +1,4 @@
-//! SoundCraft settings: working settings with optional disabled placeholders.
+//! MOGA Sonido settings: working settings with optional disabled placeholders.
 
 use crate::SoundApp;
 use crate::skin::Look;
@@ -956,7 +956,7 @@ pub fn show(app: &mut SoundApp, ctx: &egui::Context) {
 
     let mut esc = false;
     let mut enter = false;
-    let title = "SoundCraft Preferences";
+    let title = "MOGA Sonido Preferences";
     // In a window of its own Preferences is as wide as its tabs and as tall as the user makes it; the page scrolls.
     let native = crate::os_dialog::native(ctx);
     let size = crate::os_dialog::Size::Height(vec2(PREFERENCES_TABS_WIDTH + 12.0, window_height - 40.0));
@@ -1056,7 +1056,7 @@ pub fn show(app: &mut SoundApp, ctx: &egui::Context) {
         }
         Some(Action::Apply) => {
             let _ = app.run("ui.theme", json!({"mode": draft.theme.id()}));
-            // Only a look that was picked here: one from a later SoundCraft shows as Metal and stays as it is.
+            // Only a look that was picked here: one from a later MOGA Sonido shows as Metal and stays as it is.
             if draft.plugin_skin_edited {
                 let _ = app.run("ui.plugin_skin", json!({"skin": draft.plugin_skin.id()}));
             }
@@ -1131,7 +1131,7 @@ fn agents_page(app: &mut SoundApp, ui: &mut egui::Ui) {
     );
     ui.add_space(4.0);
     if !mcp_flag {
-        // SoundCraft's own consent (`connectAgents`, off by default): without the `AI-MCP` flag it
+        // MOGA Sonido's own consent (`connectAgents`, off by default): without the `AI-MCP` flag it
         // lets agents into this window, on the Control Port below (0 picks a free one).
         let mut on = connect_agents;
         if ui.checkbox(&mut on, crate::localization::text("Let AI agents use this window")).changed()
@@ -1155,10 +1155,10 @@ fn agents_page(app: &mut SoundApp, ui: &mut egui::Ui) {
         && let Some(problem) = status.problem.as_ref().filter(|p| !matches!(p, craft_automation::agents::LinkProblem::NotAllowed))
     {
         let words = craft_ui::runtime::env::Env::of(ui).words::<craft_automation::ui::agents::AgentsWords>();
-        ui.label(RichText::new(words.problem(problem, "SoundCraft")).color(Tokens::current().text));
+        ui.label(RichText::new(words.problem(problem, "MOGA Sonido")).color(Tokens::current().text));
     }
     if out.browsing.is_some() {
-        // SoundCraft gives the shared page no file service: say so rather than do nothing.
+        // MOGA Sonido gives the shared page no file service: say so rather than do nothing.
         app.ui.say(crate::localization::text("Browse… isn't available on this page yet: type the folder's path.").to_owned());
     }
     if !out.changed {
@@ -2299,7 +2299,7 @@ mod tests {
                 app,
             );
         harness.run_steps(4);
-        harness.get_by_label("SoundCraft").click();
+        harness.get_by_label("MOGA Sonido").click();
         harness.run_steps(2);
         // A pointer press and release in frames of their own, as a mouse gives them; a picked menu row reaches the app
         // through the runtime's frame output, which `before_input` reads at the start of each frame, as the host does.
@@ -2339,7 +2339,7 @@ mod tests {
                 app,
             );
         harness.run_steps(4);
-        harness.get_by_label("SoundCraft").click();
+        harness.get_by_label("MOGA Sonido").click();
         harness.run_steps(2);
         assert!(harness.get_by_label("Settings...").accesskit_node().is_disabled());
     }

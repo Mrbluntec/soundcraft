@@ -11,10 +11,10 @@ mod common;
 use soundcraft_dsp::Plugin as _;
 
 /// The controller state's second f64 is its latest connection-delivery report. It lives inside
-/// SoundCraft's `SCV3` container after the component state.
+/// MOGA Sonido's `SCV3` container after the component state.
 fn conn_report(p: &mut soundcraft_vst3_host::Vst3Plugin) -> f64 {
     let blob = p.save_state().expect("the fixture has a state");
-    assert!(blob.starts_with(b"SCV3"), "SoundCraft VST3 state container");
+    assert!(blob.starts_with(b"SCV3"), "MOGA Sonido VST3 state container");
     let component_len = u32::from_le_bytes(blob[4..8].try_into().unwrap()) as usize;
     let controller_len_at = 8 + component_len;
     let controller_len = u32::from_le_bytes(blob[controller_len_at..controller_len_at + 4].try_into().unwrap()) as usize;
@@ -56,7 +56,7 @@ fn main() {
     let before = conn_report(&mut p);
     assert!(before.is_nan(), "the worker idle delivered the message (the fixture reported {before})");
 
-    // Driven on the main thread, as SoundCraft's bounce and CLI drivers run, the render idle
+    // Driven on the main thread, as MOGA Sonido's bounce and CLI drivers run, the render idle
     // delivers — and the fixture reports that `notify` ran on the module's UI thread. The report
     // is 1.0 only when both the right thread and the first payload arrived.
     soundcraft_dsp::Plugin::idle(&mut p);

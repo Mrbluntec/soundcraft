@@ -1,14 +1,14 @@
-//! SoundCraft's egui user interface.
+//! MOGA Sonido's egui user interface.
 //!
 //! The UI is a thin shell over [`soundcraft_engine::Engine`]: it draws engine state and acts by
 //! executing commands. It can be replaced without touching anything below it.
 #![deny(clippy::unwrap_used, clippy::expect_used, clippy::panic, clippy::unimplemented, clippy::todo, clippy::unreachable)]
 
-/// SoundCraft as craft-update knows it, with its 128 px icon and accent colour: the update
+/// MOGA Sonido as craft-update knows it, with its 128 px icon and accent colour: the update
 /// prompt shows both, and an AppImage's menu entry gets the icon.
 #[cfg(not(target_arch = "wasm32"))]
 pub const UPDATE_APP: craft_update::app::App = craft_update::app::App {
-    icon_png: Some(include_bytes!("../../../assets/app-icon/hicolor/128x128/apps/ai.storyteller.soundcraft.png")),
+    icon_png: Some(include_bytes!("../../../assets/app-icon/hicolor/128x128/apps/ec.moga.sonido.png")),
     accent: Some([0x1f, 0xa5, 0xc9]),
     ..craft_update::suite::SOUNDCRAFT
 };
@@ -315,7 +315,7 @@ pub struct UiState {
     pub language: localization::Language,
     /// Appearance (`ui.theme`): dark by default, light or follow the system on request.
     pub theme: theme::ThemeMode,
-    /// The user's own colours over SoundCraft's theme (`ui.theme.color`, Window › UI Customization).
+    /// The user's own colours over MOGA Sonido's theme (`ui.theme.color`, Window › UI Customization).
     pub custom_look: look::CustomLook,
     /// The ready-made look `custom_look` was taken from (`ui.theme.look`); `None` once the user changes a colour of it.
     pub look_id: Option<String>,
@@ -771,7 +771,7 @@ pub(crate) struct WaitingPick {
 /// is replaced, or the slot is given another state (an Undo, another move onto it), it is dropped.
 pub(crate) struct DeferredOpen {
     pub(crate) key: (TrackId, usize),
-    /// Whether the SoundCraft window opens (a kept one when `kept`), or only the plugin's own
+    /// Whether the MOGA Sonido window opens (a kept one when `kept`), or only the plugin's own
     /// editor, which was open without a window.
     pub(crate) window: bool,
     pub(crate) kept: bool,
@@ -963,7 +963,7 @@ pub struct SoundApp {
     /// No frame has looked for the output device's answer yet: the status line may hold notices
     /// from before the first frame.
     before_first_frame: bool,
-    /// What SoundCraft measured about the input's signal (see `SoundApp::watch_signal`).
+    /// What MOGA Sonido measured about the input's signal (see `SoundApp::watch_signal`).
     signal: app::SignalWatch,
     /// MIDI device input, opened on the first frame of an app that has an audio engine.
     pub midi_inputs: Option<soundcraft_playback::midi::MidiInputs>,
@@ -1298,7 +1298,7 @@ pub struct SoundApp {
     pub(crate) docks: docking::LiveDocks,
     /// The framework dialogs (update check and prompt); they run once per pass after the app's own UI.
     pub framework_dialogs: craft_ui::dialog::DialogHost,
-    /// Who SoundCraft is to the framework's components.
+    /// Who MOGA Sonido is to the framework's components.
     pub(crate) framework_host: std::sync::Arc<craft_host::Host>,
     /// Transport simulation when there is no player (tests, offscreen renders).
     sim: Option<(Samples, Option<Samples>, Option<Range>)>,
@@ -1342,7 +1342,7 @@ pub struct SoundApp {
     history_moves: Vec<app::HistoryMove>,
     /// The turn of a plugin's knob that its newest undo step holds.
     plugin_turn: Option<app::PluginTurn>,
-    /// The instrument last set in its own panel in SoundCraft, with the undo step that edit is in.
+    /// The instrument last set in its own panel in MOGA Sonido, with the undo step that edit is in.
     instrument_panel_step: Option<(TrackId, u64)>,
     /// Source controls updated by the panel since the last editor poll.
     panel_corrections: std::collections::HashSet<(TrackId, usize, String)>,

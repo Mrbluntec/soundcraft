@@ -1,6 +1,6 @@
-//! The in-window menu bar, drawn by the shared `craft_menu::MenuBarUi` from SoundCraft's menu catalog (`menus::tree`).
+//! The in-window menu bar, drawn by the shared `craft_menu::MenuBarUi` from MOGA Sonido's menu catalog (`menus::tree`).
 //!
-//! The catalog stays SoundCraft's data: this module turns it into a `craft_menu::MenuBar` each frame and runs the row
+//! The catalog stays MOGA Sonido's data: this module turns it into a `craft_menu::MenuBar` each frame and runs the row
 //! that was picked. A picked row comes back from the runtime as a fired command (`FrameOutput::fired`), one frame
 //! later, and `dispatch` runs it as a click on the old bar did.
 //!
@@ -251,10 +251,10 @@ fn instrument_body(app: &mut SoundApp, ui: &mut egui::Ui) {
     ui.data_mut(|d| d.insert_temp(id, (frame, query)));
 }
 
-/// The SoundCraft menu: About, Settings (macOS), updates, session info and Quit.
+/// The MOGA Sonido menu: About, Settings (macOS), updates, session info and Quit.
 fn app_menu(app: &SoundApp, mac: bool) -> Menu {
     let on = !app.ui.show_preferences;
-    let mut rows = vec![Node::Item(Item::new(app_row("about", Value::Null), text("About SoundCraft")).enabled(on))];
+    let mut rows = vec![Node::Item(Item::new(app_row("about", Value::Null), text("About MOGA Sonido")).enabled(on))];
     if mac {
         let mut item =
             Item::new(app_row("preferences", Value::Null), text(menus::SETTINGS_MENU_LABEL)).enabled(on && menus::preferences_menu_enabled(app));
@@ -273,7 +273,7 @@ fn app_menu(app: &SoundApp, mac: bool) -> Menu {
         Node::Separator,
         Node::Item(Item::new(app_row("quit", Value::Null), text("Quit")).enabled(on)),
     ]);
-    Menu::new(text("SoundCraft"), rows)
+    Menu::new(text("MOGA Sonido"), rows)
 }
 
 /// The whole bar for this frame, from the catalog and the app's state. `mac` picks the chords' spelling; `exists` says
@@ -359,7 +359,7 @@ fn refresh_model(app: &mut SoundApp, ctx: &egui::Context, mac: bool) {
     }
 }
 
-/// Draws the bar: the shared menu titles on SoundCraft's own fill, with the session's name at the right.
+/// Draws the bar: the shared menu titles on MOGA Sonido's own fill, with the session's name at the right.
 pub fn show(app: &mut SoundApp, ui: &mut egui::Ui) {
     let t = crate::theme::Tokens::current();
     let mac = ui.ctx().os().is_mac();
@@ -404,9 +404,9 @@ pub fn show(app: &mut SoundApp, ui: &mut egui::Ui) {
 pub(crate) type KeptEditStates =
     ((Vec<(&'static str, bool, Option<String>)>, Vec<(&'static str, bool)>), craft_ui::contract::Tracked<craft_ui::runtime::commands::CommandStates>);
 
-/// SoundCraft's own command state for the runtime: the enabled state and live label ("Undo Clear") of the edit
+/// MOGA Sonido's own command state for the runtime: the enabled state and live label ("Undo Clear") of the edit
 /// commands the runtime links into its edit set, without which it shows Undo disabled while the engine can undo; and
-/// whether the bar leaves the Alt+letter shortcuts' keys to SoundCraft. Kept in `app.edit_states` with what it was built from, and replaced
+/// whether the bar leaves the Alt+letter shortcuts' keys to MOGA Sonido. Kept in `app.edit_states` with what it was built from, and replaced
 /// only when that changed, so the runtime sees the same revision on idle frames.
 pub(crate) fn edit_states(app: &mut SoundApp) -> &Tracked<craft_ui::runtime::commands::CommandStates> {
     use craft_ui::runtime::commands::{CommandState, CommandStates};
@@ -425,7 +425,7 @@ pub(crate) fn edit_states(app: &mut SoundApp) -> &Tracked<craft_ui::runtime::com
             states.set(CommandRef::new(*id), state);
         }
         // On Windows and Linux the bar takes Alt with a letter as a menu's access key unless an enabled command is
-        // bound to it: SoundCraft's own Alt+letter shortcuts (Alt+L Loop Record, …) say they are enabled, so their key
+        // bound to it: MOGA Sonido's own Alt+letter shortcuts (Alt+L Loop Record, …) say they are enabled, so their key
         // goes on to `shortcuts::handle` as before, also where the command cannot run now and the key explains why.
         for (id, enabled) in &key.1 {
             states.set(CommandRef::new(*id), CommandState::new().enabled(*enabled));
@@ -435,7 +435,7 @@ pub(crate) fn edit_states(app: &mut SoundApp) -> &Tracked<craft_ui::runtime::com
     &app.edit_states.insert(kept).1
 }
 
-/// Whether a SoundCraft shortcut is a plain Alt+letter chord. On Windows and Linux the bar takes Alt with a letter as a
+/// Whether a MOGA Sonido shortcut is a plain Alt+letter chord. On Windows and Linux the bar takes Alt with a letter as a
 /// menu's access key unless the runtime's keymap binds an enabled command to it, so these few commands are the
 /// keymap's (`palette::catalog`, with their state from `edit_states`). Their key still reaches `shortcuts::handle`,
 /// which runs them as before.
@@ -443,7 +443,7 @@ pub(crate) fn is_alt_letter(shortcut: &str) -> bool {
     shortcut.strip_prefix("Alt+").is_some_and(|k| k.len() == 1 && k.chars().all(|c| c.is_ascii_alphabetic()))
 }
 
-/// The commands bound to a plain Alt+letter chord, with whether the bar leaves their key to SoundCraft: always, but while
+/// The commands bound to a plain Alt+letter chord, with whether the bar leaves their key to MOGA Sonido: always, but while
 /// Preferences is open (the bar's menus are shut then, and `shortcuts::handle` takes no shortcut). A command that cannot
 /// run now (nothing selected for Transpose, a take being recorded) is still its shortcut's: the key opens its dialog or
 /// says why it is refused (`menus::run_shortcut`), and must not fall to the bar as a menu's access key.

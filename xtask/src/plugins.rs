@@ -202,7 +202,7 @@ impl Plugin {
         })
     }
 
-    /// What SoundCraft warned of about this plugin. The rest is about other files, which every
+    /// What MOGA Sonido warned of about this plugin. The rest is about other files, which every
     /// process that looks for plugins warns of again, is a plugin's own text, or is about something
     /// that didn't keep the plugin from being used: a slow scan, a delay that didn't settle, or a
     /// scan helper that ended badly after its answer.
@@ -250,7 +250,7 @@ impl Row {
 /// The delay left of a plugin that kept reporting another one: it was rendered all the same.
 const UNSETTLED: &str = "keeps changing";
 
-/// Whether SoundCraft warned that a plugin's delay kept changing.
+/// Whether MOGA Sonido warned that a plugin's delay kept changing.
 fn unsettled(warned: &str) -> bool {
     warned.starts_with("a plugin's latency kept changing")
 }
@@ -595,8 +595,8 @@ pub fn run(args: &[String]) -> Result<(), String> {
     if let Some(user) = user_settings_dir(|name| std::env::var_os(name)) {
         match add_user_folders(&work.join(SETTINGS), &user) {
             Ok(0) => {}
-            Ok(n) => println!("searching {n} plugin folder(s) added in SoundCraft"),
-            Err(e) => eprintln!("couldn't take the plugin folders added in SoundCraft: {e}"),
+            Ok(n) => println!("searching {n} plugin folder(s) added in MOGA Sonido"),
+            Err(e) => eprintln!("couldn't take the plugin folders added in MOGA Sonido: {e}"),
         }
     }
     let r = Runner { cli, dir: work, timeout: o.timeout };
@@ -614,9 +614,9 @@ fn user_settings_dir(env: impl Fn(&str) -> Option<OsString>) -> Option<PathBuf> 
         return (!dir.is_empty()).then(|| PathBuf::from(dir));
     }
     if cfg!(target_os = "macos") {
-        env("HOME").map(|h| PathBuf::from(h).join("Library/Application Support/SoundCraft"))
+        env("HOME").map(|h| PathBuf::from(h).join("Library/Application Support/MOGA Sonido"))
     } else if cfg!(windows) {
-        env("APPDATA").map(|a| PathBuf::from(a).join("SoundCraft"))
+        env("APPDATA").map(|a| PathBuf::from(a).join("MOGA Sonido"))
     } else {
         env("XDG_CONFIG_HOME").map(PathBuf::from).or_else(|| env("HOME").map(|h| PathBuf::from(h).join(".config"))).map(|c| c.join("soundcraft"))
     }
@@ -644,7 +644,7 @@ fn add_user_folders(settings: &Path, user: &Path) -> Result<usize, String> {
 /// The file in a run's folder that the run keeps locked: the system lets go of it however the run ends.
 const RUNNING: &str = "running";
 /// What is in it, which tells a run's folder from somebody's own.
-const OURS: &str = "SoundCraft's plugin check made this folder and deletes it with everything in it.\n";
+const OURS: &str = "MOGA Sonido's plugin check made this folder and deletes it with everything in it.\n";
 /// The folder for the run's settings, in the run's folder.
 pub(super) const SETTINGS: &str = "settings";
 

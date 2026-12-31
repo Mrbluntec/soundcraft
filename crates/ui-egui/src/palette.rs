@@ -57,7 +57,7 @@ fn commands() -> Vec<Command> {
 }
 
 /// Every command as the runtime's app catalog, so the palette shows each one's chord and runs it when picked. The
-/// keys stay SoundCraft's own (`Dispatch::App`): the runtime's key stage runs none of them. A chord SoundCraft shows
+/// keys stay MOGA Sonido's own (`Dispatch::App`): the runtime's key stage runs none of them. A chord MOGA Sonido shows
 /// nothing for on this system (a Mac-only Control chord) is left out. `None` if the runtime refuses the catalog (an id
 /// listed twice); the palette then lists the commands but cannot run them. `mac` is the platform egui reports at run
 /// time (`ctx.os()`), so a Mac browser gets the Mac chords like `shortcuts.rs` does; one catalog is kept per platform.

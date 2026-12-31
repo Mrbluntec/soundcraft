@@ -233,7 +233,7 @@ fn system_usage(app: &mut SoundApp, ctx: &egui::Context) {
         let process =
             u.process_bytes.map_or_else(|| crate::localization::text("not reported").to_string(), |b| crate::localized_format!("{:.0} MB", mib(b)));
         ui.label(crate::localized_format!(
-            "Memory: SoundCraft {}; session audio in memory {:.1} MB; disk read-ahead {:.1} MB",
+            "Memory: MOGA Sonido {}; session audio in memory {:.1} MB; disk read-ahead {:.1} MB",
             process,
             mib(u.audio_bytes),
             mib(u.disk_cache_bytes)
@@ -1060,7 +1060,7 @@ fn disk_cache_row(app: &mut SoundApp, ui: &mut egui::Ui) {
         match app.run("setup.disk_cache", json!({"limit_mb": limit})) {
             Ok(r) => {
                 if r["saved"] != true {
-                    app.ui.status = crate::localization::text("The memory limit applies until SoundCraft closes. It could not be saved.").to_string();
+                    app.ui.status = crate::localization::text("The memory limit applies until MOGA Sonido closes. It could not be saved.").to_string();
                 }
             }
             Err(e) => app.ui.status = e,
@@ -1569,7 +1569,7 @@ pub fn midi_studio_command(app: &mut SoundApp, p: &serde_json::Value) -> Result<
     // A refused open changes nothing: check before the engine stores the names.
     if open && app.services.open_midi_studio.is_none() {
         let message = crate::localization::text(
-            "MIDI Studio is not available on this system yet: SoundCraft lists MIDI devices by the names the system gives them.",
+            "MIDI Studio is not available on this system yet: MOGA Sonido lists MIDI devices by the names the system gives them.",
         )
         .to_string();
         app.ui.status = message.clone();
@@ -1592,7 +1592,7 @@ pub fn midi_studio_command(app: &mut SoundApp, p: &serde_json::Value) -> Result<
     match open_studio() {
         Ok(name) => {
             app.ui.status = crate::localized_format!(
-                "{} opened: name your MIDI devices in its MIDI Studio window (Window > Show MIDI Studio). SoundCraft lists MIDI ports by the names the system reports.",
+                "{} opened: name your MIDI devices in its MIDI Studio window (Window > Show MIDI Studio). MOGA Sonido lists MIDI ports by the names the system reports.",
                 name
             );
             reply["opened"] = json!(name);

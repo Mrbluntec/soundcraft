@@ -1,8 +1,8 @@
 {
-  description = "SoundCraft: open-source digital audio workstation in Rust";
+  description = "MOGA Sonido: open-source digital audio workstation in Rust";
 
   inputs = {
-    # SoundCraft needs edition 2024 and rustc ≥ 1.95, so the flake tracks unstable. Consumers can
+    # MOGA Sonido needs edition 2024 and rustc ≥ 1.95, so the flake tracks unstable. Consumers can
     # retarget it with `inputs.soundcraft.inputs.nixpkgs.follows = "nixpkgs";`, but only to a nixpkgs
     # whose rustc is 1.95 or newer: cargo refuses to build with an older one.
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";

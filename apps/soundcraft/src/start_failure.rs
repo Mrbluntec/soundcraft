@@ -2,10 +2,10 @@
 //!
 //! Without a usable GPU, graphics driver or desktop (a broken or very old driver, a remote or
 //! virtual machine, a program started by a service or a test harness), the window's surface
-//! can't be configured and eframe returns an error. SoundCraft used to log it and exit with no
+//! can't be configured and eframe returns an error. MOGA Sonido used to log it and exit with no
 //! window, which looks like "the app doesn't open".
 //! The Windows package manager's validation starts installed programs without a desktop, so it
-//! rejected every SoundCraft version since 0.11 as an executable error.
+//! rejected every MOGA Sonido version since 0.11 as an executable error.
 //!
 //! Now the reason also goes to an error dialog, as FilmCraft does since 0.14.0. The app waits for
 //! the dialog to be closed, but only for two minutes (`DIALOG_WAIT`): with no interactive desktop the
@@ -29,9 +29,9 @@ const DIALOG_WAIT: Duration = Duration::from_secs(120);
 /// cause, not the certain one.
 pub(crate) fn message(error: &eframe::Error) -> String {
     use soundcraft_ui_egui::localized_format;
-    let window = || localized_format!("SoundCraft's window could not start or stopped with an error: {}", error.to_string());
+    let window = || localized_format!("MOGA Sonido's window could not start or stopped with an error: {}", error.to_string());
     match error {
-        eframe::Error::AppCreation(_) => localized_format!("SoundCraft could not start: {}", error.to_string()),
+        eframe::Error::AppCreation(_) => localized_format!("MOGA Sonido could not start: {}", error.to_string()),
         eframe::Error::Winit(_) | eframe::Error::WinitEventLoop(_) => window(),
         _ => format!("{}\n\n{}", window(), localized_format!("If this keeps happening, updating the graphics driver often fixes it.")),
     }
@@ -53,7 +53,7 @@ pub(crate) fn report(error: &eframe::Error, language: soundcraft_ui_egui::locali
     {
         let text = message.clone();
         let show = move || {
-            let _ = rfd::MessageDialog::new().set_title("SoundCraft").set_description(&text).set_level(rfd::MessageLevel::Error).show();
+            let _ = rfd::MessageDialog::new().set_title("MOGA Sonido").set_description(&text).set_level(rfd::MessageLevel::Error).show();
         };
         match wait_for_dialog(show, DIALOG_WAIT) {
             Dialog::Closed => {}
@@ -110,7 +110,7 @@ mod tests {
     #[test]
     fn a_window_or_graphics_error_names_the_driver_as_the_likely_fix() {
         let text = message(&eframe::Error::Wgpu(eframe::egui_wgpu::WgpuError::NoSurfaceFormatsAvailable));
-        assert!(text.starts_with("SoundCraft's window could not start or stopped"), "{text}");
+        assert!(text.starts_with("MOGA Sonido's window could not start or stopped"), "{text}");
         assert!(text.contains("no valid format for the surface"), "{text}");
         assert!(text.contains("graphics driver"), "{text}");
     }
@@ -121,7 +121,7 @@ mod tests {
     #[test]
     fn a_windowing_error_does_not_blame_the_graphics_driver() {
         let text = message(&eframe::Error::WinitEventLoop(winit::error::EventLoopError::RecreationAttempt));
-        assert!(text.starts_with("SoundCraft's window could not start or stopped"), "{text}");
+        assert!(text.starts_with("MOGA Sonido's window could not start or stopped"), "{text}");
         assert!(!text.contains("graphics"), "{text}");
     }
 
@@ -163,7 +163,7 @@ mod tests {
     #[test]
     fn an_app_start_up_error_does_not_blame_the_graphics() {
         let text = message(&eframe::Error::AppCreation("can't write the control file".into()));
-        assert!(text.starts_with("SoundCraft could not start"), "{text}");
+        assert!(text.starts_with("MOGA Sonido could not start"), "{text}");
         assert!(text.contains("can't write the control file"), "{text}");
         assert!(!text.contains("graphics"), "{text}");
     }

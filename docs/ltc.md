@@ -1,6 +1,6 @@
 # Linear Timecode (LTC)
 
-SoundCraft can read LTC from an audio file. LTC is the audio timecode defined by SMPTE 12M: a
+MOGA Sonido can read LTC from an audio file. LTC is the audio timecode defined by SMPTE 12M: a
 biphase-mark signal, 80 bits per frame, carrying hours/minutes/seconds/frames, a drop-frame flag
 and user bits.
 

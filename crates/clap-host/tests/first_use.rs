@@ -66,7 +66,7 @@ fn third_launch() {
     assert_eq!(made()[before..], [std::process::id()], "no helper for a plugin that worked before");
 }
 
-/// Nothing changed but SoundCraft itself.
+/// Nothing changed but MOGA Sonido itself.
 fn another_build() {
     let (_, synth) = start();
     let before = made().len();

@@ -127,7 +127,7 @@ pub fn entries_with(scan: bool, every: bool, on: impl Fn(Format) -> bool) -> Vec
         .map(|p| PluginEntry {
             id: p.id.to_string(),
             name: p.name.to_string(),
-            vendor: "SoundCraft".to_string(),
+            vendor: "MOGA Sonido".to_string(),
             format: Format::Builtin,
             kind: kind(p.is_instrument),
             category: category_id(p.category),

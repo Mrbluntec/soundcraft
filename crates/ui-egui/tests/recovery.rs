@@ -255,7 +255,7 @@ fn discarding_work_another_soundcraft_is_recovering_says_that() {
     h.run_steps(3);
     h.get_by_label("Delete all recovery versions").click();
     h.run_steps(3);
-    assert_eq!(h.state().ui.status, format!("Another SoundCraft is using “{}” right now.", left.name));
+    assert_eq!(h.state().ui.status, format!("Another MOGA Sonido is using “{}” right now.", left.name));
     drop(held);
     assert_eq!(leftovers(&root).len(), 1, "nothing was deleted");
     let _ = std::fs::remove_dir_all(&dir);
@@ -495,7 +495,7 @@ fn a_panic_in_a_frame_autosaves_and_the_app_carries_on() {
     let _ = std::fs::remove_dir_all(&dir);
 }
 
-/// Two copies of SoundCraft started after a crash both offer the same work. What one of them
+/// Two copies of MOGA Sonido started after a crash both offer the same work. What one of them
 /// recovers or discards, the other no longer offers, and it goes on with the next one.
 #[test]
 fn work_another_copy_took_is_no_longer_offered() {
@@ -576,7 +576,7 @@ fn work_another_copy_only_started_to_recover_is_still_offered() {
         h.state_mut().ui.status.clear();
         h.get_by_label(button).click();
         h.run_steps(3);
-        assert!(h.state().ui.status.contains("Another SoundCraft") && !h.state().engine.is_dirty(), "{button}");
+        assert!(h.state().ui.status.contains("Another MOGA Sonido") && !h.state().engine.is_dirty(), "{button}");
         assert_eq!(h.state().leftovers, std::slice::from_ref(&left), "{button}");
     }
     // A crash lets go of the work and leaves it as it was.
@@ -1097,7 +1097,7 @@ fn earlier_version_opens_as_a_copy_and_keeps_newer_work() {
     let held = soundcraft_engine::autosave::claim(&offered[0]).unwrap();
     version.click();
     h.run_steps(3);
-    assert_eq!(h.state().ui.status, format!("Another SoundCraft is using “{}” right now.", offered[0].name));
+    assert_eq!(h.state().ui.status, format!("Another MOGA Sonido is using “{}” right now.", offered[0].name));
     assert_eq!(h.state().leftovers, offered);
     drop(held);
     h.get_by_label_contains("Open version 1").click();

@@ -289,15 +289,15 @@ try {
       Where-Object { $_[0] -in 'SC_USER_DESKTOP', 'SC_MACHINE_DESKTOP' } |
       ForEach-Object { $_ -join '|' })
     if ($desktopSearches.Count -ne 2 -or
-        'SoundcraftUserDesktop|1|Software\SoundCraft|DesktopShortcut|2' -notin $desktopSearches -or
-        'SoundcraftMachineDesktop|2|Software\SoundCraft|DesktopShortcut|2' -notin $desktopSearches -or
+        'SoundcraftUserDesktop|1|Software\MOGA Sonido|DesktopShortcut|2' -notin $desktopSearches -or
+        'SoundcraftMachineDesktop|2|Software\MOGA Sonido|DesktopShortcut|2' -notin $desktopSearches -or
         $desktopProperties.Count -ne 2 -or
         'SC_USER_DESKTOP|SoundcraftUserDesktop' -notin $desktopProperties -or
         'SC_MACHINE_DESKTOP|SoundcraftMachineDesktop' -notin $desktopProperties) {
       throw 'Desktop consent searches must read the same 32-bit registry view as the component and match the selected hive.'
     }
     $key = @(Read-Rows $database ("SELECT ``Root``, ``Key``, ``Name``, ``Value`` FROM ``Registry`` WHERE ``Registry`` = '{0}'" -f $component[0][1]) 4)
-    if ($key.Count -ne 1 -or ($key[0] -join '|') -ne '-1|Software\SoundCraft|DesktopShortcut|#1') {
+    if ($key.Count -ne 1 -or ($key[0] -join '|') -ne '-1|Software\MOGA Sonido|DesktopShortcut|#1') {
       throw 'Desktop consent must use a context-sensitive registry key path.'
     }
     $shortcut = @(Read-Rows $database 'SELECT `Directory_`, `Target`, `WkDir` FROM `Shortcut` WHERE `Component_` = ''SoundcraftDesktop''' 3)

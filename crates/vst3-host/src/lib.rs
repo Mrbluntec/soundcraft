@@ -1,4 +1,4 @@
-//! SoundCraft's VST3 plugin host.
+//! MOGA Sonido's VST3 plugin host.
 //!
 //! Scans the standard VST3 folders (plus `VST3_PATH`), loads `.vst3` bundles in-process and
 //! exposes each "Audio Module Class" as a [`soundcraft_dsp::Plugin`], so the mix engine treats
@@ -87,10 +87,10 @@ pub const ID_PREFIX: &str = "vst3:";
 #[cfg(not(target_arch = "wasm32"))]
 pub(crate) const FORMAT: &str = "VST3";
 
-/// The factory class category of audio processors (the only classes SoundCraft lists).
+/// The factory class category of audio processors (the only classes MOGA Sonido lists).
 pub const AUDIO_MODULE_CLASS: &str = "Audio Module Class";
 
-/// The 16-byte class id inside a `vst3:<32 hex digits>` SoundCraft id (`None` for other ids).
+/// The 16-byte class id inside a `vst3:<32 hex digits>` MOGA Sonido id (`None` for other ids).
 pub fn parse_id(id: &str) -> Option<[u8; 16]> {
     let hex = id.strip_prefix(ID_PREFIX)?;
     if hex.len() != 32 || !hex.is_ascii() {
@@ -107,7 +107,7 @@ pub fn parse_id(id: &str) -> Option<[u8; 16]> {
 /// One plugin found by a scan.
 #[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize)]
 pub struct Vst3Descriptor {
-    /// SoundCraft id: `vst3:<class_id>`.
+    /// MOGA Sonido id: `vst3:<class_id>`.
     pub id: String,
     /// The component's class id as 32 upper-case hex digits.
     pub class_id: String,

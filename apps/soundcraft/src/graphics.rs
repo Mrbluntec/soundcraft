@@ -98,7 +98,7 @@ pub fn configure(options: &mut NativeOptions, renderer: &Renderer, compiler_over
         // workaround without mutating process environment variables. GL is used only when
         // no hardware DirectX 12 adapter exists (`choose`), so a GPU with one never loads it.
         create.instance_descriptor.backends = renderer.backends();
-        // Auto loads whichever dxcompiler.dll the DLL search path finds; SoundCraft ships
+        // Auto loads whichever dxcompiler.dll the DLL search path finds; MOGA Sonido ships
         // none, and without a matching dxil.dll the unsigned-DXIL warning fails wgpu's
         // indirect-validation pipeline and loses the device before the first frame
         // (issue #185). FXC uses the compiler that is part of Windows.

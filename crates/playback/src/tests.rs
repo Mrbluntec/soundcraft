@@ -2228,7 +2228,7 @@ impl PluginEditor for SlowWindow {
     }
 }
 
-/// One UI frame can't wait for every window of slow plugins, or nothing in SoundCraft answers.
+/// One UI frame can't wait for every window of slow plugins, or nothing in MOGA Sonido answers.
 #[test]
 fn slow_plugin_windows_take_turns() {
     let mut side = Side::new(48_000.0, channel().1);
@@ -7958,7 +7958,7 @@ fn a_value_put_back_in_the_window_counts_once_blocks_run_playing_or_not() {
         side.open_editor(k).unwrap();
         opened_a_while_ago(&mut side, k);
         side.editor_edits();
-        // SoundCraft's own slider moves 8 away from what the plugin loaded with.
+        // MOGA Sonido's own slider moves 8 away from what the plugin loaded with.
         side.value_set(k);
         side.playing = playing;
         ran.store(true, Ordering::Relaxed);

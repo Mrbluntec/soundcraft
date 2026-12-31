@@ -226,7 +226,7 @@ fn utf8(path: &Path, bytes: Vec<u8>) -> Result<String> {
     String::from_utf8(bytes).map_err(|err| EngineError::Io(format!("{}: {err}", path.display())))
 }
 
-/// The largest session (`.scraft`) SoundCraft opens or saves. A session is read whole and parsed
+/// The largest session (`.scraft`) MOGA Sonido opens or saves. A session is read whole and parsed
 /// in one go, so a larger one is refused by its size before it is read, and never written (it
 /// could not be opened again); real sessions are far smaller.
 pub const MAX_SESSION_BYTES: u64 = 256 << 20;
@@ -5108,11 +5108,11 @@ fn discard_saving_copy(_file: &Path) -> Result<()> {
 
 /// Why a file under a copy's name is refused when it is not a copy [`write_in_place`] kept.
 #[cfg(unix)]
-const NOT_A_SAVING_COPY: &str = "not a copy this SoundCraft kept while saving; move it away to save again";
+const NOT_A_SAVING_COPY: &str = "not a copy this MOGA Sonido kept while saving; move it away to save again";
 
 /// What is in the file `backup`, the name of the copy kept for the file `target`: `None` when nothing
 /// is there. Refused, as a save is, when it is not a single regular file that this user may read, of
-/// the account SoundCraft runs as or of `target`'s owner, that no group or others may write unless
+/// the account MOGA Sonido runs as or of `target`'s owner, that no group or others may write unless
 /// they may write `target` too. Changes nothing.
 #[cfg(unix)]
 fn saving_copy_record(backup: &Path, target: &std::fs::Metadata) -> Result<Option<Vec<u8>>> {
@@ -5127,7 +5127,7 @@ fn saving_copy_record(backup: &Path, target: &std::fs::Metadata) -> Result<Optio
     if !held.is_file() || held.nlink() > 1 {
         return Err(failed(&"left by an interrupted save, but not a single regular file; move it away to save again"));
     }
-    // A save makes its copy private, as the account SoundCraft runs as, so that nobody else chooses what is
+    // A save makes its copy private, as the account MOGA Sonido runs as, so that nobody else chooses what is
     // written back. The file's owner can write the file anyway, and some volumes report one owner and mode
     // for every file, whoever made it.
     if held.uid() != rustix::process::geteuid().as_raw() && held.uid() != target.uid() {

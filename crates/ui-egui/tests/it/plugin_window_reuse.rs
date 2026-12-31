@@ -644,7 +644,7 @@ impl soundcraft_dsp::PluginEditor for AsideEditor {
     }
 }
 
-/// The system keeps a plugin's own window above SoundCraft's, where the questions are drawn: it
+/// The system keeps a plugin's own window above MOGA Sonido's, where the questions are drawn: it
 /// steps aside while one waits for an answer. The windows that leave the rest usable, and menus, don't move it.
 #[test]
 fn a_plugins_own_editor_steps_aside_for_a_question() {

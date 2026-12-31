@@ -51,7 +51,7 @@ pub(super) fn translate(source: &str) -> Option<&'static str> {
         "a clip on the timeline, which is removed too." => "un clip de la timeline, qui est aussi retiré.",
         "Ableton Link" => "Ableton Link",
         "About" => "À propos",
-        "About SoundCraft" => "À propos de SoundCraft",
+        "About MOGA Sonido" => "À propos de MOGA Sonido",
         "Activate HEAT" => "Activer HEAT",
         "Active audio end time is unknown (invalid session sample rate)" => {
             "La fin de l'audio actif est inconnue (fréquence d'échantillonnage de session invalide)"
@@ -310,8 +310,8 @@ pub(super) fn translate(source: &str) -> Option<&'static str> {
         "Delay (ticks)" => "Retard (ticks)",
         "Delay Compensation" => "Compensation du délai",
         "Delay compensation" => "Compensation du délai",
-        "Memory: SoundCraft {}; session audio in memory {:.1} MB; disk read-ahead {:.1} MB" => {
-            "Mémoire : SoundCraft {} ; audio de la session en mémoire {:.1} Mo ; lecture anticipée du disque {:.1} Mo"
+        "Memory: MOGA Sonido {}; session audio in memory {:.1} MB; disk read-ahead {:.1} MB" => {
+            "Mémoire : MOGA Sonido {} ; audio de la session en mémoire {:.1} Mo ; lecture anticipée du disque {:.1} Mo"
         }
         "{:.0} MB" => "{:.0} Mo",
         "Disk: {} files played from disk; {} samples read late, {} reads failed" => {
@@ -499,8 +499,8 @@ pub(super) fn translate(source: &str) -> Option<&'static str> {
         "Hide automation" => "Masquer l'automation",
         "Hide Track" => "Masquer la piste",
         "Hide Others" => "Masquer les autres",
-        "Hide SoundCraft" => "Masquer SoundCraft",
-        "Quit SoundCraft" => "Quitter SoundCraft",
+        "Hide MOGA Sonido" => "Masquer MOGA Sonido",
+        "Quit MOGA Sonido" => "Quitter MOGA Sonido",
         "Services" => "Services",
         "Settings..." => "Réglages...",
         "Show All" => "Tout afficher",
@@ -1195,14 +1195,14 @@ pub(super) fn translate(source: &str) -> Option<&'static str> {
         "Solo Safe" => "Solo protégé",
         "Sort" => "Trier",
         "Soundbase" => "Soundbase",
-        "SoundCraft" => "SoundCraft",
-        "SoundCraft hit an internal error (see the log). Restart SoundCraft to be safe." => {
-            "SoundCraft a rencontré une erreur interne (voir le journal). Redémarrez SoundCraft par précaution."
+        "MOGA Sonido" => "MOGA Sonido",
+        "MOGA Sonido hit an internal error (see the log). Restart MOGA Sonido to be safe." => {
+            "MOGA Sonido a rencontré une erreur interne (voir le journal). Redémarrez MOGA Sonido par précaution."
         }
-        "SoundCraft hit an internal error (see the log). Your changes were autosaved: save them, then restart SoundCraft." => {
-            "SoundCraft a rencontré une erreur interne (voir le journal). Vos modifications ont été enregistrées automatiquement : enregistrez-les, puis redémarrez SoundCraft."
+        "MOGA Sonido hit an internal error (see the log). Your changes were autosaved: save them, then restart MOGA Sonido." => {
+            "MOGA Sonido a rencontré une erreur interne (voir le journal). Vos modifications ont été enregistrées automatiquement : enregistrez-les, puis redémarrez MOGA Sonido."
         }
-        "SoundCraft Session" => "Session SoundCraft",
+        "MOGA Sonido Session" => "Session MOGA Sonido",
         "SoundFlow" => "SoundFlow",
         "Space Clips…" => "Espacer les clips…",
         "Spanish" => "Espagnol",
@@ -1373,8 +1373,8 @@ pub(super) fn translate(source: &str) -> Option<&'static str> {
         "Upper Gain" => "Gain supérieur",
         "Upper Solo" => "Solo supérieur",
         "Use" => "Utiliser",
-        "Use Reconnect audio device in Setup › Playback Engine, or restart SoundCraft." => {
-            "Utilisez Reconnecter le périphérique audio dans Configuration › Moteur de lecture, ou redémarrez SoundCraft."
+        "Use Reconnect audio device in Setup › Playback Engine, or restart MOGA Sonido." => {
+            "Utilisez Reconnecter le périphérique audio dans Configuration › Moteur de lecture, ou redémarrez MOGA Sonido."
         }
         "Use Reconnect audio device in Setup › Playback Engine." => {
             "Utilisez Reconnecter le périphérique audio dans Configuration › Moteur de lecture."

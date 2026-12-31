@@ -1,6 +1,6 @@
 [package]
 name = "soundcraft-winmm-midi"
-description = "SoundCraft MIDI input on Windows (WinMM): opens input ports and closes them without leaving a handle open or freeing what its callback still uses"
+description = "MOGA Sonido MIDI input on Windows (WinMM): opens input ports and closes them without leaving a handle open or freeing what its callback still uses"
 version.workspace = true
 edition.workspace = true
 license.workspace = true

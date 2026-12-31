@@ -90,7 +90,7 @@ pub(crate) fn show(app: &mut SoundApp, ctx: &egui::Context) -> bool {
 fn body(app: &mut SoundApp, ui: &mut egui::Ui) {
     let section = app.extra.look.section.min(SECTIONS.len() - 1);
     // The sidebar, the footer and the colour rows are the way back from a look that is hard to read, so they keep
-    // SoundCraft's own colours; the preview, General's settings and the rest of the app show the look.
+    // MOGA Sonido's own colours; the preview, General's settings and the rest of the app show the look.
     let own = crate::theme::builtin_visuals(crate::look::showing());
     let own_panel = egui::Frame::side_top_panel(ui.style()).fill(own.panel_fill);
     egui::Panel::bottom("look_footer").frame(own_panel).show(ui, |ui| {
@@ -152,7 +152,7 @@ fn footer(app: &mut SoundApp, ui: &mut egui::Ui, section: &LookSection) {
         if export.clicked()
             && commit_drafts(app, ui.ctx())
             && let Some(pick) = &app.services.pick_save
-            && let Some(path) = pick("ui.theme.export", std::path::Path::new("SoundCraft look.json"))
+            && let Some(path) = pick("ui.theme.export", std::path::Path::new("MOGA Sonido look.json"))
         {
             let result = app.run("ui.theme.export", json!({"path": path.display().to_string()}));
             report(app, ui.ctx(), result, "Look exported");
@@ -274,7 +274,7 @@ fn section_body(app: &mut SoundApp, ui: &mut egui::Ui, section: &LookSection) {
 }
 
 /// One colour: its label, a swatch that opens a picker, the hex field (the keyboard's way in) and, when the user has
-/// changed it, the word Custom and a Reset. Warnings under it wrap at `right`. Its words use SoundCraft's own colours,
+/// changed it, the word Custom and a Reset. Warnings under it wrap at `right`. Its words use MOGA Sonido's own colours,
 /// so no look can hide them.
 fn color_row(app: &mut SoundApp, ui: &mut egui::Ui, t: &Tokens, mode: Mode, token: ColorToken, label: &'static str, right: f32) {
     let Some(current) = token_color(t, token) else { return };
@@ -321,7 +321,7 @@ fn color_row(app: &mut SoundApp, ui: &mut egui::Ui, t: &Tokens, mode: Mode, toke
         if app.ui.custom_look.color(mode, token).is_some() {
             ui.label(RichText::new(text("Custom")).font(regular(11.0)).color(own.text_dim));
             let reset = ui.scope_builder(egui::UiBuilder::new().scope_id(row.with("reset")), |ui| ui.button(text("Reset"))).inner;
-            let reset = reset.on_hover_text(text("Go back to SoundCraft's color"));
+            let reset = reset.on_hover_text(text("Go back to MOGA Sonido's color"));
             // Every changed row has a Reset, so each one's name says which color it is for, after the word it shows.
             let reset_name = format!("{}, {swatch_name}", text("Reset"));
             reset.widget_info(|| egui::WidgetInfo::labeled(egui::Role::Button, ui.is_enabled(), reset_name.as_str()));
@@ -597,7 +597,7 @@ mod tests {
     use egui_kittest::Harness;
     use egui_kittest::kittest::{NodeT as _, Queryable as _};
 
-    /// SoundCraft's own colours back in force when the test ends, even a failing one. Declare it after the lock.
+    /// MOGA Sonido's own colours back in force when the test ends, even a failing one. Declare it after the lock.
     struct BuiltinAfter;
 
     impl Drop for BuiltinAfter {
@@ -722,7 +722,7 @@ mod tests {
             h.run_steps(3);
             h.get_by_role_and_label(Role::ComboBox, "Look").click();
             h.run_steps(3);
-            // The menu bar has a "SoundCraft" of its own, left of the window.
+            // The menu bar has a "MOGA Sonido" of its own, left of the window.
             let left = h.get_by_role_and_label(Role::ComboBox, "Look").rect().left() - 20.0;
             h.query_all_by_role_and_label(Role::Button, name).find(|n| n.rect().left() >= left).unwrap().scroll_to_me();
             h.run_steps(3);
@@ -733,9 +733,9 @@ mod tests {
         let nord = &crate::look::PRESETS.iter().find(|p| p.name == "Nord").unwrap().look;
         assert_ne!(*nord, ours);
         assert_eq!(h.state().ui.custom_look, *nord, "choosing a look puts its colors in force");
-        choose(&mut h, "SoundCraft");
+        choose(&mut h, "MOGA Sonido");
         assert_eq!(h.state().ui.custom_look, Default::default());
-        // Typed for SoundCraft's look and not entered.
+        // Typed for MOGA Sonido's look and not entered.
         h.state_mut().extra.look.drafts.insert((DraftMode::Dark, ColorToken::SurfacePanel.path()), "#123456".into());
         choose(&mut h, "Custom");
         assert_eq!(h.state().ui.custom_look, ours, "a color typed for another look does not replace yours");

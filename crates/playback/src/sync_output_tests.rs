@@ -1235,14 +1235,14 @@ fn hardware_a_real_port_opened_for_a_removed_route_is_free_again() {
     #[cfg(unix)]
     let virtual_in = std::env::var("SC_REAP_PORT").is_err().then(|| {
         use midir::os::unix::VirtualInput;
-        let input = midir::MidiInput::new("SoundCraft reap test in").unwrap();
+        let input = midir::MidiInput::new("MOGA Sonido reap test in").unwrap();
         input.create_virtual("SCReapTest", move |_, bytes, _| drop(got_tx.send(bytes.to_vec())), ()).unwrap()
     });
     let part = std::env::var("SC_REAP_PORT").unwrap_or_else(|_| "SCReapTest".to_owned());
     // Whether the port takes one client at a time: then a connection left open blocks others.
     let exclusive = {
-        let first = connect("SoundCraft reap probe 1", &part).expect("the port opens");
-        let second = connect("SoundCraft reap probe 2", &part);
+        let first = connect("MOGA Sonido reap probe 1", &part).expect("the port opens");
+        let second = connect("MOGA Sonido reap probe 2", &part);
         drop(first);
         second.is_err()
     };
@@ -1255,7 +1255,7 @@ fn hardware_a_real_port_opened_for_a_removed_route_is_free_again() {
     let opener = ports::Opener::new(move |label: &str| {
         let _ = started_tx.send(());
         let _ = gate.lock().unwrap().recv();
-        connect("SoundCraft reap test", &opened_part).map(|c| (Real(c, closed_tx.clone()), None)).map_err(|e| format!("MIDI output {label}: {e}"))
+        connect("MOGA Sonido reap test", &opened_part).map(|c| (Real(c, closed_tx.clone()), None)).map_err(|e| format!("MIDI output {label}: {e}"))
     });
     let view = View::default();
     view.lock().unwrap().push(block(Instant::now(), 0., 48_000. * 600., Duration::ZERO));
@@ -1269,7 +1269,7 @@ fn hardware_a_real_port_opened_for_a_removed_route_is_free_again() {
     let at = Instant::now();
     assert!(closed.recv_timeout(Duration::from_secs(2)).is_ok(), "the connection for the removed route is closed");
     eprintln!("closed {:?} after the open was let go (includes the open itself)", at.elapsed());
-    let mut other = connect("SoundCraft reap other client", &part).expect("another client opens the port");
+    let mut other = connect("MOGA Sonido reap other client", &part).expect("another client opens the port");
     other.send(&[0x90, 60, 100]).unwrap();
     other.send(&[0x80, 60, 0]).unwrap();
     #[cfg(unix)]

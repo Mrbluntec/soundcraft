@@ -1,4 +1,4 @@
-//! Map a seekable AAF preview onto editable SoundCraft tracks. Selected tracks share complete decoded sources
+//! Map a seekable AAF preview onto editable MOGA Sonido tracks. Selected tracks share complete decoded sources
 //! and each edit retains its original source offset. The caller commits the completely built session in one undo step.
 use super::{bad, selection};
 mod level;

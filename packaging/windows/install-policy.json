@@ -1,6 +1,6 @@
 {
   "id": "soundcraft",
-  "name": "SoundCraft",
+  "name": "MOGA Sonido",
   "upgradeCode": "EE53D3E5-D0AE-40F9-808D-9417FDEBF61A",
   "sources": [
     "soundcraft.wxs"
@@ -18,63 +18,63 @@
   "registry": [
     [
       "-1",
-      "Software\\Classes\\SoundCraft.Audio\\shell\\open\\command",
+      "Software\\Classes\\MOGA Sonido.Audio\\shell\\open\\command",
       "",
       "\"[#SoundcraftExe]\" \"%1\""
     ],
     [
       "-1",
-      "Software\\Classes\\SoundCraft.Midi\\shell\\open\\command",
+      "Software\\Classes\\MOGA Sonido.Midi\\shell\\open\\command",
       "",
       "\"[#SoundcraftExe]\" \"%1\""
     ],
     [
       "-1",
       "Software\\Classes\\.wav\\OpenWithProgids",
-      "SoundCraft.Audio",
+      "MOGA Sonido.Audio",
       ""
     ],
     [
       "-1",
       "Software\\Classes\\.aif\\OpenWithProgids",
-      "SoundCraft.Audio",
+      "MOGA Sonido.Audio",
       ""
     ],
     [
       "-1",
       "Software\\Classes\\.aiff\\OpenWithProgids",
-      "SoundCraft.Audio",
+      "MOGA Sonido.Audio",
       ""
     ],
     [
       "-1",
       "Software\\Classes\\.flac\\OpenWithProgids",
-      "SoundCraft.Audio",
+      "MOGA Sonido.Audio",
       ""
     ],
     [
       "-1",
       "Software\\Classes\\.mp3\\OpenWithProgids",
-      "SoundCraft.Audio",
+      "MOGA Sonido.Audio",
       ""
     ],
     [
       "-1",
       "Software\\Classes\\.mid\\OpenWithProgids",
-      "SoundCraft.Midi",
+      "MOGA Sonido.Midi",
       ""
     ],
     [
       "-1",
       "Software\\Classes\\.midi\\OpenWithProgids",
-      "SoundCraft.Midi",
+      "MOGA Sonido.Midi",
       ""
     ],
     [
       "-1",
       "Software\\Classes\\Applications\\soundcraft.exe",
       "FriendlyAppName",
-      "SoundCraft"
+      "MOGA Sonido"
     ],
     [
       "-1",

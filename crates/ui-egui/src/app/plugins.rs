@@ -80,13 +80,13 @@ fn plugin_id(s: &soundcraft_model::Session, (track, slot): (TrackId, usize)) -> 
 pub(crate) fn unanswered_note(u: &soundcraft_engine::autosave::Unanswered) -> String {
     if u.others {
         return crate::localized_format!(
-            "{plugin} on {track} stopped answering while SoundCraft read its settings. The newest changes to them, and to those of other plugins, may be missing from this copy.",
+            "{plugin} on {track} stopped answering while MOGA Sonido read its settings. The newest changes to them, and to those of other plugins, may be missing from this copy.",
             plugin = u.plugin,
             track = u.track
         );
     }
     crate::localized_format!(
-        "{plugin} on {track} stopped answering while SoundCraft read its settings. The newest changes to them may be missing from this copy.",
+        "{plugin} on {track} stopped answering while MOGA Sonido read its settings. The newest changes to them may be missing from this copy.",
         plugin = u.plugin,
         track = u.track
     )
@@ -486,7 +486,7 @@ impl SoundApp {
     }
 
     /// As [`Self::execute_in_gesture`], for values of `t`'s instrument turned in its own window, `param` one of them.
-    /// They belong to that turn, unless a gesture in SoundCraft's own window is going on.
+    /// They belong to that turn, unless a gesture in MOGA Sonido's own window is going on.
     fn store_instrument_turn(&mut self, id: &str, params: &Value, t: TrackId, param: &str) -> bool {
         // A step open only because a control has the keyboard has nothing to do with it. The instrument's own panel does:
         // turning a knob there can move other values, which are part of that step.
@@ -1218,7 +1218,7 @@ impl SoundApp {
         self.correct_editor(t, slot, param, held);
     }
 
-    /// A value of `t`'s instrument was set in SoundCraft's own panel: the others the plugin reports
+    /// A value of `t`'s instrument was set in MOGA Sonido's own panel: the others the plugin reports
     /// as a result are edits (inserts say so through [`Self::correct_editor`]).
     pub(crate) fn instrument_value_set(&mut self, t: TrackId) {
         self.instrument_panel_step = self.engine.merge_step().map(|step| (t, step));
@@ -1405,7 +1405,7 @@ impl SoundApp {
         }
     }
 
-    /// The pointer was pressed in one of SoundCraft's own windows: a turn in a plugin's window is over, and what is dragged now is
+    /// The pointer was pressed in one of MOGA Sonido's own windows: a turn in a plugin's window is over, and what is dragged now is
     /// a step of its own. While a track may write automation both would have the same merge key.
     pub(crate) fn end_plugin_turn(&mut self) {
         if let Some(turn) = self.plugin_turn.take_if(|turn| turn.in_window)
@@ -1452,7 +1452,7 @@ pub(crate) struct HistoryMove {
 pub(crate) struct PluginTurn {
     key: String,
     at: web_time::Instant,
-    /// Made in the plugin's own window, not in SoundCraft's panel.
+    /// Made in the plugin's own window, not in MOGA Sonido's panel.
     in_window: bool,
 }
 

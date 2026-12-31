@@ -3,10 +3,10 @@
 <!-- AppStream metadata (software centres, Flathub). Template: package.sh and the Flatpak
      manifest substitute @VERSION@ and @DATE@ from Cargo.toml and the build date. -->
 <component type="desktop-application">
-  <id>ai.storyteller.soundcraft</id>
+  <id>ec.moga.sonido</id>
   <metadata_license>CC0-1.0</metadata_license>
   <project_license>MIT OR Apache-2.0</project_license>
-  <name>SoundCraft</name>
+  <name>MOGA Sonido</name>
   <summary>Record, edit and mix audio and MIDI</summary>
   <summary xml:lang="ru">Запись, редактирование и сведение аудио и MIDI</summary>
   <developer id="ai.storyteller">
@@ -14,11 +14,11 @@
   </developer>
   <description>
     <p>
-      SoundCraft is an open-source, native digital audio workstation. Record, edit and mix
+      MOGA Sonido is an open-source, native digital audio workstation. Record, edit and mix
       multitrack audio and MIDI in Edit and Mix windows that work the way studio engineers expect.
     </p>
     <p xml:lang="ru">
-      SoundCraft — открытая нативная цифровая звуковая рабочая станция. Записывайте,
+      MOGA Sonido — открытая нативная цифровая звуковая рабочая станция. Записывайте,
       редактируйте и сводите многодорожечное аудио и MIDI в окнах «Правка» и «Микшер»,
       которые работают так, как привыкли звукорежиссёры.
     </p>
@@ -35,8 +35,8 @@
       <li xml:lang="ru">Командная строка без окна и сервер MCP для сценариев и агентов</li>
     </ul>
   </description>
-  <launchable type="desktop-id">ai.storyteller.soundcraft.desktop</launchable>
-  <icon type="stock">ai.storyteller.soundcraft</icon>
+  <launchable type="desktop-id">ec.moga.sonido.desktop</launchable>
+  <icon type="stock">ec.moga.sonido</icon>
   <!-- Only url types known to appstream 0.15 (Ubuntu 22.04, where CI validates): no vcs-browser. -->
   <url type="homepage">https://getartcraft.com/apps/soundcraft</url>
   <url type="bugtracker">https://github.com/storytold/soundcraft/issues</url>

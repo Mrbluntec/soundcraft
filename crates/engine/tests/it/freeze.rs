@@ -404,7 +404,7 @@ fn settings_a_plugin_had_before_are_not_taken_for_the_rendered_ones() {
     let insert = |e: &mut Engine, plugin: &str| e.execute("mix.insert", &json!({"track": "Kick", "slot": "a", "plugin": plugin})).unwrap();
     let step = |e: &mut Engine| e.execute("track.color", &json!({"tracks": ["Snare"], "color": [17, 34, 51]})).unwrap();
 
-    // A knob moved in SoundCraft, then the plugin's own undo takes that back without a report.
+    // A knob moved in MOGA Sonido, then the plugin's own undo takes that back without a report.
     let mut e = demo_engine();
     insert(&mut e, "gain");
     read(&mut e, "quiet", false);
@@ -429,7 +429,7 @@ fn settings_a_plugin_had_before_are_not_taken_for_the_rendered_ones() {
     assert!(e.undo() && e.undo());
     assert!(!track(e.session(), "Kick").frozen, "the plugin holds the second setting");
 
-    // A knob moved in SoundCraft and taken back is what was rendered again.
+    // A knob moved in MOGA Sonido and taken back is what was rendered again.
     let mut e = demo_engine();
     insert(&mut e, "gain");
     read(&mut e, "quiet", false);

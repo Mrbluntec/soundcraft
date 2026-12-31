@@ -317,7 +317,7 @@ pub fn target(e: &Engine, cmd: &str, p: &Value, unsaved: bool) -> Result<Leftove
     let found = named.next().filter(|_| named.next().is_none());
     found.ok_or_else(|| {
         let why = refused.map(|why| format!("; {why}")).unwrap_or_default();
-        bad(cmd, format!("no unsaved work at {dir}: pass a `dir` from session.recovery.list (work a running SoundCraft holds isn't listed){why}"))
+        bad(cmd, format!("no unsaved work at {dir}: pass a `dir` from session.recovery.list (work a running MOGA Sonido holds isn't listed){why}"))
     })
 }
 

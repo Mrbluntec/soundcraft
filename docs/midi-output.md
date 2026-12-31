@@ -26,11 +26,11 @@ sending. A new track sends nothing until you choose.
 
 - Everything the track plays goes out on the chosen channel, whatever channel it was recorded on.
 - A channel that another track already plays to on the same port is marked **in use**.
-- Ports with the same name get numbered names, such as "DIN" and "DIN (2)". SoundCraft remembers
+- Ports with the same name get numbered names, such as "DIN" and "DIN (2)". MOGA Sonido remembers
   which physical port each name stood for, the ports of the same name beside a port a track uses
   included (also one connected while that port is open), so the numbers stay with the same ports
   after a restart: with "DIN" unplugged, the other interface stays "DIN (2)" and the tracks on
-  "DIN" read (unavailable) rather than playing to it. SoundCraft keeps up to 256 such names: near
+  "DIN" read (unavailable) rather than playing to it. MOGA Sonido keeps up to 256 such names: near
   that limit the name in use is saved before the other ports' names, and the other ports of the
   same name ("DIN (2)", "DIN (3)") are then saved even when the list is full, as they are what
   keeps it apart; only with that many already saved is a name newly used not saved, and then a
@@ -38,9 +38,9 @@ sending. A new track sends nothing until you choose.
 - Ports are listed by the names the MIDI input list uses: on Linux without the ALSA client prefix
   and sequencer address ("UM-ONE MIDI 1", not "UM-ONE:UM-ONE MIDI 1 24:0"), and the kernel's
   loopback port as "Midi Through" ("Midi Through 0", "Midi Through 1" when there are several).
-- On Linux, SoundCraft's own ALSA ports are in neither list: the port each open MIDI input
-  receives on (`SoundCraft:in`) and the port each open MIDI output sends from
-  (`SoundCraft MIDI output`). Sending to them would go straight back into SoundCraft.
+- On Linux, MOGA Sonido's own ALSA ports are in neither list: the port each open MIDI input
+  receives on (`MOGA Sonido:in`) and the port each open MIDI output sends from
+  (`MOGA Sonido MIDI output`). Sending to them would go straight back into MOGA Sonido.
 - A port that comes back with a new system identity (CoreMIDI gives a port that is created again a
   new one; ALSA a device that comes back as another client) keeps its tracks when no other port has
   its name. Ports that share a name are told
@@ -48,16 +48,16 @@ sending. A new track sends nothing until you choose.
   port, such as "DIN (3)", and its tracks need choosing again.
 - A port that is unplugged stays chosen and reads **(unavailable)** on the selector, in the
   warning colour (orange) the Playback Engine window uses for a MIDI input that could not be
-  opened ("unavailable" is the word an established DAW uses for missing hardware, and SoundCraft for a
+  opened ("unavailable" is the word an established DAW uses for missing hardware, and MOGA Sonido for a
   missing audio device). Where the strip is too narrow for the whole text, it ends in "…" and
   hovering the selector shows the port, channel and **unavailable** in full. The status line
   says the same, in the current language, and names the tracks that play to the port, such as
   "MIDI output UM-ONE unavailable for Synth 1, Pad". The message goes away when the port is
   back, or when no active track uses it any more (an inactive track sends nothing, so its port
   is not opened).
-- SoundCraft checks the ports it has open against the port list once a second, so an unplugged
+- MOGA Sonido checks the ports it has open against the port list once a second, so an unplugged
   port is noticed within about a second, playing or stopped (one unplugged and plugged back in
-  within that second can go unnoticed). When the port comes back, SoundCraft reconnects within a
+  within that second can go unnoticed). When the port comes back, MOGA Sonido reconnects within a
   second or two and sends sustain pedal up and All Notes Off on the channels played on since the
   port was last opened, in case the device still holds notes it never heard end (a Stop's
   Note-Offs sent while the port was failing are lost), and again at the next reconnect if the
@@ -74,7 +74,7 @@ Choosing an output does not change the track's instrument plug-in or audio outpu
 with an instrument and an external output plays both, the same notes on each.
 
 To hear an external synth whose audio comes back into the interface, add an Aux Input track whose
-input is the synth's return. An instrument track has no audio input in SoundCraft yet, so
+input is the synth's return. An instrument track has no audio input in MOGA Sonido yet, so
 monitoring the return on the instrument track itself, as an established DAW does, is not
 available.
 
@@ -114,7 +114,7 @@ available.
   audio device reports no output timing."
   Compensation comes back on its own once the device reports its timing. A device that stops
   reporting after it did keeps the last measured latency, and the status line says that instead.
-  Without an audio device (SoundCraft's silent clock), the output is not delayed.
+  Without an audio device (MOGA Sonido's silent clock), the output is not delayed.
 
 ## 4. Stop, locate, mute and All MIDI Notes Off
 
@@ -139,11 +139,11 @@ available.
 ## 5. Troubleshooting
 
 - **Doubled or stuck notes on a keyboard synth**: switch its Local Control off if you also play its
-  own keys while SoundCraft plays it.
+  own keys while MOGA Sonido plays it.
 - **Windows**: a WinMM port can usually be opened by one program at a time. Close other programs
   that use the port.
-- **A port is missing from the list**: SoundCraft lists ports every two seconds. A port whose driver
-  gives two ports the same identity is not offered, because SoundCraft could not tell them apart.
+- **A port is missing from the list**: MOGA Sonido lists ports every two seconds. A port whose driver
+  gives two ports the same identity is not offered, because MOGA Sonido could not tell them apart.
 
 ## 6. Automation interface
 

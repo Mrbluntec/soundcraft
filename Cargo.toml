@@ -67,7 +67,7 @@ asio-sys = { git = "https://github.com/storytold/cpal", rev = "46a1628163deed5c3
 # (already used by cpal) or coremidi + coremidi-sys. On Windows, MIDI input goes through
 # soundcraft-winmm-midi (#1890). Its Android and web dependencies (jni, android-build,
 # java-locator, dlopen2, process_path, wasm-bindgen) are in Cargo.lock because the lock file
-# covers every target, and are never compiled for SoundCraft; its Windows one (`windows`) is
+# covers every target, and are never compiled for MOGA Sonido; its Windows one (`windows`) is
 # built only for the other crates that use it (cpal among them).
 midir = "=0.11.2"
 

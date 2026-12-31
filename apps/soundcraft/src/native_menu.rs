@@ -271,8 +271,8 @@ impl NativeMenu {
             ctx: ctx.clone(),
             others,
         };
-        let app_menu = Submenu::new("SoundCraft", true);
-        native.add_item(app, &app_menu, "About SoundCraft", "", Some("window.about".into()))?;
+        let app_menu = Submenu::new("MOGA Sonido", true);
+        native.add_item(app, &app_menu, "About MOGA Sonido", "", Some("window.about".into()))?;
         native.add_item(app, &app_menu, menus::SETTINGS_MENU_LABEL, "", Some("setup.preferences".into()))?;
         native.add_item(app, &app_menu, "Session Info", "", Some("window.session_info".into()))?;
         native.add_item(app, &app_menu, "Session Audio Health", "", Some("window.audio_health".into()))?;
@@ -282,7 +282,7 @@ impl NativeMenu {
         native.predefined_items.push((services, "Services".into()));
         app_menu.append(&PredefinedMenuItem::separator())?;
         // muda's own Hide items take ⌘H and ⌥⌘H, which are Heal Separation and Copy to Send.
-        for (id, label) in [("hide", "Hide SoundCraft"), ("hide_others", "Hide Others")] {
+        for (id, label) in [("hide", "Hide MOGA Sonido"), ("hide_others", "Hide Others")] {
             let item = MenuItem::with_id(id, localization::text(label), true, None);
             app_menu.append(&item)?;
             native.plain_items.push((item, label.into()));
@@ -291,7 +291,7 @@ impl NativeMenu {
         app_menu.append(&show_all)?;
         native.predefined_items.push((show_all, "Show All".into()));
         app_menu.append(&PredefinedMenuItem::separator())?;
-        native.add_item(app, &app_menu, "Quit SoundCraft", "", Some("app.quit".into()))?;
+        native.add_item(app, &app_menu, "Quit MOGA Sonido", "", Some("app.quit".into()))?;
         native.menu.append(&app_menu)?;
         let aliases = menus::ui_aliases();
         for root in menus::menu_tree(true) {

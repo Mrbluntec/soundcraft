@@ -59,7 +59,7 @@ fn not_found() -> std::io::Error {
 #[track_caller]
 fn assert_refused(got: &Invoke, port: u16) {
     assert_eq!((got.code, got.stdout.as_str()), (1, ""));
-    let prefix = format!("error: cannot reach SoundCraft at 127.0.0.1:{port}: ");
+    let prefix = format!("error: cannot reach MOGA Sonido at 127.0.0.1:{port}: ");
     let reason = got.stderr.strip_prefix(&prefix).unwrap_or_else(|| panic!("{}", got.stderr));
     let refused = reason.contains(" (os error ") && reason.ends_with(")\n");
     assert!(refused || reason == "connection timed out\n", "{}", got.stderr);
@@ -69,7 +69,7 @@ fn assert_refused(got: &Invoke, port: u16) {
 fn top_level_help_lists_every_subcommand_on_stdout() {
     let long = invoke(&["--help"]);
     let help = assert_help(&long);
-    assert!(help.starts_with("soundcraft-cli: SoundCraft without a window\n\nUsage: soundcraft-cli <COMMAND>\n"), "{help}");
+    assert!(help.starts_with("soundcraft-cli: MOGA Sonido without a window\n\nUsage: soundcraft-cli <COMMAND>\n"), "{help}");
     for sub in ["info", "convert", "run", "script", "commands", "describe", "app", "mcp", "parity", "plugins", "help"] {
         assert!(help.contains(&format!("\n  {sub} ")), "{sub}: {help}");
     }
@@ -348,7 +348,7 @@ fn play_and_record_say_they_need_the_window() {
     for id in ["transport.play", "transport.toggle", "transport.record", "transport.half_speed", "transport.play_selection", "edit.play_timeline"] {
         let got = invoke(&["run", "--demo", "--cmd", id]);
         assert_eq!((got.code, got.stdout.as_str()), (1, ""), "{id}");
-        assert!(got.stderr.contains("needs the open SoundCraft window"), "{id}: {}", got.stderr);
+        assert!(got.stderr.contains("needs the open MOGA Sonido window"), "{id}: {}", got.stderr);
     }
     let got = invoke(&["run", "--demo", "--cmd", "transport.stop", "--cmd", r#"transport.locate={"at":48000}"#]);
     assert_eq!((got.code, got.stderr.as_str()), (0, ""), "{}", got.stdout);
@@ -369,7 +369,7 @@ fn run_command_failures() {
     // A window command (#2242) says it needs the window rather than that it is unknown.
     assert_fails(
         &invoke(&["run", "--cmd", "window.plugin"]),
-        "window.plugin: `window.plugin` is not available: it needs the open SoundCraft window: run it through `soundcraft-cli app` while SoundCraft is open",
+        "window.plugin: `window.plugin` is not available: it needs the open MOGA Sonido window: run it through `soundcraft-cli app` while MOGA Sonido is open",
     );
     assert_fails(&invoke(&["run", "--in", "nope.scraft"]), &format!("nope.scraft: {}", not_found()));
     assert_fails(&invoke(&["run", "--in=nope.scraft"]), &format!("nope.scraft: {}", not_found()));

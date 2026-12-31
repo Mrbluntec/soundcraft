@@ -1719,19 +1719,19 @@ pub(crate) fn tidy_port_name(raw: &str) -> String {
     if s.is_empty() { "MIDI input".to_string() } else { s.to_string() }
 }
 
-/// The ALSA clients SoundCraft makes: one per input connection ([`backend`], with a port "in"
+/// The ALSA clients MOGA Sonido makes: one per input connection ([`backend`], with a port "in"
 /// that takes input) and one per output connection (`sync_output::ports`, with a port of the
 /// client's name that gives output).
 #[cfg(any(test, target_os = "linux", target_os = "macos", target_os = "windows"))]
-pub(crate) const INPUT_CLIENT: &str = "SoundCraft";
+pub(crate) const INPUT_CLIENT: &str = "MOGA Sonido";
 #[cfg(any(test, target_os = "linux", target_os = "macos", target_os = "windows"))]
-pub(crate) const OUTPUT_CLIENT: &str = "SoundCraft MIDI output";
+pub(crate) const OUTPUT_CLIENT: &str = "MOGA Sonido MIDI output";
 
 /// Whether `raw`, as midir names an ALSA port (`client:port client_id:port_id`), is a port of a
-/// client SoundCraft made ([`INPUT_CLIENT`], [`OUTPUT_CLIENT`]). The ALSA sequencer lists those
-/// ports to every program, SoundCraft included: the port an input connection receives on would
+/// client MOGA Sonido made ([`INPUT_CLIENT`], [`OUTPUT_CLIENT`]). The ALSA sequencer lists those
+/// ports to every program, MOGA Sonido included: the port an input connection receives on would
 /// be offered as an output, and the port an output connection sends from as an input, each a
-/// MIDI loop straight back into SoundCraft. Neither list offers them. A CoreMIDI or WinMM name
+/// MIDI loop straight back into MOGA Sonido. Neither list offers them. A CoreMIDI or WinMM name
 /// has no sequencer address and is never one: those systems do not list a connection's own port.
 #[cfg(any(test, target_os = "linux", target_os = "macos", target_os = "windows"))]
 pub(crate) fn own_alsa_port(raw: &str) -> bool {
@@ -1742,8 +1742,8 @@ pub(crate) fn own_alsa_port(raw: &str) -> bool {
     address && [INPUT_CLIENT, OUTPUT_CLIENT].iter().any(|c| head.strip_prefix(c).is_some_and(|rest| rest.starts_with(':')))
 }
 
-/// Whether a port the system lists is offered in SoundCraft's port lists: all of them but
-/// SoundCraft's own ALSA ports ([`own_alsa_port`]).
+/// Whether a port the system lists is offered in MOGA Sonido's port lists: all of them but
+/// MOGA Sonido's own ALSA ports ([`own_alsa_port`]).
 #[cfg(any(test, target_os = "linux", target_os = "macos", target_os = "windows"))]
 pub(crate) fn offered_port(raw: &str) -> bool {
     !(cfg!(target_os = "linux") && own_alsa_port(raw))
@@ -2030,7 +2030,7 @@ mod backend {
                 Some(s) => s,
                 None => sys::Scanner::new()?,
             };
-            // SoundCraft's own ALSA ports are left out ([`super::offered_port`]).
+            // MOGA Sonido's own ALSA ports are left out ([`super::offered_port`]).
             let found: Vec<sys::Port> = scanner.ports().into_iter().filter(|p| super::offered_port(&p.raw)).collect();
             let listed: Vec<(String, String)> = found.iter().map(|p| (p.identity.clone(), p.raw.clone())).collect();
             let names = assign_names(&mut self.names, &listed);
@@ -2059,7 +2059,7 @@ mod backend {
                 if enabled && !open && sys::is_stuck(port) {
                     // Opening it again would look connected and deliver nothing.
                     if !self.told.contains(&port.identity) {
-                        log::warn!("MIDI input {name}: restart SoundCraft to use it again (its previous connection could not be closed)");
+                        log::warn!("MIDI input {name}: restart MOGA Sonido to use it again (its previous connection could not be closed)");
                         self.told.push(port.identity.clone());
                     }
                 } else if enabled && !open {
@@ -2537,15 +2537,15 @@ mod tests {
     #[test]
     fn soundcrafts_own_alsa_ports_are_told_from_other_ports() {
         // midir names an ALSA port `client:port client_id:port_id`. Each input connection is a
-        // client "SoundCraft" with a port "in" that takes input, so the output list shows it;
-        // each output connection is a client "SoundCraft MIDI output" with a port of that name
+        // client "MOGA Sonido" with a port "in" that takes input, so the output list shows it;
+        // each output connection is a client "MOGA Sonido MIDI output" with a port of that name
         // that gives output, so the input list shows it.
-        assert!(own_alsa_port("SoundCraft:in 128:0"));
-        assert!(own_alsa_port("SoundCraft MIDI output:SoundCraft MIDI output 129:0"));
+        assert!(own_alsa_port("MOGA Sonido:in 128:0"));
+        assert!(own_alsa_port("MOGA Sonido MIDI output:MOGA Sonido MIDI output 129:0"));
         // Other clients, a test device of ours included, are anyone's.
         for raw in [
             "Midi Through:Midi Through Port-0 14:0",
-            "SoundCraft test device:soundcraft-test-1 130:0",
+            "MOGA Sonido test device:soundcraft-test-1 130:0",
             "VMPK Output:out 130:0",
             "SoundCraftX:in 131:0",
         ] {
@@ -2553,7 +2553,7 @@ mod tests {
         }
         // CoreMIDI and WinMM names have no sequencer address: never taken for ours, so those
         // lists stay as they were, whatever a device calls itself.
-        for raw in ["SoundCraft", "SoundCraft:in", "SoundCraft MIDI output", "MIDIOUT2 (SoundCraft)", "IAC Driver Bus 1", ""] {
+        for raw in ["MOGA Sonido", "MOGA Sonido:in", "MOGA Sonido MIDI output", "MIDIOUT2 (MOGA Sonido)", "IAC Driver Bus 1", ""] {
             assert!(!own_alsa_port(raw), "{raw}");
         }
     }
@@ -3157,7 +3157,7 @@ mod tests {
         use midir::ext::VirtualOutput;
         use std::time::{Duration, Instant};
         let name = format!("soundcraft-test-{}", std::process::id());
-        let device = midir::MidiOutput::new("SoundCraft test device").ok().and_then(|o| o.create_virtual(&name).ok());
+        let device = midir::MidiOutput::new("MOGA Sonido test device").ok().and_then(|o| o.create_virtual(&name).ok());
         let Some(mut device) = device else {
             eprintln!("skipped: this machine has no MIDI service to make a virtual device with");
             return;
@@ -3233,7 +3233,7 @@ mod tests {
             }
             return;
         }
-        let Ok(out) = midir::MidiOutput::new("SoundCraft test program") else {
+        let Ok(out) = midir::MidiOutput::new("MOGA Sonido test program") else {
             eprintln!("skipped: this machine has no MIDI service to make a virtual device with");
             return;
         };

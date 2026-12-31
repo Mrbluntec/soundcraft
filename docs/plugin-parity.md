@@ -12,7 +12,7 @@ are tried by hand: [plugin-matrix.md](plugin-matrix.md).
 
 ## Built-in processors (measured from `crates/dsp/src/plugins`)
 
-| Category | Pro Tools bundles (approx., by category) | SoundCraft (ids) | Gap |
+| Category | Pro Tools bundles (approx., by category) | MOGA Sonido (ids) | Gap |
 |---|---|---|---|
 | EQ | 1-band and 7-band EQ, channel strip, vintage EQ models | `eq_1band`, `eq_7band`, `channel_strip`, `cleanq` (24 bands: bell, shelves, cuts at 6 to 96 dB/oct, notch, band pass; stereo, left, right, mid or side; dynamic bells and shelves; solo, auto gain; zero latency; its own window with a graph of draggable bands and a band card) | Vintage models, linear phase; parametric UI (#139); CleanQ's presets (#2341) |
 | Dynamics | compressor/limiter, expander/gate, de-esser, maximizer, vintage compressors, multiband | `compressor`, `expander_gate`, `de_esser`, `maximizer` (sample or true-peak ceiling) | Vintage/opto models, multiband, sidechain input (no key input anywhere) |
@@ -30,13 +30,13 @@ AudioSuite: every catalog AudioSuite leaf maps to one of our processes (`AUDIOSU
 handles, "clip by clip / entire selection" and multi-input modes beyond the basics; hosted
 plugins can't be used offline as AudioSuite yet.
 
-Fidelity: **unmeasured.** Nothing compares a SoundCraft processor's frequency response, gain
+Fidelity: **unmeasured.** Nothing compares a MOGA Sonido processor's frequency response, gain
 reduction curve or reverb tail with the Pro Tools equivalent (G-07 in [`gaps.md`](gaps.md)).
 User report #152: a saved instrument level does not reach the bounce.
 
 ## Third-party plugin hosting
 
-| Feature | Pro Tools | SoundCraft | Notes |
+| Feature | Pro Tools | MOGA Sonido | Notes |
 |---|---|---|---|
 | Plugin format | AAX only (Native and DSP) | CLAP, VST3, Audio Units (macOS) | Users' libraries mostly ship VST3/AU too. AAX (#109) needs Avid's SDK licence and PACE signing: owner decision, likely never |
 | VST2, LV2, LADSPA | — | ❌ (#30) | Beyond Pro Tools; VST2 SDK is no longer licensable |
@@ -67,8 +67,8 @@ User report #152: a saved instrument level does not reach the bounce.
 | 2026-12-25 | trivial | AudioSuite gives built-in plugins the song's tempo and meter at the clip's start, so Auto Pan renders there what it plays as an insert |
 | 2026-12-23 | trivial | IR Reverb: Previous and Next Response go through a folder of impulse responses (`mix.impulse_list`, `mix.impulse_step`); one that was only tried leaves the session. Another response while the track plays no longer lets the dry track through at a high Mix (#2647) |
 | 2026-12-23 | trivial | Playback follows a VST3 plugin's latency change it never announces, and the audio thread no longer asks the plugin for it |
-| 2026-12-23 | trivial | Editors: Audio Unit editors no longer close when SoundCraft is deactivated: a window macOS hides no longer counts as closed |
-| 2026-12-23 | trivial | Editors: VST3 (macOS, Windows) and embedded CLAP (Windows) editors no longer close when SoundCraft is deactivated (macOS) or minimized (Windows): a window the system hides no longer counts as closed |
+| 2026-12-23 | trivial | Editors: Audio Unit editors no longer close when MOGA Sonido is deactivated: a window macOS hides no longer counts as closed |
+| 2026-12-23 | trivial | Editors: VST3 (macOS, Windows) and embedded CLAP (Windows) editors no longer close when MOGA Sonido is deactivated (macOS) or minimized (Windows): a window the system hides no longer counts as closed |
 | 2026-12-23 | trivial | Playback follows a CLAP plugin's latency change, and the other tracks stay lined up through a latency change, without a gap up to 4,095 samples (a jump past that starts with a short silence, and makes a longer line on the audio thread) |
 | 2026-12-23 | minor | Preset files of hosted VST3 and Audio Unit plugins are listed and loaded by command, or loaded from an insert's plugin window (#2688, part 1) |
 | 2026-12-22 | minor | Offline renders run hosted instruments on silence for a quarter of a second first, then wait as long in real time, so a note at the very start keeps its attack and is not cut off (#2958) |

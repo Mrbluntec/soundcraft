@@ -75,7 +75,7 @@ pub enum ScanBlocked {
 impl ScanBlocked {
     pub(crate) fn reason(self) -> &'static str {
         match self {
-            Self::Unavailable => "this version of SoundCraft can't scan for CLAP and VST3 plugins",
+            Self::Unavailable => "this version of MOGA Sonido can't scan for CLAP and VST3 plugins",
             Self::Confined => "a background scan can't run under automation roots: leave `background` out",
             Self::FormatsOff => "CLAP and VST3 are switched off (plugins.set_format)",
         }

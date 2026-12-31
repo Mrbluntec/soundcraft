@@ -931,7 +931,7 @@ fn large_face(p: &Painter, r: Rect, resp: &egui::Response, fill: Color32) {
     face(p, r, resp, fill, LARGE_CORNER.into());
 }
 
-/// A key for something SoundCraft can't do yet: it is off, and says `why`. `icon` paints what it shows, in the ink given.
+/// A key for something MOGA Sonido can't do yet: it is off, and says `why`. `icon` paints what it shows, in the ink given.
 fn later_key(ui: &mut Ui, size: egui::Vec2, corner: u8, name: &str, why: &str, icon: impl FnOnce(&Painter, Rect, Color32)) {
     let t = Tokens::current();
     ui.add_enabled_ui(false, |ui| {
@@ -950,7 +950,7 @@ fn later_key(ui: &mut Ui, size: egui::Vec2, corner: u8, name: &str, why: &str, i
 
 /// The place of the switch that follows the time code of another device.
 fn sync_key(ui: &mut Ui, size: egui::Vec2) {
-    let why = crate::localization::text("SoundCraft can't follow another device's time code yet");
+    let why = crate::localization::text("MOGA Sonido can't follow another device's time code yet");
     later_key(ui, size, LARGE_CORNER, crate::localization::text("Transport Online"), why, |p, r, ink| {
         icons::draw(p, Rect::from_center_size(r.center(), vec2(22.0, 22.0)), "clock", ink);
     });

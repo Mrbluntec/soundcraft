@@ -711,7 +711,7 @@ impl EditorLink {
         }
     }
 
-    /// The component state plus the controller state, in SoundCraft's container (see
+    /// The component state plus the controller state, in MOGA Sonido's container (see
     /// `STATE_MAGIC`). `None` when the component refuses `getState` or the instance is gone.
     pub fn save_state(&self) -> Option<Vec<u8>> {
         let g = self.lock_between_calls();
@@ -789,7 +789,7 @@ impl EditorLink {
         shot
     }
 
-    /// Hides the editor's window while SoundCraft asks something, or shows it again. Main thread only.
+    /// Hides the editor's window while MOGA Sonido asks something, or shows it again. Main thread only.
     pub fn set_aside(&self, aside: bool) {
         let g = self.lock();
         if !g.closing
@@ -926,7 +926,7 @@ impl EditorLink {
 
     /// Delivers queued `component ↔ controller` messages (#1358), on the main thread only:
     /// `IConnectionPoint::notify` is a UI-thread call in the VST3 interface contract, offline
-    /// rendering included. SoundCraft's offline renders are driven on the main thread, where
+    /// rendering included. MOGA Sonido's offline renders are driven on the main thread, where
     /// this runs between blocks; called from any other thread the messages stay queued for the
     /// next main-thread `idle` rather than breaking the plugin's thread contract.
     pub fn deliver_conn(&self) {

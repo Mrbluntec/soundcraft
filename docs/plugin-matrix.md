@@ -26,7 +26,7 @@ It builds an optimized `soundcraft-cli` first unless `--cli` names one. A plugin
   The plugins are real code, and the first scan loads every installed plugin file, `--only` too, with
   your account's permissions: the time limit stops the wait, not what a plugin already did. Run it on
   a computer whose plugins you trust.
-- **The plugin folders you added in SoundCraft are searched**: a run takes the `folders` list of your
+- **The plugin folders you added in MOGA Sonido are searched**: a run takes the `folders` list of your
   `plugins.json` (in `SOUNDCRAFT_CONFIG_DIR` if set, else the app's settings folder; a portable app's
   `SoundCraftData` isn't looked in) and copies it into its own settings before the scan starts.
   A Nightly build keeps its settings in a profile of its own, which isn't looked in either: for the
@@ -80,7 +80,7 @@ the window opened, and which step first produced sound. Keep the full scan table
 
 One of each: macOS on Apple silicon and on Intel (both with the signed build), Windows x64, Linux on
 X11 and on Wayland. The signed build is the one inside the app, since the command's own isn't signed: on macOS add
-`--cli /Applications/SoundCraft.app/Contents/MacOS/soundcraft-cli`. On each, by kind and not by brand:
+`--cli /Applications/MOGA Sonido.app/Contents/MacOS/soundcraft-cli`. On each, by kind and not by brand:
 
 1. an open-source plugin that ships as CLAP and VST3 (and AU on macOS);
 2. a free effect and a free instrument;
@@ -101,19 +101,19 @@ hand where the command can't run:
 
 The plugins this repository builds for its tests, on Windows x64 (`CLAP_PATH` and `VST3_PATH` naming the
 folders they were copied to, and `--only soundcraft`). The four that don't load have more inputs than
-SoundCraft takes, on purpose:
+MOGA Sonido takes, on purpose:
 
 | Plugin | Maker | Version | Format | Loads | Sound | Repeats | Setting | Reopens | Delay left |
 |---|---|---|---|---|---|---|---|---|---|
-| Fixture Echo | SoundCraft tests | 1.2.3 | vst3 | yes | yes | yes | none | same | none |
-| Fixture Gain | SoundCraft tests | 1.0.0 | clap | yes | yes | yes | heard | same | none |
-| Fixture Gain | SoundCraft tests | 1.2.3 | vst3 | yes | yes | yes | heard | same | none |
-| Fixture Synth | SoundCraft tests | 1.0.0 | clap | yes | yes | yes | heard | same | – |
-| Fixture Synth | SoundCraft tests | 1.2.3 | vst3 | yes | yes | yes | none | same | – |
-| Fixture Wide 16x64 | SoundCraft tests | 1.0.0 | clap | yes | yes | yes | not heard | same | can't tell |
-| Fixture Wide 16x64 | SoundCraft tests | 1.2.3 | vst3 | yes | yes | yes | none | same | can't tell |
-| Fixture Wide 17 ports | SoundCraft tests | 1.0.0 | clap | no: clap:org.soundcraft.test.wide17ports: CLAP processing: 17 audio input ports (at most 16 supported) | – | – | – | – | – |
-| Fixture Wide 32 buses | SoundCraft tests | 1.2.3 | vst3 | yes | yes | yes | none | same | can't tell |
-| Fixture Wide 65 buses | SoundCraft tests | 1.2.3 | vst3 | no: vst3:041D0A5C111122223333444455556666: VST3 processing: 65 audio input buses (at most 64 supported) | – | – | – | – | – |
-| Fixture Wide 65 channels | SoundCraft tests | 1.0.0 | clap | no: clap:org.soundcraft.test.wide65ch: CLAP processing: audio input port 0 has 65 channels (at most 64 supported) | – | – | – | – | – |
-| Fixture Wide 65 channels | SoundCraft tests | 1.2.3 | vst3 | no: vst3:051D0A5C111122223333444455556666: VST3 processing: audio input bus 0 has 65 channels (at most 64 supported) | – | – | – | – | – |
+| Fixture Echo | MOGA Sonido tests | 1.2.3 | vst3 | yes | yes | yes | none | same | none |
+| Fixture Gain | MOGA Sonido tests | 1.0.0 | clap | yes | yes | yes | heard | same | none |
+| Fixture Gain | MOGA Sonido tests | 1.2.3 | vst3 | yes | yes | yes | heard | same | none |
+| Fixture Synth | MOGA Sonido tests | 1.0.0 | clap | yes | yes | yes | heard | same | – |
+| Fixture Synth | MOGA Sonido tests | 1.2.3 | vst3 | yes | yes | yes | none | same | – |
+| Fixture Wide 16x64 | MOGA Sonido tests | 1.0.0 | clap | yes | yes | yes | not heard | same | can't tell |
+| Fixture Wide 16x64 | MOGA Sonido tests | 1.2.3 | vst3 | yes | yes | yes | none | same | can't tell |
+| Fixture Wide 17 ports | MOGA Sonido tests | 1.0.0 | clap | no: clap:org.soundcraft.test.wide17ports: CLAP processing: 17 audio input ports (at most 16 supported) | – | – | – | – | – |
+| Fixture Wide 32 buses | MOGA Sonido tests | 1.2.3 | vst3 | yes | yes | yes | none | same | can't tell |
+| Fixture Wide 65 buses | MOGA Sonido tests | 1.2.3 | vst3 | no: vst3:041D0A5C111122223333444455556666: VST3 processing: 65 audio input buses (at most 64 supported) | – | – | – | – | – |
+| Fixture Wide 65 channels | MOGA Sonido tests | 1.0.0 | clap | no: clap:org.soundcraft.test.wide65ch: CLAP processing: audio input port 0 has 65 channels (at most 64 supported) | – | – | – | – | – |
+| Fixture Wide 65 channels | MOGA Sonido tests | 1.2.3 | vst3 | no: vst3:051D0A5C111122223333444455556666: VST3 processing: audio input bus 0 has 65 channels (at most 64 supported) | – | – | – | – | – |

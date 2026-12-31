@@ -48,7 +48,7 @@ pub const UI_COMMANDS: &[(&str, &str, &str, Option<&str>)] = &[
     ("session.open.cancel", "Cancel Opening Session", "", None),
     ("window.session_info", "Session Info", "", None),
     ("window.audio_health", "Session Audio Health", "", None),
-    ("window.about", "About SoundCraft", "", None),
+    ("window.about", "About MOGA Sonido", "", None),
     ("window.close", "Close Window", "Window > Close Window", Some("Cmd+W")),
     ("window.hide_floating", "Hide All Floating Windows", "Window > Hide All Floating Windows", Some("Cmd+Ctrl+W")),
     ("window.plugin", "Show Plugin Window", "", None),
@@ -772,7 +772,7 @@ fn agent_settings(app: &mut SoundApp, p: &Value) -> Result<Value, String> {
     }
     match app.agents_mut() {
         Some(agents) => agents.command(p),
-        None => Err("this window doesn't take agents: only a Stable SoundCraft window with preferences does".into()),
+        None => Err("this window doesn't take agents: only a Stable MOGA Sonido window with preferences does".into()),
     }
 }
 
@@ -781,7 +781,7 @@ fn agent_settings(_: &mut SoundApp, _: &Value) -> Result<Value, String> {
     Err("agents work in the desktop app, not in the browser".into())
 }
 
-/// Menu items that open a SoundCraft window when clicked (programmatic calls still run the command).
+/// Menu items that open a MOGA Sonido window when clicked (programmatic calls still run the command).
 pub(crate) const MENU_WINDOWS: &[(&str, &str)] = &[
     ("Setup > Appearance", "window.ui_customization"),
     ("File > Import > Session Data...", "file.import_aaf"),
@@ -1262,7 +1262,7 @@ pub fn run_ui_command(app: &mut SoundApp, id: &str, p: &Value) -> Option<Result<
             // A Nightly launch has no in-app updater, so say where its updates come from instead of
             // reporting a check that will never run.
             if !app.update_services_allowed() {
-                let message = "SoundCraft Nightly is updated by ArtCraft Launcher; this build has no update check".to_owned();
+                let message = "MOGA Sonido Nightly is updated by ArtCraft Launcher; this build has no update check".to_owned();
                 app.ui.say(message.clone());
                 return Some(Err(message));
             }

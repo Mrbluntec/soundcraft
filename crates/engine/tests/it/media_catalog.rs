@@ -655,7 +655,7 @@ fn a_damaged_take_in_a_connected_media_folder_does_not_keep_the_plan() {
 
 /// An engine that recorded into Media Folder `media` on a drive mounted there, now that the drive
 /// is away and an ordinary folder is at its path (what an unmount can leave behind). A test can't
-/// mount a drive, so what SoundCraft remembered of it is put in by hand.
+/// mount a drive, so what MOGA Sonido remembered of it is put in by hand.
 fn drive_left_folder(dir: &Path, media: &Path) -> Engine {
     let (mut e, _) = recording_into(dir, media);
     e.media_catalog.mounts.insert(media.to_owned(), media.to_owned());
@@ -776,7 +776,7 @@ fn a_recording_is_not_taken_from_the_folder_a_drive_that_is_away_left_behind() {
         fs::copy(drive.join("take.mxf"), &take).unwrap();
         fs::write(media.join("other.mxf"), mxf("lav", 1)).unwrap();
         let mut e = engine(&dir, &folders);
-        // A test can't mount a drive: what SoundCraft remembered of it is put in by hand.
+        // A test can't mount a drive: what MOGA Sonido remembered of it is put in by hand.
         e.media_catalog.mounts.insert(media.clone(), media.clone());
         run(&mut e, "session.open", json!({"path": session}));
         assert!(!online(&e), "opened from the folder left behind");
@@ -817,7 +817,7 @@ fn what_an_away_drive_left_behind_does_not_dispute_a_connected_copy() {
     assert!(missing.contains("conflict") && !online(&connected), "{missing}");
 
     let mut away = engine(&dir, &[&media, &other]);
-    // A test can't mount a drive: what SoundCraft remembered of it is put in by hand.
+    // A test can't mount a drive: what MOGA Sonido remembered of it is put in by hand.
     away.media_catalog.mounts.insert(media.clone(), media.clone());
     assert_eq!(run(&mut away, "session.open", json!({"path": session}))["missing"], json!([]));
     assert_eq!(location(&away.session().sources[0]), Ok(copy.as_path()));
@@ -849,7 +849,7 @@ fn a_take_on_a_drive_that_left_a_folder_with_files_keeps_its_plan() {
     assert_eq!(autosave::recover_with_status(&mut e, &left).unwrap(), (Vec::<String>::new(), None));
 }
 
-/// `/dev` is a mounted file system of its own on the Unix systems SoundCraft runs on.
+/// `/dev` is a mounted file system of its own on the Unix systems MOGA Sonido runs on.
 #[cfg(unix)]
 #[test]
 fn a_media_folder_on_a_mounted_drive_is_remembered_and_connected() {

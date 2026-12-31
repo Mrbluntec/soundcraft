@@ -3,7 +3,7 @@ use crate::RecoveryRetention;
 
 /// What an autosave failure says while a take is waiting to be placed.
 fn take_plan_unsaved() -> &'static str {
-    crate::localization::text("Its place in the session couldn't be autosaved: fix that before you quit SoundCraft, or the take can't be recovered.")
+    crate::localization::text("Its place in the session couldn't be autosaved: fix that before you quit MOGA Sonido, or the take can't be recovered.")
 }
 
 impl SoundApp {
@@ -388,7 +388,7 @@ impl SoundApp {
         }
     }
 
-    /// SoundCraft's Quit, from the command or the control channel: the window closes without
+    /// MOGA Sonido's Quit, from the command or the control channel: the window closes without
     /// asking. A take still recording, in its punch tail or being finished then is noted, so it stays (see
     /// `close_autosave`) even when its tail ends before the window closes.
     pub(crate) fn request_quit(&mut self) {
@@ -397,7 +397,7 @@ impl SoundApp {
     }
 
     /// Done with the open session. Unsaved changes stay in its autosave folder for the next
-    /// launch, unless the user quit with SoundCraft's Quit (one a script sent asks nobody, so it
+    /// launch, unless the user quit with MOGA Sonido's Quit (one a script sent asks nobody, so it
     /// keeps them, see `control`); a take still recording, or still taking in its punch tail (when
     /// Quit was asked for, or now), is finished and always stays.
     /// The plan of a take Stop couldn't read always stays too, Quit or not: without it nothing
@@ -441,11 +441,11 @@ impl SoundApp {
         let saved = self.engine.is_dirty() && self.write_autosave();
         self.ui.say(if saved {
             crate::localization::text(
-                "SoundCraft hit an internal error (see the log). Your changes were autosaved: save them, then restart SoundCraft.",
+                "MOGA Sonido hit an internal error (see the log). Your changes were autosaved: save them, then restart MOGA Sonido.",
             )
             .into()
         } else {
-            crate::localization::text("SoundCraft hit an internal error (see the log). Restart SoundCraft to be safe.").into()
+            crate::localization::text("MOGA Sonido hit an internal error (see the log). Restart MOGA Sonido to be safe.").into()
         });
     }
 
@@ -498,7 +498,7 @@ impl SoundApp {
             self.ui.say(message.clone());
             return Err(message);
         }
-        // Held until it is recovered and autosaved again, so no other SoundCraft opens it meanwhile.
+        // Held until it is recovered and autosaved again, so no other MOGA Sonido opens it meanwhile.
         let claim = soundcraft_engine::autosave::claim(left).map_err(|e| {
             let status = crate::localized_format!("Couldn't recover “{name}”: {e}", name = left.name, e = e);
             self.ui.say(status.clone());
@@ -508,7 +508,7 @@ impl SoundApp {
     }
 
     /// Recover `left`, which `claim` holds until it is recovered and autosaved again, so no other
-    /// SoundCraft opens it meanwhile. The caller has made sure that nothing is being recorded.
+    /// MOGA Sonido opens it meanwhile. The caller has made sure that nothing is being recorded.
     pub(crate) fn recover_claimed(
         &mut self,
         left: &soundcraft_engine::autosave::Leftover,
@@ -576,7 +576,7 @@ impl SoundApp {
                     use soundcraft_engine::autosave::PlanKept;
                     let kept = match why {
                         PlanKept::CatalogOff => crate::localized_format!(
-                            "A take recorded into a Media Folder stays on disk while the Media Catalog is off: save your work, turn the Media Catalog back on and restart SoundCraft, then recover “{name}” again to place it.",
+                            "A take recorded into a Media Folder stays on disk while the Media Catalog is off: save your work, turn the Media Catalog back on and restart MOGA Sonido, then recover “{name}” again to place it.",
                             name = left.name
                         ),
                         PlanKept::NotListed => crate::localized_format!(
@@ -584,11 +584,11 @@ impl SoundApp {
                             name = left.name
                         ),
                         PlanKept::Away => crate::localized_format!(
-                            "A take recorded into a Media Folder that isn't connected stays on disk: save your work, reconnect that folder and restart SoundCraft, then recover “{name}” again to place it.",
+                            "A take recorded into a Media Folder that isn't connected stays on disk: save your work, reconnect that folder and restart MOGA Sonido, then recover “{name}” again to place it.",
                             name = left.name
                         ),
                         PlanKept::Unreadable => crate::localized_format!(
-                            "The note about a take that was being recorded can't be read, so that take isn't placed. Its audio may be in {folder}. SoundCraft offers “{name}” again at every start until you discard it.",
+                            "The note about a take that was being recorded can't be read, so that take isn't placed. Its audio may be in {folder}. MOGA Sonido offers “{name}” again at every start until you discard it.",
                             folder = soundcraft_engine::autosave::takes_folder(left).display(),
                             name = left.name
                         ),

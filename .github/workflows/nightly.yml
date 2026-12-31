@@ -1,4 +1,4 @@
-name: SoundCraft unsigned nightly
+name: MOGA Sonido unsigned nightly
 
 # Runs automatically on the reviewed nightly schedule and for supervised manual runs
 # by the reviewed manual actors.

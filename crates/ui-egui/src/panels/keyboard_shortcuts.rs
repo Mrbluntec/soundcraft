@@ -1,5 +1,5 @@
 //! Setup › Keyboard Shortcuts: the shared Keyboard Shortcuts dialog (`craft_menu::shortcuts`) over
-//! SoundCraft's commands (#2080). It edits a keymap made of the commands and the person's changes
+//! MOGA Sonido's commands (#2080). It edits a keymap made of the commands and the person's changes
 //! ([`Rebinds::shared`](keymap::Rebinds::shared)); what is changed there is in force at once, so
 //! the menus show it, and Cancel goes back to the shortcuts as they were when the dialog opened.
 
@@ -170,7 +170,7 @@ fn fixed(mac: bool) -> Vec<FixedRow> {
         .collect()
 }
 
-/// Refuses keys that SoundCraft could not tell a press of, and any for a command that keeps its own.
+/// Refuses keys that MOGA Sonido could not tell a press of, and any for a command that keeps its own.
 fn accept(id: &str, binding: &Binding, mac: bool) -> Result<(), String> {
     if !keymap::takes_keys(id) {
         return Err(keymap::fixed_keys(id));

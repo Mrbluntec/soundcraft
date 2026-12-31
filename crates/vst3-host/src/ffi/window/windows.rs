@@ -356,10 +356,10 @@ impl HostWindow {
         self.live().is_some() && !self.state.closed.load(Ordering::Relaxed)
     }
 
-    /// Hides the window while SoundCraft asks something, or shows it again without activating it.
+    /// Hides the window while MOGA Sonido asks something, or shows it again without activating it.
     /// Windows keeps an owned window above its owner, so it would cover the question. The app
     /// window becomes the active one, which gives the question the keyboard. Hiding the window does
-    /// that by itself only while SoundCraft is in front.
+    /// that by itself only while MOGA Sonido is in front.
     /// It comes back above its owner, and not while that is minimized.
     pub fn set_aside(&self, aside: bool) {
         let Some(h) = self.live() else { return };
@@ -1730,7 +1730,7 @@ mod tests {
                 Repainter::allow(true);
                 ask();
                 // A plugin that looks for messages sent by other threads, in the middle of its own work,
-                // must not find itself inside a frame of SoundCraft.
+                // must not find itself inside a frame of MOGA Sonido.
                 // SAFETY: as above; only looks, and takes nothing out.
                 unsafe { PeekMessageW(&mut std::mem::zeroed(), h, WM_CLOSE, WM_CLOSE, PM_NOREMOVE) };
                 assert!(!painted(), "painted inside another call");

@@ -5,7 +5,7 @@ beside a missing file. Browse to the original, confirm it is the right take and
 select **Relink Audio**. The session will depend on that file at its new location.
 Save the session to retain the link. Undo restores the previous missing references.
 
-SoundCraft checks the number of channels and the length at the session rate,
+MOGA Sonido checks the number of channels and the length at the session rate,
 using the session reader. A saved file digest must match. Without one, another
 take of the same duration and format can pass these checks. Confirm carefully.
 Matching missing sources with the same stored path, format dimensions and digest

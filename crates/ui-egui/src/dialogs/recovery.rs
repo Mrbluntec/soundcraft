@@ -7,7 +7,7 @@ use egui::{Align2, vec2};
 /// How long the buttons wait when another session comes up, in seconds.
 const SETTLE: f64 = 0.5;
 
-/// Offer the newest leftover autosave, one at a time. One that another SoundCraft recovered or
+/// Offer the newest leftover autosave, one at a time. One that another MOGA Sonido recovered or
 /// discarded since the launch is no longer offered.
 pub fn show(app: &mut SoundApp, ctx: &egui::Context) {
     while app.leftovers.first().is_some_and(|l| l.gone()) {
@@ -162,7 +162,7 @@ pub fn show(app: &mut SoundApp, ctx: &egui::Context) {
     if let Some(recover) = recover {
         let chosen = if recover { selected } else { &left };
         match soundcraft_engine::autosave::claim(chosen) {
-            // Another SoundCraft was faster, also when it has let go since this frame began: the next one offers
+            // Another MOGA Sonido was faster, also when it has let go since this frame began: the next one offers
             // what is left.
             _ if left.gone() => {}
             Ok(claim) if recover => {
@@ -182,10 +182,10 @@ pub fn show(app: &mut SoundApp, ctx: &egui::Context) {
                     app.ui.announcements += 1;
                 }
             },
-            // It is still offered, as the other SoundCraft may crash before it has recovered it.
+            // It is still offered, as the other MOGA Sonido may crash before it has recovered it.
             Err(_) => {
                 dismiss = false;
-                app.ui.say(crate::localized_format!("Another SoundCraft is using “{name}” right now.", name = left.name));
+                app.ui.say(crate::localized_format!("Another MOGA Sonido is using “{name}” right now.", name = left.name));
             }
         }
     }

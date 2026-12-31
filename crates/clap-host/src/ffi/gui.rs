@@ -374,7 +374,7 @@ impl GuiLink {
             if hostwin::SUPPORTED && unsafe { supported(plugin, api.as_ptr(), false) } {
                 return self.build_embedded(plugin, vt, api, title, built);
             }
-            return Err("this plugin offers only an embedded editor, which SoundCraft hosts on Windows and X11 (Linux, BSDs) only".into());
+            return Err("this plugin offers only an embedded editor, which MOGA Sonido hosts on Windows and X11 (Linux, BSDs) only".into());
         }
         self.host.gui_closed.store(0, Ordering::Relaxed);
         self.host.gui_hide.store(false, Ordering::Relaxed);
@@ -592,7 +592,7 @@ impl GuiLink {
     }
 
     /// The open editor's pixels (RGBA, top row first). Main thread only. A floating editor
-    /// (a window the plugin made itself) isn't captured: SoundCraft has no handle to it.
+    /// (a window the plugin made itself) isn't captured: MOGA Sonido has no handle to it.
     pub fn capture(&self) -> Result<(u32, u32, Vec<u8>), String> {
         self.capture_with(hostwin::capture)
     }
@@ -608,7 +608,7 @@ impl GuiLink {
                 return Err("the plugin's window is not open".into());
             }
             let Some(raw) = g.window.as_ref().map(hostwin::HostWindow::raw) else {
-                return Err("this plugin draws its own floating window, which SoundCraft can't capture".into());
+                return Err("this plugin draws its own floating window, which MOGA Sonido can't capture".into());
             };
             g.calls += 1;
             raw
@@ -637,8 +637,8 @@ impl GuiLink {
         g.alive && g.created && g.visible && !g.closing && g.window.as_ref().is_none_or(hostwin::HostWindow::is_open)
     }
 
-    /// Hides the host window of an embedded editor while SoundCraft asks something, or shows it
-    /// again. A floating editor's window is the plugin's own: nothing keeps it above SoundCraft's.
+    /// Hides the host window of an embedded editor while MOGA Sonido asks something, or shows it
+    /// again. A floating editor's window is the plugin's own: nothing keeps it above MOGA Sonido's.
     /// Main thread only.
     pub fn set_aside(&self, aside: bool) {
         let g = self.lock();

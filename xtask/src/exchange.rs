@@ -17,7 +17,7 @@ struct Options {
     song: PathBuf,
     /// Where its audio files are: the song's own folder when not given.
     media: Option<PathBuf>,
-    /// The SoundCraft session it was exported from.
+    /// The MOGA Sonido session it was exported from.
     from: Option<PathBuf>,
     cli: Option<PathBuf>,
     out: PathBuf,
@@ -189,7 +189,7 @@ fn check(r: &Runner, o: &Options) -> Result<(), String> {
     let same_sound = compared(&sound, &read_wav(&again)?);
 
     let file_name = o.song.file_name().unwrap_or_default().to_string_lossy();
-    let mut page = format!("# {file_name} in SoundCraft {}\n\n", env!("CARGO_PKG_VERSION"));
+    let mut page = format!("# {file_name} in MOGA Sonido {}\n\n", env!("CARGO_PKG_VERSION"));
     let _ = writeln!(page, "{} {}, {rate} Hz, {} of {} tracks.\n", std::env::consts::OS, std::env::consts::ARCH, selected.len(), tracks.len());
     let same = |same: bool| if same { "the same" } else { "different" };
     let _ = writeln!(page, "- Clips after save and reopen: {}", same(clips_same));

@@ -1,4 +1,4 @@
-//! SoundCraft desktop app.
+//! MOGA Sonido desktop app.
 //!
 //! Usage: `soundcraft [--demo] [--control <port>] [--no-audio] [--no-update-check] [session.scraft | audio files…]`; `soundcraft --help` lists the flags and `SOUNDCRAFT_CONTROL_PORT`.
 //!
@@ -357,7 +357,7 @@ fn open_dialog(name: &str, extensions: &[&str]) -> rfd::FileDialog {
 /// (`exts`, the caller's, for a plugin preset: they depend on the plugin's format).
 fn open_filter<'a>(purpose: &str, exts: &'a [&'a str]) -> (&'static str, &'a [&'a str]) {
     match purpose {
-        "session.open" | "session.new" | "file.import_session_data" => ("SoundCraft Session", &["scraft"]),
+        "session.open" | "session.new" | "file.import_session_data" => ("MOGA Sonido Session", &["scraft"]),
         "file.import_aaf" => ("Session data (AAF, OMF)", &["aaf", "omf"]),
         "file.import_midi" => ("MIDI", &["mid", "midi", "smf"]),
         "file.import_video" => ("Video", &["mp4", "mov", "m4v", "mkv", "webm"]),
@@ -420,12 +420,12 @@ fn save_filter(purpose: &str) -> Option<(&'static str, &'static [&'static str])>
         "file.export_clip_groups" => Some(("Clip Groups", &[soundcraft_engine::clip_group_file::EXTENSION])),
         "track.save_preset" => None,
         "ui.theme.export" => Some(("Theme", &["json"])),
-        _ => Some(("SoundCraft Session", &["scraft"])),
+        _ => Some(("MOGA Sonido Session", &["scraft"])),
     }
 }
 
 /// The window's agents link: the ArtCraft Launcher's switch (with the suite's `AI-MCP` flag) or
-/// SoundCraft's own consent (without it), the agent settings saved in the
+/// MOGA Sonido's own consent (without it), the agent settings saved in the
 /// settings folder `dir` (where `soundcraft-cli mcp` reads them) and the folders agent requests run
 /// in. With `--control` the launch options manage the control channel for the whole run instead.
 fn agents(ctx: &egui::Context, dir: Option<std::path::PathBuf>, control_port: Option<u16>) -> soundcraft_ui_egui::agents::Agents {
@@ -443,9 +443,9 @@ fn agents(ctx: &egui::Context, dir: Option<std::path::PathBuf>, control_port: Op
     let save_dir = dir.clone();
     let save: soundcraft_ui_egui::agents::SaveFn = Box::new(move |settings, connect_agents| match &save_dir {
         Some(dir) => cli::write_settings(dir, settings, connect_agents).map_err(|e| format!("couldn't save the agent settings: {e}")),
-        None => Err("SoundCraft has no settings folder, so the agent settings can't be saved".into()),
+        None => Err("MOGA Sonido has no settings folder, so the agent settings can't be saved".into()),
     });
-    let app = format!("SoundCraft {}", env!("SOUNDCRAFT_BUILT_VERSION"));
+    let app = format!("MOGA Sonido {}", env!("SOUNDCRAFT_BUILT_VERSION"));
     let scope_dir = dir.clone();
     let scope: soundcraft_ui_egui::agents::ScopeFn = Box::new(move |folders| agent_scope(folders, scope_dir.as_deref()));
     let agents = soundcraft_ui_egui::agents::Agents::new(dir, app, switch, connect_agents, settings, save, scope);
@@ -477,9 +477,9 @@ fn app_icon() -> Option<egui::IconData> {
     };
     #[cfg(not(target_os = "macos"))]
     let png: &[u8] = if nightly {
-        include_bytes!("../../../assets/app-icon/hicolor/256x256/apps/ai.storyteller.soundcraft-nightly.png")
+        include_bytes!("../../../assets/app-icon/hicolor/256x256/apps/ec.moga.sonido-nightly.png")
     } else {
-        include_bytes!("../../../assets/app-icon/hicolor/256x256/apps/ai.storyteller.soundcraft.png")
+        include_bytes!("../../../assets/app-icon/hicolor/256x256/apps/ec.moga.sonido.png")
     };
     eframe::icon_data::from_png_bytes(png).map_err(|e| log::warn!("app icon: {e}")).ok()
 }
@@ -504,18 +504,18 @@ fn refusal_dialog(flavor: build_flavor::BuildFlavor, desktop_session: bool, maco
 /// desktop session: a Nightly build started from a file manager has no console to read. macOS keeps
 /// the console line, because a modal before its event loop never appears.
 fn report_launch_profile_error(error: &str) {
-    eprintln!("SoundCraft launch profile: {error}");
+    eprintln!("MOGA Sonido launch profile: {error}");
     let desktop_session = cfg!(windows)
         || cfg!(target_os = "macos")
         || (cfg!(target_os = "linux") && ["DISPLAY", "WAYLAND_DISPLAY"].into_iter().any(|key| std::env::var_os(key).is_some_and(|v| !v.is_empty())));
     if refusal_dialog(build_flavor::COMPILED, desktop_session, cfg!(target_os = "macos")) {
         if let Err(error) = initialize_nightly_process_identity() {
-            eprintln!("SoundCraft launch profile: {error}");
+            eprintln!("MOGA Sonido launch profile: {error}");
             return;
         }
         #[cfg(any(windows, target_os = "linux", target_os = "macos"))]
         let _ = rfd::MessageDialog::new()
-            .set_title("SoundCraft Nightly")
+            .set_title("MOGA Sonido Nightly")
             .set_description(error)
             .set_level(rfd::MessageLevel::Error)
             .set_buttons(rfd::MessageButtons::Ok)
@@ -532,7 +532,7 @@ fn prepare_launch() -> Option<Vec<std::ffi::OsString>> {
     // process identity, IPC or any window, even in environments without HOME/LOCALAPPDATA.
     if build_flavor::COMPILED == build_flavor::BuildFlavor::NightlyV1 && build_flavor::version_query(&argv) {
         use std::io::Write as _;
-        let _ = writeln!(std::io::stdout(), "SoundCraft {}", build_flavor::version(build_flavor::COMPILED, env!("SOUNDCRAFT_BUILT_VERSION")));
+        let _ = writeln!(std::io::stdout(), "MOGA Sonido {}", build_flavor::version(build_flavor::COMPILED, env!("SOUNDCRAFT_BUILT_VERSION")));
         return None;
     }
     let early = launch_profile::prepare(argv).unwrap_or_else(|error| {
@@ -543,7 +543,7 @@ fn prepare_launch() -> Option<Vec<std::ffi::OsString>> {
     // `craft_nightly::prepare_launch` skips root validation and profile installation for version queries.
     if build_flavor::COMPILED == build_flavor::BuildFlavor::NightlyV1 && early.is_version_query() {
         use std::io::Write as _;
-        let _ = writeln!(std::io::stdout(), "SoundCraft {}", build_flavor::version(build_flavor::COMPILED, env!("SOUNDCRAFT_BUILT_VERSION")));
+        let _ = writeln!(std::io::stdout(), "MOGA Sonido {}", build_flavor::version(build_flavor::COMPILED, env!("SOUNDCRAFT_BUILT_VERSION")));
         return None;
     }
     if let Err(error) = initialize_nightly_process_identity() {
@@ -604,7 +604,7 @@ fn main() -> eframe::Result {
     let mut env = Env::read();
     let (demo, no_audio, no_update_check, control_port) = (launch.demo, launch.no_audio, launch.no_update_check, launch.control_port);
     let files = launch.files;
-    log::info!("SoundCraft {}", soundcraft_automation::args::long_version());
+    log::info!("MOGA Sonido {}", soundcraft_automation::args::long_version());
     // The log file lives in the settings directory; opened after the arguments, so `--version`
     // leaves no file behind. Records logged until now are written to it first. Runs without
     // preferences (agents' test runs) log to standard error only, so they don't rotate away the
@@ -741,7 +741,7 @@ fn main() -> eframe::Result {
         if let Some(dir) = &plugin_activity_dir {
             engine.plugin_crashes = plugin_activity::take_previous(dir);
             if let Err(e) = plugin_activity::start(dir) {
-                log::warn!("a plugin that crashes SoundCraft won't be named at the next launch: {e}");
+                log::warn!("a plugin that crashes MOGA Sonido won't be named at the next launch: {e}");
             }
         }
         for n in &engine.plugin_crashes {
@@ -773,7 +773,7 @@ fn main() -> eframe::Result {
             let rx = control_server::start(port, cc.egui_ctx.clone(), env.config_dir.as_deref());
             app = app.with_control(rx);
         }
-        // Agents in the open window: while agents may use SoundCraft (Let AI agents use this window on
+        // Agents in the open window: while agents may use MOGA Sonido (Let AI agents use this window on
         // Preferences › AI Agents; with the `AI-MCP` flag, the ArtCraft Launcher's switch), the
         // window serves agents and publishes where. Not in a Nightly
         // session, which the launcher doesn't list, nor in a run without preferences.
@@ -782,10 +782,10 @@ fn main() -> eframe::Result {
         }
         if previous_nightly_unclean || session_health_warning {
             app.ui.status = if previous_nightly_unclean {
-                "The previous SoundCraft Nightly session did not finish normally. You can report a problem from About. No diagnostics have been sent."
+                "The previous MOGA Sonido Nightly session did not finish normally. You can report a problem from About. No diagnostics have been sent."
                     .to_owned()
             } else {
-                "SoundCraft Nightly could not record session health in its private profile; abnormal-exit detection is unavailable.".to_owned()
+                "MOGA Sonido Nightly could not record session health in its private profile; abnormal-exit detection is unavailable.".to_owned()
             };
             notice_shown_in_callback.store(previous_nightly_unclean, std::sync::atomic::Ordering::Relaxed);
         }
@@ -800,7 +800,7 @@ fn main() -> eframe::Result {
         if software_notice.get() {
             let _language = soundcraft_ui_egui::localization::enter(app.ui.language);
             let notice = soundcraft_ui_egui::localization::text(
-                "Windows is drawing SoundCraft on the CPU, which is slow and keeps the processor busy. Updating the graphics driver should fix this.",
+                "Windows is drawing MOGA Sonido on the CPU, which is slow and keeps the processor busy. Updating the graphics driver should fix this.",
             );
             app.ui.status = if app.ui.status.is_empty() { notice.to_owned() } else { format!("{} {notice}", app.ui.status) };
         }
@@ -849,12 +849,12 @@ fn main() -> eframe::Result {
             options,
             Box::new(|cc| match create_app.borrow_mut().take() {
                 Some(create_app) => create_app(cc),
-                None => Err("SoundCraft's window was already created".into()),
+                None => Err("MOGA Sonido's window was already created".into()),
             }),
         )
     };
     let result = open_window(options);
-    // OpenGL failed before SoundCraft was created (for example, when only Windows' own OpenGL 1.1
+    // OpenGL failed before MOGA Sonido was created (for example, when only Windows' own OpenGL 1.1
     // is there): open the window again on DirectX 12, which then draws on Windows' software
     // renderer, and say so once.
     #[cfg(target_os = "windows")]
@@ -1052,9 +1052,9 @@ mod tests {
             out.textures_delta.clear();
             out.viewport_output.values().flat_map(|v| &v.commands).filter(|c| matches!(c, egui::ViewportCommand::Title(_))).count()
         };
-        assert_eq!(titles("Song — SoundCraft"), 1);
-        assert_eq!(titles("Song — SoundCraft"), 0);
-        assert_eq!(titles("Song * — SoundCraft"), 1);
+        assert_eq!(titles("Song — MOGA Sonido"), 1);
+        assert_eq!(titles("Song — MOGA Sonido"), 0);
+        assert_eq!(titles("Song * — MOGA Sonido"), 1);
     }
 
     /// A file given at launch waits while the notice about a plugin that crashed is up: the settings

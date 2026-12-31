@@ -1,5 +1,5 @@
 #![deny(clippy::unwrap_used, clippy::expect_used, clippy::panic, clippy::unimplemented, clippy::todo, clippy::unreachable)]
-//! SoundCraft DSP.
+//! MOGA Sonido DSP.
 //!
 //! Realtime plugins (EQ, dynamics, reverb, delay, modulation, harmonic, pitch, utilities and three
 //! instruments), metering (peak, RMS, ITU-R BS.1770 loudness), spectrum analysis and offline
@@ -369,13 +369,13 @@ pub trait Plugin: Send {
     fn admit_param_at(&mut self, _offset: usize, id: &str, value: f32) -> ParamAdmission {
         self.admit_param(id, value)
     }
-    /// The plugin's own text for a parameter value (SoundCraft units); `None` means format it
+    /// The plugin's own text for a parameter value (MOGA Sonido units); `None` means format it
     /// with [`ParamInfo::format`]. Call it on the main thread, as the plugin formats expect:
     /// the CLAP host answers `None` on any other thread.
     fn value_text(&mut self, _id: &str, _value: f32) -> Option<String> {
         None
     }
-    /// Parses the plugin's own text into a parameter value in SoundCraft units. Threading as
+    /// Parses the plugin's own text into a parameter value in MOGA Sonido units. Threading as
     /// for [`Plugin::value_text`]. `text` is hostile input: the hosts refuse an embedded NUL and
     /// more than 256 Unicode scalars before it crosses FFI (VST3 also refuses text that does not
     /// fit its 128-unit UTF-16 string).
@@ -493,18 +493,18 @@ pub trait PluginEditor: Send {
     fn is_open(&self) -> bool;
     /// Hides the open editor window for a while (`true`), or shows it again (`false`) without
     /// giving it the keyboard. It stays open meanwhile, and saying the same twice does nothing. For
-    /// windows the system keeps above SoundCraft's, which would cover a question asked there; an
-    /// editor whose window can go behind SoundCraft's ignores it. Main thread only.
+    /// windows the system keeps above MOGA Sonido's, which would cover a question asked there; an
+    /// editor whose window can go behind MOGA Sonido's ignores it. Main thread only.
     fn set_aside(&mut self, _aside: bool) {}
     /// Call every UI frame while the handle exists, not only while [`PluginEditor::is_open`]:
     /// gives a playing plugin its main-thread time (the callbacks and restarts it asked for, after
     /// which [`Plugin::latency`] may differ), services the plugin's GUI requests, notices a window the user closed, finishes a close
     /// that had to wait for a plugin call to return (the editor reads as closed meanwhile), and
-    /// returns parameter edits made in the editor as `(param id, value)` in SoundCraft units (ids
+    /// returns parameter edits made in the editor as `(param id, value)` in MOGA Sonido units (ids
     /// and ranges of [`PluginInfo::params`]).
     fn idle(&mut self) -> Vec<(String, f32)>;
     /// Lets the open window run its timers and paint, where the system gives a plugin's window no time
-    /// of its own while SoundCraft is busy (Windows). This is the plugin's own drawing and can take
+    /// of its own while MOGA Sonido is busy (Windows). This is the plugin's own drawing and can take
     /// long, so open windows take turns at it: call it often, but not for every window every UI frame.
     /// Main thread only.
     fn service_window(&mut self) {}
@@ -514,7 +514,7 @@ pub trait PluginEditor: Send {
         false
     }
     /// Tells the editor that a parameter changed elsewhere (generic editor, automation), so the
-    /// GUI shows it. Values are in SoundCraft units.
+    /// GUI shows it. Values are in MOGA Sonido units.
     fn set_param(&mut self, _id: &str, _value: f32) {}
     /// Passes an edit [`PluginEditor::idle`] reported on to the processing instance, for one the
     /// session doesn't store. Only for a plugin whose window tells nobody but the host (VST3).
@@ -535,11 +535,11 @@ pub trait PluginEditor: Send {
         1
     }
     /// Where [`Self::edits_come_with_a_block`]: every parameter's current value on the live instance,
-    /// as `(param id, value)` in SoundCraft units. Main thread only; empty when it can't be read.
+    /// as `(param id, value)` in MOGA Sonido units. Main thread only; empty when it can't be read.
     fn values(&self) -> Vec<(String, f32)> {
         Vec::new()
     }
-    /// The plugin's own text for a parameter value (SoundCraft units) when SoundCraft's
+    /// The plugin's own text for a parameter value (MOGA Sonido units) when MOGA Sonido's
     /// [`ParamInfo::format`] would be wrong for it. Main thread only; `None` means "format it
     /// yourself".
     fn value_text(&mut self, _id: &str, _value: f32) -> Option<String> {
@@ -550,12 +550,12 @@ pub trait PluginEditor: Send {
     fn capture(&mut self) -> Result<EditorImage, String> {
         Err(CAPTURE_UNSUPPORTED.into())
     }
-    /// Parses the plugin's own text for a parameter into a value in SoundCraft units. Main thread
+    /// Parses the plugin's own text for a parameter into a value in MOGA Sonido units. Main thread
     /// only; `None` means the text is not a value of that parameter (or the instance is gone).
     fn value_from_text(&mut self, _id: &str, _text: &str) -> Option<f32> {
         None
     }
-    /// The parameter's current value on the live instance, in SoundCraft units. Main thread only;
+    /// The parameter's current value on the live instance, in MOGA Sonido units. Main thread only;
     /// `None` when the instance is gone or the id is unknown.
     fn param(&self, _id: &str) -> Option<f32> {
         None

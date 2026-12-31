@@ -196,7 +196,7 @@ fn not_found() -> std::io::Error {
 #[track_caller]
 fn assert_refused(got: &Invoke, port: u16) {
     assert_eq!((got.code, got.stdout.as_str()), (1, ""));
-    let prefix = format!("error: cannot reach SoundCraft at 127.0.0.1:{port}: ");
+    let prefix = format!("error: cannot reach MOGA Sonido at 127.0.0.1:{port}: ");
     let reason = got.stderr.strip_prefix(&prefix).unwrap_or_else(|| panic!("{}", got.stderr));
     let refused = reason.contains(" (os error ") && reason.ends_with(")\n");
     assert!(refused || reason == "connection timed out\n", "{}", got.stderr);
@@ -204,7 +204,7 @@ fn assert_refused(got: &Invoke, port: u16) {
 
 // ---- logging ----
 
-/// Warnings SoundCraft logs (a plugin that fails to load, a backup it can't write) go to standard
+/// Warnings MOGA Sonido logs (a plugin that fails to load, a backup it can't write) go to standard
 /// error. Without a logger they were dropped.
 #[test]
 fn logged_warnings_reach_standard_error() {

@@ -13,10 +13,10 @@ use craft_nightly::{AppProfileSpec, Launch, Profile, ProfileError, StartupOption
 use crate::build_flavor;
 
 const APP_ID: &str = "soundcraft";
-const DISPLAY_NAME: &str = "SoundCraft";
-const STABLE_DIR_NAMES: &[&str] = &["soundcraft", "SoundCraft"];
-const STABLE_PACKAGE_ID: &str = "ai.storyteller.soundcraft";
-const NIGHTLY_PACKAGE_ID: &str = "ai.storyteller.soundcraft.nightly";
+const DISPLAY_NAME: &str = "MOGA Sonido";
+const STABLE_DIR_NAMES: &[&str] = &["soundcraft", "MOGA Sonido"];
+const STABLE_PACKAGE_ID: &str = "ec.moga.sonido";
+const NIGHTLY_PACKAGE_ID: &str = "ec.moga.sonido.nightly";
 const FORBIDDEN_ENV_VARS: &[&str] = &[crate::env::CONFIG_DIR];
 const PORTABLE_MARKERS: &[&str] = &[crate::config::PORTABLE_MARKER];
 const FOLDER_ONLY_ENTRIES: &[&str] = &["Autosave", "Presets", "Templates", "logs"];
@@ -43,14 +43,14 @@ fn extra_forbidden_roots_with(env: impl Fn(&str) -> Option<OsString>) -> Vec<Pat
     {
         // The MSI's default per-user and per-machine folders (install-policy.wxi).
         if let Some(local) = non_empty_abs_env(&env, "LOCALAPPDATA") {
-            roots.push(local.join("Programs").join("ArtCraft").join("SoundCraft"));
+            roots.push(local.join("Programs").join("ArtCraft").join("MOGA Sonido"));
         }
         if let Some(profile) = non_empty_abs_env(&env, "USERPROFILE") {
-            roots.push(profile.join("AppData").join("Local").join("Programs").join("ArtCraft").join("SoundCraft"));
+            roots.push(profile.join("AppData").join("Local").join("Programs").join("ArtCraft").join("MOGA Sonido"));
         }
         for key in ["ProgramW6432", "ProgramFiles", "ProgramFiles(x86)"] {
             if let Some(base) = non_empty_abs_env(&env, key) {
-                roots.push(base.join("ArtCraft").join("SoundCraft"));
+                roots.push(base.join("ArtCraft").join("MOGA Sonido"));
             }
         }
     }
@@ -60,18 +60,18 @@ fn extra_forbidden_roots_with(env: impl Fn(&str) -> Option<OsString>) -> Vec<Pat
         roots.extend(["/usr/bin/soundcraft", "/usr/local/bin/soundcraft", "/opt/soundcraft"].map(PathBuf::from));
         // The stable Flatpak keeps its data in its own per-app folder.
         if let Some(home) = non_empty_abs_env(&env, "HOME") {
-            roots.push(home.join(".var/app/ai.storyteller.soundcraft"));
+            roots.push(home.join(".var/app/ec.moga.sonido"));
         }
     }
 
     #[cfg(target_os = "macos")]
     {
-        roots.push(PathBuf::from("/Applications/SoundCraft.app"));
+        roots.push(PathBuf::from("/Applications/MOGA Sonido.app"));
         if let Some(home) = non_empty_abs_env(&env, "HOME") {
             let library = home.join("Library");
-            roots.push(library.join("Preferences/ai.storyteller.soundcraft.plist"));
-            roots.push(library.join("Saved Application State/ai.storyteller.soundcraft.savedState"));
-            roots.push(home.join("Applications/SoundCraft.app"));
+            roots.push(library.join("Preferences/ec.moga.sonido.plist"));
+            roots.push(library.join("Saved Application State/ec.moga.sonido.savedState"));
+            roots.push(home.join("Applications/MOGA Sonido.app"));
         }
     }
 
@@ -150,10 +150,10 @@ pub(crate) mod tests {
     fn soundcraft_spec_preserves_stable_fences_and_folder_entries() {
         let spec = spec();
         assert_eq!(spec.app_id, "soundcraft");
-        assert_eq!(spec.display_name, "SoundCraft");
-        assert_eq!(spec.stable_dir_names, &["soundcraft", "SoundCraft"]);
-        assert_eq!(spec.stable_package_id, "ai.storyteller.soundcraft");
-        assert_eq!(spec.nightly_package_id, "ai.storyteller.soundcraft.nightly");
+        assert_eq!(spec.display_name, "MOGA Sonido");
+        assert_eq!(spec.stable_dir_names, &["soundcraft", "MOGA Sonido"]);
+        assert_eq!(spec.stable_package_id, "ec.moga.sonido");
+        assert_eq!(spec.nightly_package_id, "ec.moga.sonido.nightly");
         assert_eq!(spec.profile_root_env, None);
         assert_eq!(spec.forbidden_env_vars, &["SOUNDCRAFT_CONFIG_DIR"]);
         assert_eq!(spec.portable_markers, &["portable.txt"]);
@@ -271,18 +271,18 @@ pub(crate) mod tests {
         });
         #[cfg(target_os = "windows")]
         {
-            assert!(spec.extra_forbidden_roots.contains(&PathBuf::from(local).join("Programs").join("ArtCraft").join("SoundCraft")));
-            assert!(spec.extra_forbidden_roots.contains(&PathBuf::from(program_files).join("ArtCraft").join("SoundCraft")));
+            assert!(spec.extra_forbidden_roots.contains(&PathBuf::from(local).join("Programs").join("ArtCraft").join("MOGA Sonido")));
+            assert!(spec.extra_forbidden_roots.contains(&PathBuf::from(program_files).join("ArtCraft").join("MOGA Sonido")));
         }
         #[cfg(all(unix, not(target_os = "macos")))]
         {
             assert!(spec.extra_forbidden_roots.contains(&PathBuf::from("/opt/soundcraft")));
-            assert!(spec.extra_forbidden_roots.contains(&PathBuf::from(home).join(".var/app/ai.storyteller.soundcraft")));
+            assert!(spec.extra_forbidden_roots.contains(&PathBuf::from(home).join(".var/app/ec.moga.sonido")));
         }
         #[cfg(target_os = "macos")]
         {
-            assert!(spec.extra_forbidden_roots.contains(&PathBuf::from("/Applications/SoundCraft.app")));
-            assert!(spec.extra_forbidden_roots.contains(&PathBuf::from(home).join("Library/Preferences/ai.storyteller.soundcraft.plist")));
+            assert!(spec.extra_forbidden_roots.contains(&PathBuf::from("/Applications/MOGA Sonido.app")));
+            assert!(spec.extra_forbidden_roots.contains(&PathBuf::from(home).join("Library/Preferences/ec.moga.sonido.plist")));
         }
         let _ = (home, local, program_files, &spec);
     }

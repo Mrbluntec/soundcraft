@@ -563,7 +563,7 @@ mod tests {
         let _ = std::fs::remove_dir_all(d);
     }
 
-    /// A sample's file edited outside SoundCraft after a session loaded it, to other audio of the
+    /// A sample's file edited outside MOGA Sonido after a session loaded it, to other audio of the
     /// same length, no longer speaks for the audio that session plays: neither when the preset is
     /// saved nor when it is loaded at another rate.
     #[test]

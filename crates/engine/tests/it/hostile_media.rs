@@ -20,7 +20,7 @@ static MOVIES: LazyLock<Vec<(&str, Vec<u8>)>> = LazyLock::new(|| {
     ]
 });
 
-/// A tenth of a second of 16-bit stereo in a CAF file, which SoundCraft reads but does not write.
+/// A tenth of a second of 16-bit stereo in a CAF file, which MOGA Sonido reads but does not write.
 fn caf() -> Vec<u8> {
     let mut out = b"caff\0\x01\0\0desc".to_vec();
     out.extend_from_slice(&32i64.to_be_bytes());

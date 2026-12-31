@@ -1,15 +1,15 @@
-//! Agents in the open window: SoundCraft's side of the shared agent link.
+//! Agents in the open window: MOGA Sonido's side of the shared agent link.
 //!
-//! While agents may use SoundCraft, the desktop app serves them on loopback and publishes where in
+//! While agents may use MOGA Sonido, the desktop app serves them on loopback and publishes where in
 //! its settings folder (`craft_automation::agents::AgentLink`). Who lets them in: with the suite's
 //! `AI-MCP` flag the ArtCraft Launcher's *Settings › AI agents* switch; without it *Let AI agents use this window*
-//! on SoundCraft's *Preferences › AI Agents* ([`read_agents`]). Plain `soundcraft-cli mcp`
+//! on MOGA Sonido's *Preferences › AI Agents* ([`read_agents`]). Plain `soundcraft-cli mcp`
 //! reads that file before every tool call ([`live`], over the shared `craft_control::agents::Live`),
 //! so an MCP client's configuration holds no port and no token, and the app may start, quit or
-//! move to another port while the client stays connected. SoundCraft writes no MCP client
+//! move to another port while the client stays connected. MOGA Sonido writes no MCP client
 //! configuration; the launcher adds it to clients, or the person registers `soundcraft-cli mcp`.
 //!
-//! What is SoundCraft's here: its launcher id, its consent, its agent settings file
+//! What is MOGA Sonido's here: its launcher id, its consent, its agent settings file
 //! ([`SETTINGS_FILE`], which the app writes and the CLI reads), the folders a session is confined
 //! to ([`roots_for`]) and the `agent_folders` answer ([`folders_answer`]).
 
@@ -27,10 +27,10 @@ use soundcraft_engine::file_access::{self, AutomationRoots};
 
 use crate::{Backend, Headless, Remote};
 
-/// The id the ArtCraft Launcher's app list names SoundCraft by (its catalog id).
+/// The id the ArtCraft Launcher's app list names MOGA Sonido by (its catalog id).
 pub const LAUNCHER_APP_ID: &str = "soundcraft";
-/// The app's name in messages and its default agent folder (`Documents/ArtCraft/Agents/SoundCraft`).
-pub const APP_NAME: &str = "SoundCraft";
+/// The app's name in messages and its default agent folder (`Documents/ArtCraft/Agents/MOGA Sonido`).
+pub const APP_NAME: &str = "MOGA Sonido";
 /// The desktop app's file name beside the CLI (without `.exe`).
 pub const APP_EXE: &str = "soundcraft";
 /// The agent settings in the settings folder: `{"controlPort", "readRoot", "writeRoot",
@@ -43,7 +43,7 @@ pub const FOLDERS_METHOD: &str = "agent.folders";
 /// The largest settings file read; the settings are a few short strings.
 const MAX_SETTINGS_FILE: u64 = 64 * 1024;
 
-/// SoundCraft's own consent in [`SETTINGS_FILE`], beside the shared settings: without the suite's
+/// MOGA Sonido's own consent in [`SETTINGS_FILE`], beside the shared settings: without the suite's
 /// `AI-MCP` flag, agents may use the open window ([`read_agents`]).
 pub const CONNECT_AGENTS: &str = "connectAgents";
 
@@ -68,7 +68,7 @@ pub fn read_settings(dir: &Path) -> AgentSettings {
     read_agents(dir).0
 }
 
-/// The agent settings ([`read_settings`]) and SoundCraft's own consent ([`CONNECT_AGENTS`], as
+/// The agent settings ([`read_settings`]) and MOGA Sonido's own consent ([`CONNECT_AGENTS`], as
 /// PhotoCraft's `integrations.connectAgents`) saved in `dir`, both from one read of the file, so a
 /// save that lands between two reads can't pair one file's settings with another's consent. The
 /// consent is off by default: off when the key is missing (also in a file saved before it
@@ -108,8 +108,8 @@ pub fn write_settings(dir: &Path, settings: &AgentSettings, connect_agents: bool
     })
 }
 
-/// Whether the person lets agents use SoundCraft now: with the suite's `AI-MCP` flag only the
-/// ArtCraft Launcher's switch decides; without it SoundCraft's own consent `connect_agents`
+/// Whether the person lets agents use MOGA Sonido now: with the suite's `AI-MCP` flag only the
+/// ArtCraft Launcher's switch decides; without it MOGA Sonido's own consent `connect_agents`
 /// ([`read_agents`]). Allow Agent Control off still refuses agents either way.
 pub fn allowed_now(connect_agents: bool) -> bool {
     shared::agents_allowed(shared::mcp_flag(), shared::launcher_allows(LAUNCHER_APP_ID), connect_agents)

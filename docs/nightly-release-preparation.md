@@ -4,7 +4,7 @@
 signer (`nightly-sign.yml`, on the dedicated `nightly-signer` branch) keep only their exact context
 guards and run when one of the reviewed manual actors dispatches them. There is no schedule yet. The
 installed policy [`.github/nightly-signing-policy.json`](../.github/nightly-signing-policy.json) is the
-v3 policy for SoundCraft; its `producer_workflow_id` is the registration ID of `nightly.yml` on `main`
+v3 policy for MOGA Sonido; its `producer_workflow_id` is the registration ID of `nightly.yml` on `main`
 (`429730684`), read with:
 
 ```bash
@@ -84,7 +84,7 @@ Read on 2026-11-24; re-read anything that may have moved before `nightly-signer`
 ## Ownership and interface
 
 - `.github/workflows/nightly.yml`: default-main registration of the unsigned producer, named
-  `SoundCraft unsigned nightly`, enabled for manual dispatch by `manual-actors`; no signing secrets
+  `MOGA Sonido unsigned nightly`, enabled for manual dispatch by `manual-actors`; no signing secrets
   may be passed or inherited.
 - `.github/workflows/nightly-sign.yml`: top-level signer registration, enabled for manual dispatch on
   `nightly-signer`, which carries a reviewed main commit. It rejects wrong repository/event/actual branch,
@@ -103,13 +103,13 @@ the Launcher's version query and the smoke checks still answer without a profile
 `nightly.tar.gz` (and `package.sh`'s tree tarball, which installs the same file) is the exception: its
 `soundcraft` is craft-common-actions' shared launcher template
 (#363, rendered for this app), which execs `soundcraft-bin` beside it with
-`--profile-root <${XDG_DATA_HOME:-~/.local/share}/ai.storyteller.soundcraft.nightly> --`, forwards a
+`--profile-root <${XDG_DATA_HOME:-~/.local/share}/ec.moga.sonido.nightly> --`, forwards a
 first-argument `--launch-profile` pair unchanged, and asks a bare `--version`/`-V` in the Launcher's
 own form. The profile holds
 `ui.json`, `Autosave/`, `Presets/` and `logs/`; it is outside stable's settings folder and outside
 the unpacked or installed copy, which the flavor's fence would otherwise refuse. The Nightly tarballs
 therefore ship `soundcraft` as the launcher next to `soundcraft-bin`, and the Nightly Flatpak — the
-one sandbox whose own app id (`ai.storyteller.soundcraft.nightly`) the fence accepts, because
+one sandbox whose own app id (`ec.moga.sonido.nightly`) the fence accepts, because
 everything inside it is already that package's own — starts the GUI from `/app/bin/soundcraft-bin`.
 
 ## Local regression checks

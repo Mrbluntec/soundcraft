@@ -328,7 +328,7 @@ fn a_tempo_change_dialog_that_replaces_an_open_dialog_ignores_the_enter_of_its_f
     let mut app = SoundApp::new(soundcraft_engine::demo::demo_engine(), None, Services::default());
     let ctx = egui::Context::default();
     soundcraft_ui_egui::framework::install_headless(&ctx);
-    // A dialog in SoundCraft's own window, which leaves the rulers behind it live.
+    // A dialog in MOGA Sonido's own window, which leaves the rulers behind it live.
     let clip = kick_clip(&app);
     assert!(app.dialogs.open_clear(&app.engine, vec![clip], vec![]));
     run_frame(&ctx, &mut app, vec![]);

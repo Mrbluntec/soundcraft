@@ -293,7 +293,7 @@ fn shift_pressed_midway_through_a_vertical_swipe_pans_horizontally() {
     assert_eq!(r.app.edit_layout.scroll_y, scroll_y, "and no longer scrolls the tracks");
 }
 
-/// SoundCraft unbinds the runtime's pane keys, so F6 reaches its own shortcuts.
+/// MOGA Sonido unbinds the runtime's pane keys, so F6 reaches its own shortcuts.
 #[test]
 fn f6_chooses_the_trim_tool_from_the_keyboard_and_from_the_control_channel() {
     let mut r = Rig::new(1400.0);

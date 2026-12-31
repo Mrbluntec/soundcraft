@@ -1756,7 +1756,7 @@ pub(crate) fn process_strip(s: &Session, t: &Track, strip: &mut Strip, busses: &
     }
     if direct_monitor && !strip.direct_monitor {
         strip.forget_all_delay();
-        // A fader or send moved until SoundCraft plays the input again starts at its new level.
+        // A fader or send moved until MOGA Sonido plays the input again starts at its new level.
         strip.forget_faders();
         // The inserts hear nothing while the interface monitors. They come back as from a bypass
         // (see `PluginSlot::plays`): a lookahead does not replay input from before the hand-off, and

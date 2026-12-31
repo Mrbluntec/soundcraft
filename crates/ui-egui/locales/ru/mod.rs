@@ -16,7 +16,7 @@ pub(super) fn translate(source: &str) -> Option<&'static str> {
         "−∞" => "−∞",
         "⬆" => "⬆",
         "<factory default>" => "<заводское значение>",
-        "About SoundCraft" => "О программе SoundCraft",
+        "About MOGA Sonido" => "О программе MOGA Sonido",
         "Add" => "Добавить",
         "Add a row below" => "Добавить строку ниже",
         "Adds ±1 LSB triangular dither when writing 16- or 24-bit files. Leave it off when the master chain already dithers." => {
@@ -255,7 +255,7 @@ pub(super) fn translate(source: &str) -> Option<&'static str> {
         "Show track names" => "Показать имена дорожек",
         "Smart Tool (F6+F7 / F7+F8)" => "Умный инструмент (F6+F7 / F7+F8)",
         "Sort" => "Сортировка",
-        "SoundCraft" => "SoundCraft",
+        "MOGA Sonido" => "MOGA Sonido",
         "Spot to where it was recorded" => "Привязать к месту записи",
         "Start" => "Начало",
         "Start from the demo session" => "Начать с демонстрационной сессии",
@@ -569,9 +569,9 @@ fn menu_translate(source: &str) -> Option<&'static str> {
         "Lower Dock" => "Нижняя панель",
         "MIDI" => "MIDI",
         "Audio" => "Аудио",
-        "SoundCraft Session" => "Сессия SoundCraft",
-        "Loading SoundCraft…" => "Загрузка SoundCraft…",
-        "SoundCraft failed to start: {}" => "Не удалось запустить SoundCraft: {}",
+        "MOGA Sonido Session" => "Сессия MOGA Sonido",
+        "Loading MOGA Sonido…" => "Загрузка MOGA Sonido…",
+        "MOGA Sonido failed to start: {}" => "Не удалось запустить MOGA Sonido: {}",
         "A browser with WebGPU or WebGL2 is required." => "Требуется браузер с поддержкой WebGPU или WebGL2.",
         "Download failed: {}" => "Ошибка загрузки: {}",
         "MIDI Beat Clock..." => "MIDI Beat Clock...",
@@ -1309,8 +1309,8 @@ fn menu_translate(source: &str) -> Option<&'static str> {
         "Timecode rate" => "Частота таймкода",
         "Triplet" => "Триоль",
         "Type" => "Тип",
-        "Use Reconnect audio device in Setup › Playback Engine, or restart SoundCraft." => {
-            "Выполните «Подключить аудиоустройство заново» в Настройка › Система воспроизведения или перезапустите SoundCraft."
+        "Use Reconnect audio device in Setup › Playback Engine, or restart MOGA Sonido." => {
+            "Выполните «Подключить аудиоустройство заново» в Настройка › Система воспроизведения или перезапустите MOGA Sonido."
         }
         "Use Reconnect audio device in Setup › Playback Engine." => {
             "Выполните «Подключить аудиоустройство заново» в Настройка › Система воспроизведения."
@@ -1601,11 +1601,11 @@ fn menu_translate(source: &str) -> Option<&'static str> {
         "Recovered “{name}”, but {n} audio file(s) are missing. Save it to keep the changes." => {
             "Восстановлено «{name}», но отсутствует аудиофайлов: {n}. Сохраните, чтобы оставить изменения."
         }
-        "SoundCraft hit an internal error (see the log). Your changes were autosaved: save them, then restart SoundCraft." => {
-            "Внутренняя ошибка SoundCraft (см. журнал). Изменения автосохранены: сохраните их и перезапустите SoundCraft."
+        "MOGA Sonido hit an internal error (see the log). Your changes were autosaved: save them, then restart MOGA Sonido." => {
+            "Внутренняя ошибка MOGA Sonido (см. журнал). Изменения автосохранены: сохраните их и перезапустите MOGA Sonido."
         }
-        "SoundCraft hit an internal error (see the log). Restart SoundCraft to be safe." => {
-            "Внутренняя ошибка SoundCraft (см. журнал). Перезапустите SoundCraft, чтобы не потерять данные."
+        "MOGA Sonido hit an internal error (see the log). Restart MOGA Sonido to be safe." => {
+            "Внутренняя ошибка MOGA Sonido (см. журнал). Перезапустите MOGA Sonido, чтобы не потерять данные."
         }
         "Panel layout could not be restored: {error}" => "Не удалось восстановить расположение панелей: {error}",
         "Panel move was not applied: {error}" => "Перемещение панели не применено: {error}",
@@ -1620,7 +1620,7 @@ fn menu_translate(source: &str) -> Option<&'static str> {
         "{name} send level" => "Уровень посыла {name}",
         "Type to search preferences" => "Введите текст для поиска в настройках",
         "{name} loaded into the sampler" => "{name} загружен в сэмплер",
-        "SoundCraft Preferences" => "Настройки SoundCraft",
+        "MOGA Sonido Preferences" => "Настройки MOGA Sonido",
         "This preference is not available yet." => "Этот параметр пока недоступен.",
         "Additional Empty Bars in the Score Editor" => "Дополнительные пустые такты в редакторе партитуры",
         "Add New Playlists" => "Добавлять новые плейлисты",
@@ -2238,11 +2238,11 @@ error_templates! {
     "no track" => "нет дорожки",
     "not a MIDI clip" => "это не MIDI-клип",
     "not a MIDI or instrument track" => "это не MIDI- и не инструментальная дорожка",
-    "not a SoundCraft clip group file" => "это не файл группы клипов SoundCraft",
+    "not a MOGA Sonido clip group file" => "это не файл группы клипов MOGA Sonido",
     "not a clip group file: {why}" => "это не файл группы клипов: {why}",
     "not a regular file" => "это не обычный файл",
-    "not a take SoundCraft recorded" => "это не дубль, записанный в SoundCraft",
-    "not in a folder SoundCraft records into" => "не в папке, в которую SoundCraft записывает",
+    "not a take MOGA Sonido recorded" => "это не дубль, записанный в MOGA Sonido",
+    "not in a folder MOGA Sonido records into" => "не в папке, в которую MOGA Sonido записывает",
     "nothing to clear: pass `clips` or `sources`, or select them in the Clip List" => "нечего очищать: передайте `clips` или `sources` либо выберите их в списке клипов",
     "nothing to import" => "нечего импортировать",
     "nothing to move into that folder" => "нечего перемещать в эту папку",
@@ -2326,7 +2326,7 @@ error_templates! {
     "{name}: file is too large to import" => "{name}: файл слишком большой для импорта",
     "{name}: no audio" => "{name}: нет аудио",
     "{name}: too long for a sample (ten minutes of 192 kHz stereo at most)" => "{name}: слишком длинный для сэмпла (не больше десяти минут стерео 192 кГц)",
-    "{path}: not a SoundCraft track preset" => "{path}: это не пресет дорожки SoundCraft",
+    "{path}: not a MOGA Sonido track preset" => "{path}: это не пресет дорожки MOGA Sonido",
     "{path}: not a regular file" => "{path}: это не обычный файл",
     "{path}: too large to import" => "{path}: слишком большой для импорта",
     "{name} (video): {why}" => "{name} (видео): {why}",

@@ -90,7 +90,7 @@ pub fn specs() -> Vec<CommandSpec> {
             e.clipboard.restore_track_markers(markers, &e.doc, |track| !replaced && track.0 < floor);
             Ok(json!({"missing": missing}))
         }),
-        cmd!(query "session.recovery.list", "List Unsaved Work", [], None, "{} → searched (folders), autosaving, autosave_error?, not_searched?, found: [{dir, name, session_file, autosaved_unix, unfinished_recording, session_file_newer}], newest first: work a SoundCraft that crashed or closed left unsaved", always, |e, _| crate::recovery::list(e)),
+        cmd!(query "session.recovery.list", "List Unsaved Work", [], None, "{} → searched (folders), autosaving, autosave_error?, not_searched?, found: [{dir, name, session_file, autosaved_unix, unfinished_recording, session_file_newer}], newest first: work a MOGA Sonido that crashed or closed left unsaved", always, |e, _| crate::recovery::list(e)),
         cmd!(noundo "session.recovery.open", "Recover Unsaved Work", [], None, "{dir: from session.recovery.list, replace?: false (true drops the open session's unsaved changes)} → name, path (null: save it as a new session), missing, removed (the recovery folder goes once all of it is safe in this session's own autosave)", always, |e, p| {
             let left = crate::recovery::target(e, "session.recovery.open", p, e.is_dirty())?;
             crate::recovery::open(e, &left)

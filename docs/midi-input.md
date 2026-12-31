@@ -1,6 +1,6 @@
 # MIDI input: playing and recording a keyboard
 
-SoundCraft plays MIDI keyboards and pads through its instruments and records what is played into
+MOGA Sonido plays MIDI keyboards and pads through its instruments and records what is played into
 MIDI clips.
 
 **Where it works.** Linux (ALSA sequencer), macOS (CoreMIDI) and Windows (WinMM).
@@ -11,22 +11,22 @@ clock, and loop or merge recording are not there yet (see [gaps.md](gaps.md), G-
 
 ## 1. Switch a device on
 
-Plug the device in. SoundCraft opens every MIDI input it finds, and looks for new ones every two
+Plug the device in. MOGA Sonido opens every MIDI input it finds, and looks for new ones every two
 seconds, so there is usually nothing to do.
 
 To see the devices, or to switch one off, open **Setup › Playback Engine…** and go to the
 **MIDI inputs** section at the bottom. **Setup › MIDI › MIDI Input Devices…** opens the same
 window.
 
-- Each device has a checkbox with its name. Untick it and SoundCraft stops listening to that device.
-  On Linux the ports SoundCraft itself makes to send MIDI out are not listed: listening to them
-  would bring back everything SoundCraft sends.
+- Each device has a checkbox with its name. Untick it and MOGA Sonido stops listening to that device.
+  On Linux the ports MOGA Sonido itself makes to send MIDI out are not listed: listening to them
+  would bring back everything MOGA Sonido sends.
 - Next to it is the state: *connected*, *off*, or *could not be opened*.
 - **Test** shows the last message that arrived from the device, to check that a keyboard gets
   through. Press a key and it reads, for example, *note C3 on, velocity 100, channel 1*. A SysEx
   message (a patch dump) reads *System Exclusive (SysEx)*.
 
-On Windows many MIDI drivers let only one program use a device at a time. While SoundCraft has
+On Windows many MIDI drivers let only one program use a device at a time. While MOGA Sonido has
 a device open, another program may not be able to use it: untick the device here to give it up.
 
 The switches are app preferences: they are kept on this computer, for every session, and a
@@ -35,9 +35,9 @@ session file.
 
 Devices are listed by the names the system gives them. On macOS, **Setup › MIDI › MIDI Studio…**
 opens Audio MIDI Setup: in its MIDI Studio window (**Window › Show MIDI Studio** if it is not
-showing) you can add the instruments connected to a MIDI interface and name them. SoundCraft
+showing) you can add the instruments connected to a MIDI interface and name them. MOGA Sonido
 lists each port by the name macOS reports for it (its display name, which reflects that setup).
-Windows and Linux have no such app, and SoundCraft has
+Windows and Linux have no such app, and MOGA Sonido has
 no MIDI Studio window of its own yet: there the menu item says so.
 
 ## 2. Choose what a track listens to
@@ -144,7 +144,7 @@ what comes out of the speakers by the output latency the audio driver reports wi
 buffer plus the device's own output delay), and that is taken off, so a take played in time with
 the click lands on the beat at any buffer size. A key played before the first sound of a pass from
 stop goes to the start of the pass, also when it is pressed after **Record** while the audio engine is
-still starting or the audio input is still being opened. When SoundCraft first has to read the session's
+still starting or the audio input is still being opened. When MOGA Sonido first has to read the session's
 files from a slow disk for more than a tenth of a second, what is played up to the end of that read stays
 out of the take, as it does for audio. In loop recording, a key heard just before the loop went round
 belongs to that round. Without a reported output latency, the position the engine was rendering is
@@ -272,7 +272,7 @@ recovery and the error names the recovery folder. When an MCP client closes its 
 server is asked to end, Play and Record stop at once. A take that was not saved, also one from
 earlier, is kept as unsaved work by the engine's recovery: the window offers it when it starts. In a
 confined session (plain `mcp` using the agent folders, or `--automation-write-root`), it is in
-`SoundCraft Autosave` in the agent write folder instead, a session file with its audio. When it
+`MOGA Sonido Autosave` in the agent write folder instead, a session file with its audio. When it
 cannot be written, `problems` says so. It refuses to record while an audio track is record-enabled:
 recording audio needs the window.
 
@@ -283,7 +283,7 @@ The path from a device to the engine has a fixed size. From all MIDI inputs toge
 with 3072, fewer with a larger one, and more with 256 or less. A short burst above that is played
 late, by up to about a tenth of a second, as long as no more than about 1,000 messages arrive
 during one buffer and no more than about 2,000 are waiting at once. Input that stays above that
-rate fills the waiting list in the end. When either limit is passed, SoundCraft drops the excess
+rate fills the waiting list in the end. When either limit is passed, MOGA Sonido drops the excess
 and then ends every note that device is holding, so nothing is left sounding. Press the keys again
 to go on. The same happens when a device is unplugged with keys down. When a device in use is
 unplugged, the status line names it and says the notes held on it were released; when it is plugged
@@ -339,7 +339,7 @@ desktop app, it fails with the reason. See [control-protocol.md](control-protoco
   [`54ea9b82`](https://github.com/storytold/soundcraft/commit/54ea9b8283bc3ddcc6136bcdfc749b9b648cdb4d).
   Audio output was Dolby Audio Bridge at 48 kHz and 512 frames. A virtual CoreMIDI source sent
   nine MIDI 1.0 messages to an instrument track set to channel 1: three note-on/off pairs,
-  CC1, and a channel-2 note-on/off pair as a control. SoundCraft reported nine messages
+  CC1, and a channel-2 note-on/off pair as a control. MOGA Sonido reported nine messages
   received and zero dropped. The take and its MIDI export kept only notes 60, 64 and 67,
   their velocities (96, 84 and 72), their note-offs, and CC1 value 50. A disarmed track
   recorded nothing. After disconnecting the source, disarming the track and reopening the
@@ -355,7 +355,7 @@ desktop app, it fails with the reason. See [control-protocol.md](control-protoco
   512 frames, on a machine under heavy load. Keys and pitch bend played the built-in subtractive
   synth live. A 35 s take with a one-bar countoff held 162 notes, each with its note-off and none
   doubled, at 40 different velocities from 1 to 127, along with the pitch bend and modulation. The
-  eight pads were recorded in another take, at velocities 6 to 127. SoundCraft reported no dropped
+  eight pads were recorded in another take, at velocities 6 to 127. MOGA Sonido reported no dropped
   messages in the session (more than 12,000 received). After saving, the session opened in a new
   process gave a MIDI export with the same events, and an offline bounce of it was not silent. With
   a note held, pulling the USB cable ended the note; the keyboard was open again about 4 s after the

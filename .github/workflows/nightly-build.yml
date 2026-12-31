@@ -85,13 +85,13 @@ jobs:
           path=/usr/local/bin:/usr/bin:/bin
           home="$(mktemp -d)"; profile="$(mktemp -d)"; xdg="$(mktemp -d)"
           plain="$(env -i PATH="$path" HOME="$home" XDG_CONFIG_HOME="$xdg/c" XDG_DATA_HOME="$xdg/d" XDG_CACHE_HOME="$xdg/k" XDG_STATE_HOME="$xdg/s" "$tz/soundcraft" --version)"
-          test "$plain" = "SoundCraft $SOUNDCRAFT_VERSION (nightly-v1)" || { echo "plain query: $plain" >&2; exit 1; }
+          test "$plain" = "MOGA Sonido $SOUNDCRAFT_VERSION (nightly-v1)" || { echo "plain query: $plain" >&2; exit 1; }
           launcher="$(env -i PATH="$path" HOME="$home" XDG_CONFIG_HOME="$xdg/c" "$tz/soundcraft" --launch-profile nightly-v1 --profile-root "$profile" --version)"
-          test "$launcher" = "SoundCraft $SOUNDCRAFT_VERSION (nightly-v1)" || { echo "launcher query: $launcher" >&2; exit 1; }
+          test "$launcher" = "MOGA Sonido $SOUNDCRAFT_VERSION (nightly-v1)" || { echo "launcher query: $launcher" >&2; exit 1; }
           # A native package refuses a Flatpak instance with exit status 2 (the same status whether or
           # not a display exists), and no stable folder is created.
           status=0
-          env -i PATH="$path" HOME="$home" XDG_CONFIG_HOME="$xdg/c" FLATPAK_ID=ai.storyteller.soundcraft "$tz/soundcraft" --launch-profile nightly-v1 --profile-root "$(mktemp -d)/p" -- >/dev/null 2>&1 || status=$?
+          env -i PATH="$path" HOME="$home" XDG_CONFIG_HOME="$xdg/c" FLATPAK_ID=ec.moga.sonido "$tz/soundcraft" --launch-profile nightly-v1 --profile-root "$(mktemp -d)/p" -- >/dev/null 2>&1 || status=$?
           test "$status" -eq 2 || { echo "a Flatpak instance must be refused with exit status 2, got $status" >&2; exit 1; }
           # Look where the configured XDG folders actually point, not at $xdg/config and $xdg/data.
           for dir in "$xdg/c" "$xdg/d" "$xdg/k" "$xdg/s"; do test ! -e "$dir/soundcraft" || { echo "stable folder created: $dir/soundcraft" >&2; exit 1; }; done
@@ -160,14 +160,14 @@ jobs:
           if ([BitConverter]::ToUInt16($bytes, $pe + 4) -ne 0x8664) { throw 'not an x86_64 executable' }
           if ([BitConverter]::ToUInt16($bytes, $pe + 0x5C) -ne 2) { throw 'not a Windows GUI subsystem executable' }
           $info = (Get-Item -LiteralPath $exe).VersionInfo
-          if ($info.ProductName -ne 'SoundCraft Nightly') { throw "ProductName: $($info.ProductName)" }
+          if ($info.ProductName -ne 'MOGA Sonido Nightly') { throw "ProductName: $($info.ProductName)" }
           if ($info.ProductVersion -cne $env:SOUNDCRAFT_VERSION) { throw "ProductVersion: $($info.ProductVersion)" }
           $version = (& $exe --version | Out-String).Trim()
-          if ($LASTEXITCODE -ne 0 -or $version -cne "SoundCraft $env:SOUNDCRAFT_VERSION (nightly-v1)") { throw "version query: $version" }
+          if ($LASTEXITCODE -ne 0 -or $version -cne "MOGA Sonido $env:SOUNDCRAFT_VERSION (nightly-v1)") { throw "version query: $version" }
           $profile = Join-Path $env:RUNNER_TEMP 'nightly-profile'
           New-Item -ItemType Directory -Force -Path $profile | Out-Null
           $launcher = (& $exe --launch-profile nightly-v1 --profile-root $profile --version | Out-String).Trim()
-          if ($LASTEXITCODE -ne 0 -or $launcher -cne "SoundCraft $env:SOUNDCRAFT_VERSION (nightly-v1)") { throw "launcher query: $launcher" }
+          if ($LASTEXITCODE -ne 0 -or $launcher -cne "MOGA Sonido $env:SOUNDCRAFT_VERSION (nightly-v1)") { throw "launcher query: $launcher" }
           # A Nightly build without its profile is refused before any window (exit status 2). The
           # refusal dialog would need a desktop, so that path is covered by the Rust unit tests.
           $zip = Join-Path $env:RUNNER_TEMP "nightly-dist/soundcraft-$env:SOUNDCRAFT_VERSION-windows-x86_64-nightly.unsigned.zip"

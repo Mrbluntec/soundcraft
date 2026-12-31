@@ -309,7 +309,7 @@ fn a_mix_edit_key_held_into_another_program_stays_there() {
     FRONT.set(elsewhere);
     w.pass(vec![Event::WindowFocused(false)], Vec::new());
     w.frames(4);
-    assert_eq!(FRONT.get(), elsewhere, "SoundCraft doesn't come back by itself");
+    assert_eq!(FRONT.get(), elsewhere, "MOGA Sonido doesn't come back by itself");
 }
 
 /// The macOS menu bar runs its items before the windows draw, whichever window is in front.

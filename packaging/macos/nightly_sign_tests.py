@@ -26,7 +26,7 @@ SPEC.loader.exec_module(PLIST)
 COMMIT = "b" * 40
 VERSION = "0.23.1-nightly.20261123.4567.1.g" + COMMIT[:12]
 ASSET = f"soundcraft-{VERSION}-macos-aarch64-nightly.zip"
-APP = "SoundCraft Nightly.app"
+APP = "MOGA Sonido Nightly.app"
 APP_NOTICES = ("README.md", "LICENSE-MIT", "LICENSE-APACHE", "NOTICE", "ATTRIBUTION.md")
 OPTIONAL_NOTICES = ("LICENSE", "COPYRIGHT")
 TEAM = "ABCDE12345"
@@ -103,7 +103,7 @@ elif name == "codesign":
         (target / "Contents/_CodeSignature").mkdir(exist_ok=True)
         (target / "Contents/_CodeSignature/CodeResources").write_bytes(b"sealed")
     if "-d" in args:
-        sys.stderr.write("Executable=%s\nIdentifier=ai.storyteller.soundcraft.nightly\n"
+        sys.stderr.write("Executable=%s\nIdentifier=ec.moga.sonido.nightly\n"
                          "CodeDirectory v=20500 size=1 flags=0x10000(runtime) hashes=1+7 location=embedded\n"
                          "Authority=Developer ID Application: Generated Fixture (%s)\n"
                          "Timestamp=23 Nov 2026 at 17:00:00\nTeamIdentifier=%s\n" % (target, team, team))
@@ -166,8 +166,8 @@ class Fixture:
         app = stage / APP
         (app / "Contents/MacOS").mkdir(parents=True)
         (app / "Contents/Resources").mkdir()
-        exe = app / "Contents/MacOS/SoundCraft"
-        exe.write_text(gui or f"#!/bin/sh\ntouch {self.ran}\necho 'SoundCraft {version} (nightly-v1)'\n")
+        exe = app / "Contents/MacOS/MOGA Sonido"
+        exe.write_text(gui or f"#!/bin/sh\ntouch {self.ran}\necho 'MOGA Sonido {version} (nightly-v1)'\n")
         exe.chmod(0o755)
         (app / "Contents/Resources/soundcraft-nightly.icns").write_bytes(b"generated icon")
         rendered = PLIST.render((HERE / "Info.plist.in").read_bytes(), version, COMMIT)
@@ -214,7 +214,7 @@ class Fixture:
             '#!/bin/sh\nset -eu\n'
             'gui="$CARGO_TARGET_DIR/aarch64-apple-darwin/release/soundcraft"\n'
             'mkdir -p "$(dirname "$gui")"\n'
-            "printf \"#!/bin/sh\\necho 'SoundCraft %s (nightly-v1)'\\n\" \"$SOUNDCRAFT_VERSION\" >\"$gui\"\n",
+            "printf \"#!/bin/sh\\necho 'MOGA Sonido %s (nightly-v1)'\\n\" \"$SOUNDCRAFT_VERSION\" >\"$gui\"\n",
         )
         result = self.run(checkout / "packaging/macos/nightly.sh", "--arch", "aarch64", **dict.fromkeys(SECRETS),
                           DIST=str(self.dist), CARGO_TARGET_DIR=str(self.root / "target"),
@@ -251,7 +251,7 @@ def lib(function, *args):
     return result.returncode, result.stdout.strip()
 
 
-DETAILS = (f"Identifier=ai.storyteller.soundcraft.nightly\nCodeDirectory v=20500 size=1 flags=0x10000(runtime) hashes=1\n"
+DETAILS = (f"Identifier=ec.moga.sonido.nightly\nCodeDirectory v=20500 size=1 flags=0x10000(runtime) hashes=1\n"
            f"Authority=Developer ID Application: Generated Fixture ({TEAM})\nAuthority=Developer ID Certification Authority\n"
            f"Timestamp=23 Nov 2026\nTeamIdentifier={TEAM}\n")
 
@@ -269,8 +269,8 @@ class Checks(unittest.TestCase):
         for broken in (DETAILS.replace("flags=0x10000(runtime)", "flags=0x0(none)"),
                        DETAILS.replace("Timestamp=23 Nov 2026\n", "Signed Time=23 Nov 2026\n"),
                        "Identifier=soundcraft-1234\nSignature=adhoc\nTeamIdentifier=not set\n",
-                       DETAILS.replace("ai.storyteller.soundcraft.nightly", "ai.storyteller.soundcraft"),
-                       DETAILS.replace("ai.storyteller.soundcraft.nightly", "aiXstorytellerXsoundcraftXnightly")):
+                       DETAILS.replace("ec.moga.sonido.nightly", "ec.moga.sonido"),
+                       DETAILS.replace("ec.moga.sonido.nightly", "aiXstorytellerXsoundcraftXnightly")):
             with self.subTest(broken=broken):
                 self.assertNotEqual(lib("mac_nightly_check_signature", broken, TEAM)[0], 0)
         self.assertNotEqual(lib("mac_nightly_check_signature", DETAILS, "ZZZZZ99999")[0], 0, "another team")
@@ -316,7 +316,7 @@ class Sign(unittest.TestCase):
         self.assertFalse(self.f.ran.exists(), "the payload must never run in the signing step")
         self.assertEqual(self.f.input.read_bytes(), self.unsigned)
         signs = [call for call in calls if call[0] == "codesign" and "--sign" in call]
-        self.assertEqual([Path(call[-1]).name for call in signs], ["SoundCraft", APP], "inside-out: executable, then bundle")
+        self.assertEqual([Path(call[-1]).name for call in signs], ["MOGA Sonido", APP], "inside-out: executable, then bundle")
         for call in signs:
             for flag in ("--force", "--timestamp", "runtime", str(HERE / "entitlements.plist"), IDENTITY):
                 self.assertIn(flag, call)
@@ -335,7 +335,7 @@ class Sign(unittest.TestCase):
             self.assertIn(f"{APP}/Contents/CodeResources", names, "stapled ticket inside the bundle")
             self.assertIn(f"{APP}/Contents/_CodeSignature/CodeResources", names)
             self.assertTrue(all(name.startswith(APP) for name in names))
-            mode = z.getinfo(f"{APP}/Contents/MacOS/SoundCraft").external_attr >> 16
+            mode = z.getinfo(f"{APP}/Contents/MacOS/MOGA Sonido").external_attr >> 16
             self.assertTrue(mode & stat.S_IXUSR)
 
     def test_every_signing_and_notarization_secret_is_required(self):
@@ -402,14 +402,14 @@ class Verify(unittest.TestCase):
         return self.f.run("nightly-verify.sh", "--input", self.f.input, *args, **{name: None for name in SECRETS}, **env)
 
     def test_asks_the_gui_its_version_with_an_empty_environment(self):
-        self.f.bundle(gui=f"#!/bin/sh\n[ -z \"$INHERITED\" ] || exit 9\necho 'SoundCraft {VERSION} (nightly-v1)'\n")
+        self.f.bundle(gui=f"#!/bin/sh\n[ -z \"$INHERITED\" ] || exit 9\necho 'MOGA Sonido {VERSION} (nightly-v1)'\n")
         result = self.verify("--expect", "unsigned", INHERITED="generated")
         self.assertEqual(result.returncode, 0, result.stdout)
-        self.f.bundle(gui="#!/bin/sh\necho 'SoundCraft 0.23.1 (stable)'\n")
+        self.f.bundle(gui="#!/bin/sh\necho 'MOGA Sonido 0.23.1 (stable)'\n")
         self.assertNotEqual(self.verify("--expect", "unsigned").returncode, 0)
 
     def test_the_launcher_profile_form_must_answer_promptly_and_cleanly(self):
-        answer = f"echo 'SoundCraft {VERSION} (nightly-v1)'"
+        answer = f"echo 'MOGA Sonido {VERSION} (nightly-v1)'"
         # The shared producer smoke's exact form, with a fresh profile directory.
         exact = ('#!/bin/sh\nif [ "$1" = --launch-profile ]; then\n'
                  '  [ "$#" = 5 ] && [ "$2" = nightly-v1 ] && [ "$3" = --profile-root ] && [ -d "$4" ] && [ "$5" = --version ] || exit 7\n'
@@ -462,7 +462,7 @@ class Build(unittest.TestCase):
         expected_files = {f"{resources}/docs/{name}": data for name, data in notice_files.items()}
         expected_files[f"{resources}/{icon}"] = (source / "assets/app-icon" / icon).read_bytes()
         contents = f"{APP}/Contents"
-        gui = f"{contents}/MacOS/SoundCraft"
+        gui = f"{contents}/MacOS/MOGA Sonido"
         with zipfile.ZipFile(archive) as zipped:
             entries = zipped.infolist()
             names = {entry.filename for entry in entries}

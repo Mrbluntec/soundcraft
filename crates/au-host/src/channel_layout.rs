@@ -1,5 +1,5 @@
 //! The channel layout the host gives an Audio Unit bus: an `AudioChannelLayout` named by its
-//! tag, for the buses whose channels SoundCraft knows (mono and stereo). Plain data with no
+//! tag, for the buses whose channels MOGA Sonido knows (mono and stereo). Plain data with no
 //! calls into the system, so these tests run on every OS; `ffi` sets it on the unit.
 
 /// `kAudioChannelLayoutTag_Mono`: `(100 << 16) | 1`.
@@ -154,7 +154,7 @@ pub(crate) fn settle(channels: usize, cleared: ClearOutcome, set: bool, read: im
     }
 }
 
-/// The layout tag for a bus of `channels` channels, when SoundCraft knows what they are: mono
+/// The layout tag for a bus of `channels` channels, when MOGA Sonido knows what they are: mono
 /// and stereo. Wider buses get none, since the strip's speaker arrangement isn't known here.
 pub(crate) fn tag_for(channels: usize) -> Option<u32> {
     match channels {
@@ -263,7 +263,7 @@ mod tests {
         assert_eq!(BusLayout::read((ERR_INVALID_PROPERTY, 0), unread), Ok(BusLayout::NotTaken), "no layout property on the bus");
         assert_eq!(BusLayout::read((ERR_CANNOT_DO_NOW, 0), unread), Err(ERR_CANNOT_DO_NOW));
         assert_eq!(BusLayout::read((0, 12), |_| (ERR_CANNOT_DO_NOW, 0)), Err(ERR_CANNOT_DO_NOW));
-        // Six channels, where SoundCraft sets no layout: the unit's "none set" lets them through.
+        // Six channels, where MOGA Sonido sets no layout: the unit's "none set" lets them through.
         let none_set = || BusLayout::read((ERR_INVALID_PROPERTY_VALUE, 0), unread);
         assert_eq!(settle(6, ClearOutcome::Cleared, false, none_set), Ok(()));
         let no_property = || BusLayout::read((ERR_INVALID_PROPERTY, 0), unread);

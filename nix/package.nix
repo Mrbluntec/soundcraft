@@ -1,4 +1,4 @@
-# SoundCraft — the desktop app (`soundcraft`) and the CLI/MCP server (`soundcraft-cli`), built from this
+# MOGA Sonido — the desktop app (`soundcraft`) and the CLI/MCP server (`soundcraft-cli`), built from this
 # repository:
 #
 #   nix build          # → ./result/bin/soundcraft, ./result/bin/soundcraft-cli
@@ -8,7 +8,7 @@
 #     sources (craft-libs, egui, winit, ...) are fetched at the revision it pins
 #     (`allowBuiltinFetchGit`);
 #   * the desktop file, hicolor icons, MIME types and AppStream metadata are the same files the
-#     .deb/.rpm ship (packaging/linux/), so `apt` and NixOS users see one identical SoundCraft;
+#     .deb/.rpm ship (packaging/linux/), so `apt` and NixOS users see one identical MOGA Sonido;
 #   * `doCheck` is off: the test suite needs corpora and a GPU the Nix sandbox cannot provide
 #     (`cargo xtask ci` is the gate). `pkgs.soundcraft.overrideAttrs { doCheck = true; }` runs it.
 #
@@ -65,7 +65,7 @@ let
   isLinux = stdenv.hostPlatform.isLinux;
 
   # AppStream id: also the desktop file name, and the icon name in share/icons/hicolor.
-  appId = "ai.storyteller.soundcraft";
+  appId = "ec.moga.sonido";
 
   # Libraries the binaries open at run time with dlopen(): nothing links them, so no RPATH points at
   # them. winit loads libwayland-client, libxkbcommon(-x11) and the X11 libraries; wgpu loads the
@@ -221,7 +221,7 @@ rustPlatform.buildRustPackage {
   meta = {
     description = "Digital audio workstation";
     longDescription = ''
-      SoundCraft is a digital audio workstation: multi-track recording, editing, mixing and
+      MOGA Sonido is a digital audio workstation: multi-track recording, editing, mixing and
       plug-ins. It ships with soundcraft-cli, a headless renderer, command runner and MCP server for
       AI agents.
     '';

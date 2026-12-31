@@ -333,7 +333,7 @@ fn hosted(ctx: &egui::Context, d: &Dialog, title: &str, can_pick: bool, template
     let params = params(d, can_pick, templates);
     // New Session's rows again once its templates are read, with the list in them; built once.
     let (templates, listed_rows, opened) = (templates.clone(), OnceLock::new(), d.clone());
-    // SoundCraft's own words, so the footer follows its interface language rather than craft-ui's catalog.
+    // MOGA Sonido's own words, so the footer follows its interface language rather than craft-ui's catalog.
     let ok = crate::localization::text(ok_word(d)).to_owned();
     let cancel = crate::localization::text("Cancel").to_owned();
     let n = instance(d, ids_epoch);
@@ -366,7 +366,7 @@ fn hosted(ctx: &egui::Context, d: &Dialog, title: &str, can_pick: bool, template
         form.values(Bind::bound(values))
             .ok_label(ok.clone().into())
             .cancel_label(cancel.clone().into())
-            // Alt does not turn Cancel into Reset: SoundCraft's dialogs never had it, and Alt-click must still cancel.
+            // Alt does not turn Cancel into Reset: MOGA Sonido's dialogs never had it, and Alt-click must still cancel.
             .alt_resets(false)
     });
     // The memory-location dialog's OK files its values for `finish` to check, so a refused number or position keeps it

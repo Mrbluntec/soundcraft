@@ -1,12 +1,12 @@
-//! The craft-ui runtime, hosted from SoundCraft's own eframe `App` (craft-libs docs/craft-framework.md, section 2.2).
+//! The craft-ui runtime, hosted from MOGA Sonido's own eframe `App` (craft-libs docs/craft-framework.md, section 2.2).
 //! The desktop app calls [`install`] once, [`SoundApp::before_input`] in `raw_input_hook`, [`SoundApp::close_path`]
 //! last in `logic`, and [`before_ui`] first in `ui`; the browser build and tests install with [`install_headless`].
-//! [`SoundApp::run_framework_dialogs`] runs the framework dialogs after SoundCraft's own UI.
+//! [`SoundApp::run_framework_dialogs`] runs the framework dialogs after MOGA Sonido's own UI.
 //!
-//! The runtime takes Escape, Tab and the clipboard events for the whole window unless one of SoundCraft's own
+//! The runtime takes Escape, Tab and the clipboard events for the whole window unless one of MOGA Sonido's own
 //! egui widgets has the keyboard. The window's Escape is read with [`escape_pressed`]; the session view is declared
 //! to the runtime with [`host_canvas`], which keeps the edit chords and the clipboard events in egui's input for
-//! SoundCraft's shortcuts, and Tab while the focused view has work for it. A focused view leaves the keyboard to the
+//! MOGA Sonido's shortcuts, and Tab while the focused view has work for it. A focused view leaves the keyboard to the
 //! shortcuts ([`widget_has_keyboard`]).
 
 use std::sync::{Arc, Mutex, PoisonError};
@@ -35,13 +35,13 @@ pub use craft_ui::shell::embed::before_ui;
 /// The scripts of the interface languages, for the font stack.
 static SCRIPTS: I18nScripts = I18nScripts;
 
-/// The runtime's first font stack: egui's bundled faces and no installed system fonts. SoundCraft's own definitions
+/// The runtime's first font stack: egui's bundled faces and no installed system fonts. MOGA Sonido's own definitions
 /// ([`crate::fonts::install`]) replace it on the first frame, before anything is drawn.
 fn ui_fonts() -> UiFonts<'static> {
     UiFonts::new(&SCRIPTS).system_fonts(SystemFonts::Off)
 }
 
-/// `shell` without a system menu bar. SoundCraft builds the Mac's itself, and draws the bar in the window only without one
+/// `shell` without a system menu bar. MOGA Sonido builds the Mac's itself, and draws the bar in the window only without one
 /// (`SoundApp::native_menu_bar`). Told the shell has one, the shared bar in the window would stay empty.
 fn without_system_menu(shell: ShellInfo) -> ShellInfo {
     let caps = shell.caps.difference(craft_host::target::Caps::NATIVE_MENU_BAR);
@@ -116,7 +116,7 @@ pub(crate) fn install_with(ctx: &egui::Context, shell: ShellInfo, system: Arc<dy
 }
 
 /// Installs the runtime on the desktop window's context, once, before the first pass. `forced_x11` when the app
-/// opens its window through XWayland. SoundCraft keeps the system's title bar on every platform.
+/// opens its window through XWayland. MOGA Sonido keeps the system's title bar on every platform.
 #[cfg(not(target_arch = "wasm32"))]
 pub fn install(ctx: &egui::Context, forced_x11: bool) -> Result<(), String> {
     use craft_host::target::Backend;
@@ -146,17 +146,17 @@ pub fn install_headless_linux(ctx: &egui::Context) {
     install_headless(ctx);
 }
 
-/// Who SoundCraft is to the framework's dialogs (the update dialogs show its name and icon).
+/// Who MOGA Sonido is to the framework's dialogs (the update dialogs show its name and icon).
 pub(crate) fn host() -> Arc<Host> {
     Arc::new(
-        Host::builder(AppInfo { id: "soundcraft", name: "SoundCraft", version: env!("CARGO_PKG_VERSION") })
-            .app_icon(craft_host::AppIconSource::new(include_bytes!("../../../assets/app-icon/hicolor/128x128/apps/ai.storyteller.soundcraft.png")))
+        Host::builder(AppInfo { id: "soundcraft", name: "MOGA Sonido", version: env!("CARGO_PKG_VERSION") })
+            .app_icon(craft_host::AppIconSource::new(include_bytes!("../../../assets/app-icon/hicolor/128x128/apps/ec.moga.sonido.png")))
             .build(),
     )
 }
 
-/// The runtime's default keys SoundCraft's own shortcuts use: F6 and Shift+F6 move between panes by default, and F6
-/// is the Trim tool in SoundCraft; Cmd+Q (Ctrl+Q) is the runtime's Quit, and SoundCraft quits through its own
+/// The runtime's default keys MOGA Sonido's own shortcuts use: F6 and Shift+F6 move between panes by default, and F6
+/// is the Trim tool in MOGA Sonido; Cmd+Q (Ctrl+Q) is the runtime's Quit, and MOGA Sonido quits through its own
 /// `app.quit`, which keeps its recording and recovery rules. Overrides are keyed by command id, which the command set
 /// gives.
 fn app_overrides() -> Overrides {
@@ -208,7 +208,7 @@ impl SoundApp {
         let modal = crate::os_dialog::take_modal(ctx);
         crate::os_dialog::block_main_window(ctx, modal.is_some());
         // The palette `logic` applies after this hook, decided as it decides it: `is_light()` still names the last
-        // frame's, so a switch would reach craft-ui's chrome one frame after SoundCraft's own painting. Follow System
+        // frame's, so a switch would reach craft-ui's chrome one frame after MOGA Sonido's own painting. Follow System
         // reads the OS theme from this frame's input, which `logic` sees once egui begins the pass; the context still
         // holds the last frame's.
         // Read once for the whole frame: the desktop's setting (when the input reports no theme) may change between two
@@ -222,10 +222,10 @@ impl SoundApp {
         embed::before_input(ctx, |output| self.frame_input(output, mac, light, modal));
     }
 
-    /// The root values of this frame. SoundCraft registers its commands with the runtime (keys stay SoundCraft's own),
+    /// The root values of this frame. MOGA Sonido registers its commands with the runtime (keys stay MOGA Sonido's own),
     /// so the command palette lists them and the menu bar leaves their Alt+letter chords alone; of the output it acts
     /// only on the menu bar's picked rows (`menubar::take_fired`), and it lets the runtime toggle no chrome. The
-    /// interface scale is the one SoundCraft applied last (`extra_windows`), so the runtime's zoom and SoundCraft's agree.
+    /// interface scale is the one MOGA Sonido applied last (`extra_windows`), so the runtime's zoom and MOGA Sonido's agree.
     /// A modal dialog in a window of its own (`os_dialog`) blocks the app's other windows.
     fn frame_input(&mut self, output: FrameOutput, mac: bool, light: bool, modal: Option<egui::ViewportId>) -> FrameInput {
         crate::keymap::set_platform(mac);
@@ -233,8 +233,8 @@ impl SoundApp {
         crate::menubar::take_fired(self, &output.fired);
         self.end_agent_input();
         let mode = if light { craft_theme::Mode::Light } else { craft_theme::Mode::Dark };
-        // SoundCraft zooms with Cmd/Ctrl+scroll itself, so a smooth Ctrl+wheel stays a wheel event. craft-ui's widgets
-        // take SoundCraft's own theme, so they draw with its colours in both modes.
+        // MOGA Sonido zooms with Cmd/Ctrl+scroll itself, so a smooth Ctrl+wheel stays a wheel event. craft-ui's widgets
+        // take MOGA Sonido's own theme, so they draw with its colours in both modes.
         let root = RootEnv::new()
             .library_theme(crate::theme::shared_theme())
             .mode(mode)
@@ -250,7 +250,7 @@ impl SoundApp {
         FrameInput::new(root).commands(commands).host(host).app_modal(modal)
     }
 
-    /// The framework's part of `App::logic`, after SoundCraft's own: the root window's close path. A close the app
+    /// The framework's part of `App::logic`, after MOGA Sonido's own: the root window's close path. A close the app
     /// asked for itself goes through. One during a pass is refused, and the take goes on. Otherwise unsaved changes hold
     /// the window open while Save Changes asks, and its answer quits the app.
     pub fn close_path(&mut self, ctx: &egui::Context) {
@@ -271,7 +271,7 @@ impl SoundApp {
         });
     }
 
-    /// The framework dialogs open on [`SoundApp::framework_dialogs`], once per pass after SoundCraft's own UI.
+    /// The framework dialogs open on [`SoundApp::framework_dialogs`], once per pass after MOGA Sonido's own UI.
     pub(crate) fn run_framework_dialogs(&mut self, ui: &mut egui::Ui) {
         self.framework_dialogs.run(ui);
         crate::dialogs::setup_forms::release_turned_down(self, ui.ctx());
@@ -282,7 +282,7 @@ impl SoundApp {
 }
 
 /// The edit-mode keys (Alt+1 to Alt+4, Pro Tools' Shuffle, Slip, Spot and Grid) the session view claims, so Alt-code
-/// entry leaves them to SoundCraft's shortcuts.
+/// entry leaves them to MOGA Sonido's shortcuts.
 const EDIT_MODE_KEYS: [Chord; 4] =
     [Chord::new(Mods::ALT, Key::Num1), Chord::new(Mods::ALT, Key::Num2), Chord::new(Mods::ALT, Key::Num3), Chord::new(Mods::ALT, Key::Num4)];
 
@@ -293,7 +293,7 @@ pub fn session_view_id(edit: bool) -> egui::Id {
 
 /// Declares the session view `id`, drawn in this pass, as the window's document canvas. With nothing focused it is
 /// the window's key target: the edit chords, the clipboard events and the edit-mode keys stay in egui's input for
-/// SoundCraft's shortcuts, as do the arrows, Enter and the page keys. Tab and Shift+Tab stop at the view; with
+/// MOGA Sonido's shortcuts, as do the arrows, Enter and the page keys. Tab and Shift+Tab stop at the view; with
 /// `keeps_tab` and `keeps_shift_tab` the focused view keeps each in egui's input, else it moves on from it. The Shift of
 /// the press itself counts, also when it changed in the same frame.
 pub(crate) fn host_canvas(ctx: &egui::Context, id: egui::Id, (keeps_tab, keeps_shift_tab): (bool, bool)) {
@@ -308,13 +308,13 @@ pub(crate) fn focus_session_view(ctx: &egui::Context, id: egui::Id) {
     craft_ui::runtime::focus::request(ctx, FocusTarget::Id(id));
 }
 
-/// Whether a widget other than the session view has the keyboard. A focused session view leaves it to SoundCraft's
+/// Whether a widget other than the session view has the keyboard. A focused session view leaves it to MOGA Sonido's
 /// shortcuts, as with nothing focused.
 pub(crate) fn widget_has_keyboard(ctx: &egui::Context) -> bool {
     ctx.memory(|memory| memory.focused()).is_some_and(|focused| ![true, false].map(session_view_id).contains(&focused))
 }
 
-/// Whether a modal dialog, SoundCraft's, egui's or the framework's, or an egui menu or popup is up. A framework menu
+/// Whether a modal dialog, MOGA Sonido's, egui's or the framework's, or an egui menu or popup is up. A framework menu
 /// holds the focus in its own layer.
 pub(crate) fn overlay_open(app: &SoundApp, ctx: &egui::Context) -> bool {
     egui::Popup::is_any_open(ctx) || app.dialogs.open.is_some() || dialog_open(app, ctx)
@@ -331,7 +331,7 @@ pub(crate) fn modal_open(ctx: &egui::Context) -> bool {
     ctx.memory(|memory| memory.top_modal_layer()).is_some() || overlay::any_open(ctx, OpenFilter::Modal)
 }
 
-/// Whether SoundCraft waits for an answer in a dialog that holds back everything behind it. Menus, popups and the
+/// Whether MOGA Sonido waits for an answer in a dialog that holds back everything behind it. Menus, popups and the
 /// tool windows that leave the rest usable are none. A bounce counts from its start, a pass before its progress shows.
 pub(crate) fn question_open(app: &SoundApp, ctx: &egui::Context) -> bool {
     app.dialogs.open.as_ref().is_some_and(|d| !d.floats())
@@ -342,7 +342,7 @@ pub(crate) fn question_open(app: &SoundApp, ctx: &egui::Context) -> bool {
         || overlay::any_open(ctx, OpenFilter::Modal)
 }
 
-/// Whether Escape was pressed in this pass: from egui while one of SoundCraft's own widgets or popups has the
+/// Whether Escape was pressed in this pass: from egui while one of MOGA Sonido's own widgets or popups has the
 /// keyboard, otherwise the window's cancel, which the runtime routes to no component. Leaves it for later readers.
 pub(crate) fn escape_pressed(ctx: &egui::Context) -> bool {
     ctx.input(|i| i.key_pressed(egui::Key::Escape)) || window_cancel_pending(ctx)
@@ -454,7 +454,7 @@ mod tests {
         assert_eq!(windows.app_active(), Some(false), "palettes would stay above other apps");
     }
 
-    /// The bar SoundCraft draws in the window is not left empty for a system menu bar, in a Mac build either.
+    /// The bar MOGA Sonido draws in the window is not left empty for a system menu bar, in a Mac build either.
     #[test]
     fn the_menu_bar_is_in_the_window_on_every_system() {
         use craft_host::target::{Caps, MenuPlacement, Os};

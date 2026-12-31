@@ -1,6 +1,6 @@
 # Localization
 
-SoundCraft's interface ships in English and 简体中文 (Simplified Chinese), and English source text
+MOGA Sonido's interface ships in English and 简体中文 (Simplified Chinese), and English source text
 is the key: the strings in the code are what the catalogs translate, so a missing translation falls
 back to readable English instead of an empty label. Catalogs are compiled into the binary; a
 release has no catalog files to install or find, and the web build carries them too.
@@ -53,7 +53,7 @@ python3 docs/i18n/tools/gen_zh_hans_locale.py --check  # fail when it is out of 
 ```
 
 The TSV is also the file `storytold/craft-i18n`'s `tools/sync_app.py` reads, so the catalog can move
-to the shared repository when SoundCraft takes that step.
+to the shared repository when MOGA Sonido takes that step.
 
 ## Choosing the language
 
@@ -141,6 +141,6 @@ egui's bundled faces carry no Han glyphs, so the interface needs a CJK fallback
 ## Relation to `storytold/craft-i18n`
 
 The org keeps shared translations in `craft-i18n` and reads them through an optional `CRAFT_I18N_DIR`
-build input. SoundCraft has not cut over (roadmap stage 3d): like pt-BR, this catalog lives in the
+build input. MOGA Sonido has not cut over (roadmap stage 3d): like pt-BR, this catalog lives in the
 repository, and its TSV is the pre-cutover file the sync script consumes, so a later migration only
 moves data.

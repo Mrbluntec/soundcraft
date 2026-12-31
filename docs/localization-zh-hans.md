@@ -1,6 +1,6 @@
 # Simplified Chinese UI
 
-SoundCraft's interface can be shown in **简体中文**. The catalog is compiled into the binary
+MOGA Sonido's interface can be shown in **简体中文**. The catalog is compiled into the binary
 (`crates/ui-egui/locales/zh-Hans/mod.rs`), so there is nothing to install and no locale files to
 find at run time. It covers the strings the UI looks up literally — menu items
 and path segments, command labels, dialogs, window titles, tooltips, status-bar and accessibility

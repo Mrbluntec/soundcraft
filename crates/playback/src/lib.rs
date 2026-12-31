@@ -1470,7 +1470,7 @@ impl Player {
 
     /// Gives every open editor window its turn, where [`Self::idle`] leaves some for the next frame.
     /// For just before the last [`Self::idle`] that counts, as when the instances are about to be
-    /// replaced; not for every frame, since slow windows hold SoundCraft up meanwhile.
+    /// replaced; not for every frame, since slow windows hold MOGA Sonido up meanwhile.
     pub fn service_every_window(&self) {
         self.side().service_every_window();
     }
@@ -1538,7 +1538,7 @@ impl Player {
         self.side().editors.get(&(track, slot)).is_some_and(|e| e.is_open())
     }
 
-    /// Hides the open editor windows while SoundCraft asks something, or brings them back (see
+    /// Hides the open editor windows while MOGA Sonido asks something, or brings them back (see
     /// `PluginEditor::set_aside`). Main thread only.
     pub fn set_editors_aside(&self, aside: bool) {
         for e in self.side().editors.values_mut() {
@@ -1556,7 +1556,7 @@ impl Player {
     }
 
     /// The pixels of `plugin`'s open editor window in that slot, for its thumbnail. Main thread only.
-    /// An error says why not (no editor open, a window SoundCraft can't read, an unsupported system,
+    /// An error says why not (no editor open, a window MOGA Sonido can't read, an unsupported system,
     /// or a slot whose plugin was replaced and whose new instance isn't loaded yet).
     pub fn capture_editor(&self, track: TrackId, slot: usize, plugin: &str) -> Result<soundcraft_dsp::EditorImage, String> {
         self.side().capture((track, slot), plugin)
@@ -1587,7 +1587,7 @@ impl Player {
         }
     }
 
-    /// Tells the player that a value of the plugin in this slot was just set in SoundCraft's own panel,
+    /// Tells the player that a value of the plugin in this slot was just set in MOGA Sonido's own panel,
     /// so the others it moves count as edits. [`Player::editor_set_param`] does this by itself.
     pub fn value_set(&self, track: TrackId, slot: usize) {
         self.side().value_set((track, slot));
@@ -1600,7 +1600,7 @@ impl Player {
         }
     }
 
-    /// The plugin's own text for a parameter value when SoundCraft's format would be wrong for it
+    /// The plugin's own text for a parameter value when MOGA Sonido's format would be wrong for it
     /// (see `PluginEditor::value_text`). Main thread only.
     pub fn editor_value_text(&self, track: TrackId, slot: usize, id: &str, value: f32) -> Option<String> {
         self.side().editors.get_mut(&(track, slot))?.value_text(id, value)

@@ -32,10 +32,10 @@ pub(super) fn translate(source: &str) -> Option<&'static str> {
         "−∞" => "−∞",
         "⬆" => "⬆",
         "<factory default>" => "<výchozí z výroby>",
-        "About SoundCraft" => "O aplikaci SoundCraft",
+        "About MOGA Sonido" => "O aplikaci MOGA Sonido",
         "Hide Others" => "Skrýt ostatní",
-        "Hide SoundCraft" => "Skrýt SoundCraft",
-        "Quit SoundCraft" => "Ukončit SoundCraft",
+        "Hide MOGA Sonido" => "Skrýt MOGA Sonido",
+        "Quit MOGA Sonido" => "Ukončit MOGA Sonido",
         "Services" => "Služby",
         "Settings..." => "Nastavení…",
         "Show All" => "Zobrazit vše",
@@ -306,7 +306,7 @@ pub(super) fn translate(source: &str) -> Option<&'static str> {
         "Show track names" => "Zobrazit názvy stop",
         "Smart Tool (F6+F7 / F7+F8)" => "Chytrý nástroj (F6+F7 / F7+F8)",
         "Sort" => "Seřadit",
-        "SoundCraft" => "SoundCraft",
+        "MOGA Sonido" => "MOGA Sonido",
         "Spot to where it was recorded" => "Umístit na pozici nahrání",
         "Start" => "Začátek",
         "Start from the demo session" => "Začít s ukázkovou relací",
@@ -621,9 +621,9 @@ fn menu_translate(source: &str) -> Option<&'static str> {
         "Lower Dock" => "Dolní dok",
         "MIDI" => "MIDI",
         "Audio" => "Zvuk",
-        "SoundCraft Session" => "Relace SoundCraft",
-        "Loading SoundCraft…" => "Načítání aplikace SoundCraft…",
-        "SoundCraft failed to start: {}" => "SoundCraft se nepodařilo spustit: {}",
+        "MOGA Sonido Session" => "Relace MOGA Sonido",
+        "Loading MOGA Sonido…" => "Načítání aplikace MOGA Sonido…",
+        "MOGA Sonido failed to start: {}" => "MOGA Sonido se nepodařilo spustit: {}",
         "A browser with WebGPU or WebGL2 is required." => "Je vyžadován prohlížeč s WebGPU nebo WebGL2.",
         "Download failed: {}" => "Stahování selhalo: {}",
         "MIDI Beat Clock..." => "MIDI Beat Clock…",
@@ -1399,8 +1399,8 @@ fn menu_translate(source: &str) -> Option<&'static str> {
         "Timecode rate" => "Frekvence časového kódu",
         "Triplet" => "Triola",
         "Type" => "Typ",
-        "Use Reconnect audio device in Setup › Playback Engine, or restart SoundCraft." => {
-            "Použijte Znovu připojit zvukové zařízení v Nastavení › Přehrávací engine nebo restartujte SoundCraft."
+        "Use Reconnect audio device in Setup › Playback Engine, or restart MOGA Sonido." => {
+            "Použijte Znovu připojit zvukové zařízení v Nastavení › Přehrávací engine nebo restartujte MOGA Sonido."
         }
         "Use Reconnect audio device in Setup › Playback Engine." => "Použijte Znovu připojit zvukové zařízení v Nastavení › Přehrávací engine.",
         "Whole note" => "Celá nota",
@@ -1691,11 +1691,11 @@ fn menu_translate(source: &str) -> Option<&'static str> {
         "Recovered “{name}”, but {n} audio file(s) are missing. Save it to keep the changes." => {
             "Obnoveno „{name}“. Chybějící zvukové soubory: {n}. Uložte relaci, aby se změny zachovaly."
         }
-        "SoundCraft hit an internal error (see the log). Your changes were autosaved: save them, then restart SoundCraft." => {
-            "V aplikaci SoundCraft došlo k vnitřní chybě (viz protokol). Změny byly automaticky uloženy: uložte je a restartujte SoundCraft."
+        "MOGA Sonido hit an internal error (see the log). Your changes were autosaved: save them, then restart MOGA Sonido." => {
+            "V aplikaci MOGA Sonido došlo k vnitřní chybě (viz protokol). Změny byly automaticky uloženy: uložte je a restartujte MOGA Sonido."
         }
-        "SoundCraft hit an internal error (see the log). Restart SoundCraft to be safe." => {
-            "V aplikaci SoundCraft došlo k vnitřní chybě (viz protokol). Pro jistotu SoundCraft restartujte."
+        "MOGA Sonido hit an internal error (see the log). Restart MOGA Sonido to be safe." => {
+            "V aplikaci MOGA Sonido došlo k vnitřní chybě (viz protokol). Pro jistotu MOGA Sonido restartujte."
         }
         "Panel layout could not be restored: {error}" => "Rozložení panelů nelze obnovit: {error}",
         "Panel move was not applied: {error}" => "Přesun panelu nebyl proveden: {error}",
@@ -1710,7 +1710,7 @@ fn menu_translate(source: &str) -> Option<&'static str> {
         "{name} send level" => "{name} úroveň odeslání",
         "Type to search preferences" => "Hledat v předvolbách…",
         "{name} loaded into the sampler" => "{name} načten do sampleru",
-        "SoundCraft Preferences" => "Předvolby SoundCraft",
+        "MOGA Sonido Preferences" => "Předvolby MOGA Sonido",
         "This preference is not available yet." => "Tato předvolba zatím není k dispozici.",
         "Additional Empty Bars in the Score Editor" => "Další prázdné takty v editoru partitury",
         "Add New Playlists" => "Přidat nové playlisty",
@@ -2342,11 +2342,11 @@ error_templates! {
     "no track" => "žádná stopa",
     "not a MIDI clip" => "nejde o MIDI klip",
     "not a MIDI or instrument track" => "nejde o MIDI ani nástrojovou stopu",
-    "not a SoundCraft clip group file" => "nejde o soubor skupiny klipů SoundCraft",
+    "not a MOGA Sonido clip group file" => "nejde o soubor skupiny klipů MOGA Sonido",
     "not a clip group file: {why}" => "nejde o soubor skupiny klipů: {why}",
     "not a regular file" => "nejde o běžný soubor",
-    "not a take SoundCraft recorded" => "nejde o záběr nahraný aplikací SoundCraft",
-    "not in a folder SoundCraft records into" => "není ve složce, do které SoundCraft nahrává",
+    "not a take MOGA Sonido recorded" => "nejde o záběr nahraný aplikací MOGA Sonido",
+    "not in a folder MOGA Sonido records into" => "není ve složce, do které MOGA Sonido nahrává",
     "nothing to clear: pass `clips` or `sources`, or select them in the Clip List" => "není co vymazat: zadejte `clips` nebo `sources` nebo je vyberte v seznamu klipů",
     "nothing to import" => "není co importovat",
     "nothing to move into that folder" => "do této složky není co přesunout",
@@ -2430,7 +2430,7 @@ error_templates! {
     "{name}: file is too large to import" => "{name}: soubor je příliš velký pro import",
     "{name}: no audio" => "{name}: žádný zvuk",
     "{name}: too long for a sample (ten minutes of 192 kHz stereo at most)" => "{name}: příliš dlouhé pro vzorek (nejvýše deset minut sterea při 192 kHz)",
-    "{path}: not a SoundCraft track preset" => "{path}: nejde o přednastavení stopy SoundCraft",
+    "{path}: not a MOGA Sonido track preset" => "{path}: nejde o přednastavení stopy MOGA Sonido",
     "{path}: not a regular file" => "{path}: nejde o běžný soubor",
     "{path}: too large to import" => "{path}: příliš velké pro import",
     "{name} (video): {why}" => "{name} (video): {why}",

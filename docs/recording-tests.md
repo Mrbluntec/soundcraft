@@ -184,7 +184,7 @@ Undo once, double-click the old take, and unlock it with the same menu item.
 Copy this into a comment on the issue or PR you're testing for:
 
 ```
-SoundCraft version:
+MOGA Sonido version:
 System (for example Windows 11, macOS 26.1):
 Audio system and device:
 Sample rate and buffer size:

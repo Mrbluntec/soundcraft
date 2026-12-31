@@ -365,10 +365,10 @@ impl HostWindow {
         self.live().is_some() && !self.state.closed.load(Ordering::Relaxed)
     }
 
-    /// Hides the window while SoundCraft asks something, or shows it again without activating it.
+    /// Hides the window while MOGA Sonido asks something, or shows it again without activating it.
     /// Windows keeps an owned window above its owner, so it would cover the question. The app
     /// window becomes the active one, which gives the question the keyboard. Hiding the window does
-    /// that by itself only while SoundCraft is in front.
+    /// that by itself only while MOGA Sonido is in front.
     /// It comes back above its owner, and not while that is minimized.
     pub fn set_aside(&self, aside: bool) {
         let Some(h) = self.live() else { return };

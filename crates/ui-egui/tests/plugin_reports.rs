@@ -60,7 +60,7 @@ fn a_window_opened_before_the_first_play_leaves_the_stored_value(id: &str, kind:
     assert!(!h.state().engine.is_dirty(), "{id}: playing a song is not a change");
 }
 
-/// "Mode" is set in SoundCraft's own panel right after opening, and moves the gain once a block runs.
+/// "Mode" is set in MOGA Sonido's own panel right after opening, and moves the gain once a block runs.
 fn a_value_that_moves_with_one_set_before_the_first_play_is_stored() {
     let (mut h, _dir) = saved_and_opened("clap:org.soundcraft.test.reporter", "audio", "7");
     settle(&mut h);

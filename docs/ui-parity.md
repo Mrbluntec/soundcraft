@@ -2,7 +2,7 @@
 
 > **Last reviewed:** 2026-10-25 · **Last updated:** 2026-12-21 · **Change:** minor (I/O Setup: LFE low-pass for surround panner sends; previously minor: Loudness window: live LUFS and true peak of the main mix; previously minor: drag an insert, a send or an instrument to move it, Option/Alt-drag to copy it, #2000; previously minor: Send › new track...) · **Target:** Avid Pro Tools Ultimate 2026.4.1
 
-How SoundCraft feels in the hands of a Pro Tools user: tools, modes, modifiers, shortcuts,
+How MOGA Sonido feels in the hands of a Pro Tools user: tools, modes, modifiers, shortcuts,
 windows, meters. Measured from `crates/model/src/session.rs` (tools, modes), the command
 registry (shortcuts), `crates/ui-egui/src` (windows, gestures) and user issues; compared with
 reference screenshots kept locally under `plan/protools/screenshots/` (16, never committed).
@@ -54,7 +54,7 @@ Legend: ✅ matches · 🟡 partial · ❌ missing.
 | Window configurations, Tile/Cascade | 🟡 | Configurations ✅; Tile/Cascade in PR #151 |
 | Plugin windows | 🟡 | Generic parameter sliders; Pro Tools plugins have bespoke GUIs (#138 asks for skeuomorphic design); multi-page plugin views (#6); Alt/Option-click returns a parameter to its default |
 | A plugin opens when it's inserted | ✅ | #486; a hosted plugin's own editor, else its plugin window |
-| One reusable plugin window, kept extras | ✅ | #2242; a click on an insert shows it in the reusable window, a second click closes it, Shift-click keeps an extra window, Keep this window switches; `window.plugin`, `window.plugin_close`, `window.plugin_keep`. Instrument slots too. A hosted plugin's own editor opens with its slot's window, on every click as on inserting (#2683), closes with it and comes forward with it; a click still opens SoundCraft's window too, not the editor alone (#1043) |
+| One reusable plugin window, kept extras | ✅ | #2242; a click on an insert shows it in the reusable window, a second click closes it, Shift-click keeps an extra window, Keep this window switches; `window.plugin`, `window.plugin_close`, `window.plugin_keep`. Instrument slots too. A hosted plugin's own editor opens with its slot's window, on every click as on inserting (#2683), closes with it and comes forward with it; a click still opens MOGA Sonido's window too, not the editor alone (#1043) |
 | Command palette (Search) | ✅ | Over every command |
 
 ## Look and meters

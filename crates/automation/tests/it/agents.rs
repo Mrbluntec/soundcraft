@@ -130,7 +130,7 @@ fn plain_mcp_works_in_the_window_the_connection_file_names() {
     let token = security::generate_token().unwrap();
     write_token(&dir.join(TOKEN_FILE), &token);
     let (port, seen) = fake_window(token, json!({"read_folder": "R", "write_folder": "W"}));
-    write_connection(&dir, &Connection::new(port, dir.join(TOKEN_FILE), "SoundCraft test")).unwrap();
+    write_connection(&dir, &Connection::new(port, dir.join(TOKEN_FILE), "MOGA Sonido test")).unwrap();
     let mut server = live(&dir, yes, None);
     let (failed, text) = tool(&mut server, "inspect_session", json!({}));
     assert!(!failed, "{text}");
@@ -240,7 +240,7 @@ fn a_closed_app_set_to_error_says_so() {
     let _ = std::fs::remove_dir_all(dir);
 }
 
-/// A damaged settings file never keeps SoundCraft or `mcp` from starting: cut short anywhere it counts
+/// A damaged settings file never keeps MOGA Sonido or `mcp` from starting: cut short anywhere it counts
 /// as no settings and lets no agent in, a damaged consent value lets no agent in, and a value that
 /// makes no sense under another key leaves the other settings as they were saved.
 #[test]

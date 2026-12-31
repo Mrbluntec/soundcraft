@@ -397,7 +397,7 @@ fn load_preset(e: &mut Engine, p: &Value) -> Result<Value> {
     let text = crate::io::read_text(&path)?;
     let v: Value = serde_json::from_str(&text).map_err(|err| EngineError::Io(format!("{path}: {err}")))?;
     if v.get("format").and_then(Value::as_str) != Some(PRESET_FORMAT) {
-        return Err(EngineError::Io(format!("{path}: not a SoundCraft track preset")));
+        return Err(EngineError::Io(format!("{path}: not a MOGA Sonido track preset")));
     }
     let mut mixer: soundcraft_model::Mixer =
         serde_json::from_value(v.get("mixer").cloned().unwrap_or(Value::Null)).map_err(|err| EngineError::Io(format!("{path}: {err}")))?;
@@ -706,7 +706,7 @@ fn known_file_audio(e: &Engine, id: soundcraft_model::SourceId) -> Option<(Strin
 /// A fingerprint of the audio in source `id`'s file, decoded at the file's own rate and not
 /// resampled, so the same file gives the same one in a session at any rate; with that audio's
 /// length in frames and its rate. None where the file can't be read or decoded, or no longer holds
-/// the audio the session plays from it: the file may have been edited outside SoundCraft since the
+/// the audio the session plays from it: the file may have been edited outside MOGA Sonido since the
 /// session loaded it, so it counts only while it still decodes, at the session's rate, to exactly
 /// the samples in the pool. Found once for the audio in the pool (or kept when a sampler loaded
 /// it, [`remember_file_audio`]) and kept for that audio, so saving and loading presets doesn't

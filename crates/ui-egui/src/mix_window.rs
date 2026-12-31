@@ -77,7 +77,7 @@ pub fn show_separate(app: &mut SoundApp, ctx: &egui::Context) {
     let builder = egui::ViewportBuilder::default().with_title(title).with_inner_size([1100.0, 720.0]).with_min_inner_size([480.0, 320.0]);
     let id = separate_viewport();
     // A modal dialog in the main window holds back the shortcuts here too (`shortcuts::handle` knows only
-    // SoundCraft's own dialogs).
+    // MOGA Sonido's own dialogs).
     let held = app.ui.show_search || crate::framework::modal_open(ctx);
     ctx.show_viewport_immediate(id, builder, |ui, class| {
         ui.set_style(ui.ctx().global_style());

@@ -4,7 +4,7 @@ A *capture* is a recording of how a real amp or pedal answers to a guitar, kept 
 file, the open format of Neural Amp Modeler. The built-in **Captured Amp** effect plays such a file:
 the guitar goes in clean and comes out as it would from that amp.
 
-SoundCraft comes with no captures. You download the ones you like and load them.
+MOGA Sonido comes with no captures. You download the ones you like and load them.
 
 ## 1. Get a capture
 
@@ -12,7 +12,7 @@ People share captures online, many of them free, for example on [TONE3000](https
 Each has its own terms: check them before you use one in a release.
 
 - Download the `.nam` file. If you get a `.zip` pack, unpack it first.
-- Keep the files in any folder you like. SoundCraft asks for the file and needs no special place for it.
+- Keep the files in any folder you like. MOGA Sonido asks for the file and needs no special place for it.
 - The page or the file's name usually says what was recorded: **a pedal**, **an amp alone** (often
   "head", "amp only" or "DI"), or **an amp with its speaker** (often "full rig" or "cab"). That matters
   in step 3.

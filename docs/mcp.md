@@ -1,6 +1,6 @@
 # MCP server
 
-SoundCraft speaks the [Model Context Protocol](https://modelcontextprotocol.io) over stdio, so
+MOGA Sonido speaks the [Model Context Protocol](https://modelcontextprotocol.io) over stdio, so
 agents can make music with it. The server is the `mcp` subcommand of
 `soundcraft-cli`, which [docs/cli.md](cli.md) describes.
 
@@ -19,12 +19,12 @@ on its `PATH`.
 You don't run the server in a terminal: your agent tool's MCP client starts it and talks to it
 over stdio. There are two setups.
 
-### In the open SoundCraft window
+### In the open MOGA Sonido window
 
-The agent works in the SoundCraft window you have open: it sees and changes the session you are
+The agent works in the MOGA Sonido window you have open: it sees and changes the session you are
 working on, and the window's tools (`screenshot`, `click`, `key`, ...) work.
 
-1. Let agents in: in SoundCraft, open *Settings › AI Agents*, turn on *Let AI agents use this window* (off by
+1. Let agents in: in MOGA Sonido, open *Settings › AI Agents*, turn on *Let AI agents use this window* (off by
    default) and leave *Allow Agent Control* on. The window starts serving agents at once, on a
    loopback port only (the *Control Port*; 0, the default, picks a free one), with a token readable
    only by your user account (on Linux and macOS a file of mode `0600`; on Windows a file whose
@@ -44,17 +44,17 @@ working on, and the window's tools (`screenshot`, `click`, `key`, ...) work.
    For Claude Code: `claude mcp add soundcraft -- /absolute/path/to/soundcraft-cli mcp`.
 
 The server looks for the window before every tool call: it reads `agent-connection.json` and signs
-in with the token, so the client configuration holds no port and no token, and SoundCraft may be
+in with the token, so the client configuration holds no port and no token, and MOGA Sonido may be
 restarted while the client stays connected. A session that started headless (its first call came
-while agents weren't let in, or SoundCraft was set to work headless while closed) stays headless,
+while agents weren't let in, or MOGA Sonido was set to work headless while closed) stays headless,
 so the documents don't move under the agent: restart the MCP session in your client to reach the
 window after letting agents in.
 
 In the window an agent's files stay inside the agent folders: the folders saved in `agents.json`
 (`readRoot`, `writeRoot`; shown on *Settings › AI Agents* where the suite's `AI-MCP` flag is
-on), or `Documents/ArtCraft/Agents/SoundCraft` for one left empty. Every file a command reads or
+on), or `Documents/ArtCraft/Agents/MOGA Sonido` for one left empty. Every file a command reads or
 writes, what its queued input runs and a screenshot path go through the same checks as the
-automation roots [below](#confining-file-access), and nothing is written in SoundCraft's settings
+automation roots [below](#confining-file-access), and nothing is written in MOGA Sonido's settings
 folder. An agent can't change the agent settings or the person's keyboard shortcuts (nor by input it
 sends to their dialogs; it can't close the shortcuts dialog over changes the person made there either), or patch UI state with `ui.set`, since UI paths can affect later file reads outside the agent folders. Unlike the separate read and write roots, the
 write folder is readable too: an agent may open files already in it even when they lie outside the
@@ -63,14 +63,14 @@ read folder.
 An agent can stop a take but not throw it away: `transport.cancel_take` is only for the person, and
 `transport.stop` keeps the take.
 
-While SoundCraft is closed and agents are let in, a call follows the saved *When SoundCraft is
-closed* choice (`whenAppClosed`, start SoundCraft by default) unless `--when-closed` overrides it:
-`launch` starts SoundCraft and waits for it, `headless` works without a window in the agent
-folders, and `error` answers that SoundCraft isn't running. A call can start SoundCraft only when
+While MOGA Sonido is closed and agents are let in, a call follows the saved *When MOGA Sonido is
+closed* choice (`whenAppClosed`, start MOGA Sonido by default) unless `--when-closed` overrides it:
+`launch` starts MOGA Sonido and waits for it, `headless` works without a window in the agent
+folders, and `error` answers that MOGA Sonido isn't running. A call can start MOGA Sonido only when
 the `soundcraft` app sits beside `soundcraft-cli`; the CLI install above doesn't put it there, so
 install both (`cargo install --path apps/soundcraft --locked` as well, or build both with
-`cargo build --release -p soundcraft -p soundcraft-cli`), or open SoundCraft yourself, or the call
-answers that SoundCraft isn't running and this install can't start it.
+`cargo build --release -p soundcraft -p soundcraft-cli`), or open MOGA Sonido yourself, or the call
+answers that MOGA Sonido isn't running and this install can't start it.
 
 With agents not let in (the setting or *Allow Agent Control* off, or turned off while a session
 runs), the window stops serving and plain `mcp` works headless with no file confinement, as it
@@ -79,7 +79,7 @@ the `soundcraft` server in your MCP client.
 
 ### Headless, confined to folders
 
-The server runs the SoundCraft engine in its own process (no window, no audio device). Add it to
+The server runs the MOGA Sonido engine in its own process (no window, no audio device). Add it to
 the client's config with a folder it may read and a folder it may write:
 
 ```json
@@ -91,7 +91,7 @@ The client then starts
 `soundcraft-cli mcp --automation-read-root /work/project --automation-write-root /work/project/out`,
 which keeps the agent's files to those folders: every file a command opens or imports must lie
 inside a read root, every file it saves or bounces inside a write root
-([below](#confining-file-access)). The root flags always mean headless, even while a SoundCraft
+([below](#confining-file-access)). The root flags always mean headless, even while a MOGA Sonido
 window lets agents in. Add `--demo` to start from the demo session.
 
 Other forms the client can start:
@@ -128,7 +128,7 @@ works across the suite) keep the agent to the folders you give it:
   `media.configure` takes only Media Folders inside a read root, and its `record_to` inside a write
   root. `session.templates` and `mix.impulse_list` list only a folder inside a read root. `track.save_preset` writes, and
   may also read the file of a sampler's sample or an IR Reverb's impulse response to record its
-  identity at the file's own rate. An identity SoundCraft already has for that audio is recorded
+  identity at the file's own rate. An identity MOGA Sonido already has for that audio is recorded
   without reading the file again, wherever the file is. Where it would have to read a file outside
   the read roots, the preset is saved without the identity, and finds that audio only in a session
   at the rate it was saved at.
@@ -215,7 +215,7 @@ client disconnects with changes unsaved, the autosave stays, and the next sessio
 
 - `session.recovery.list` finds the unsaved work and deletes nothing. `session_file_newer` marks work
   whose session file was saved after it; the window deletes such work when it starts. Work a running
-  SoundCraft holds isn't listed. `searched` names the folders looked in, `not_searched` why one
+  MOGA Sonido holds isn't listed. `searched` names the folders looked in, `not_searched` why one
   couldn't be.
 - `session.recovery.open {dir}` opens it, unsaved. It is refused while the open session has unsaved
   changes, unless `replace: true`. `path` is null when the session file may have changed since: save
@@ -229,7 +229,7 @@ client disconnects with changes unsaved, the autosave stays, and the next sessio
 Without automation roots the autosaves are in the app's own `Autosave` folder, so the window offers a
 headless session's unsaved work when it starts, and the commands find the window's. There is no such
 folder, and no autosave, with `SOUNDCRAFT_NO_PREFS`, or for a Nightly `soundcraft-cli` without
-`SOUNDCRAFT_CONFIG_DIR`. With roots the autosaves are in a `SoundCraft Autosave` folder in a write
+`SOUNDCRAFT_CONFIG_DIR`. With roots the autosaves are in a `MOGA Sonido Autosave` folder in a write
 root, one that is also inside a read root when there is one; otherwise the work is kept, but the
 session can't read it back. That folder goes when nothing is in it.
 
@@ -255,7 +255,7 @@ left in them, but the window's own unsaved work is for the person at the window.
 | `bounce_mix` | Render to WAV/AIFF/FLAC; returns peak dBFS and integrated LUFS. `normalize` peaks at -0.1 dBFS; `target_lufs` (with `true_peak_ceiling_db`, default -1) normalizes the loudness instead, and the true peak never ends over that ceiling (audio too short, quiet or silent to measure is not normalized, only lowered to the ceiling when it is over it), and gives a `warning` when the ceiling kept it short of the target, when the written file still measures off target, or when the audio is silent, too short or too quiet to measure. A plugin that puts out invalid audio is left out from there on: the `warning` says so and `failed_plugins` lists each with its `plugin` and `track`. Audio whose file is missing is left out too: the `warning` says so and `missing_audio` lists each file with its `audio` name and `track`. `missing_plugins` does so for plugins that could not be loaded, with the `reason`. |
 | `parity` | Feature-parity report. |
 | `agent_folders` | The folders this session may open and save files in (`read_folder`, `write_folder`), or that it isn't confined. |
-| `screenshot`, `ui_inspect`, `ui_set`, `menu_invoke`, `click`, `drag`, `key` | The open window only (plain `mcp` while SoundCraft lets agents in); the headless server has none. A screenshot without `path` comes back in the reply. |
+| `screenshot`, `ui_inspect`, `ui_set`, `menu_invoke`, `click`, `drag`, `key` | The open window only (plain `mcp` while MOGA Sonido lets agents in); the headless server has none. A screenshot without `path` comes back in the reply. |
 
 Resources: `soundcraft://session` (full session JSON), `soundcraft://commands`.
 

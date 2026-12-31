@@ -717,7 +717,7 @@ fn main() {
         let activate = item(&track, "Make Active");
 
         let mut rows = vec![(item(&edit, "Copy"), "Copy")];
-        for title in ["Settings...", "Services", "Hide SoundCraft", "Hide Others", "Show All", "Quit SoundCraft"] {
+        for title in ["Settings...", "Services", "Hide MOGA Sonido", "Hide Others", "Show All", "Quit MOGA Sonido"] {
             rows.push((item(&app_menu, title), title));
         }
         rows.push((edit_title.clone(), "Edit"));
@@ -757,10 +757,10 @@ fn main() {
     let edit = submenu(&bar, "Edit");
     let copy = edit.itemAtIndex(index(&edit, "Copy")).expect("Edit › Copy");
     assert_eq!((copy.keyEquivalent().to_string().as_str(), copy.keyEquivalentModifierMask()), ("c", NSEventModifierFlags::Command), "⌘C");
-    let app_menu = submenu(&bar, "SoundCraft");
-    let quit = app_menu.itemAtIndex(index(&app_menu, "Quit SoundCraft")).expect("Quit");
+    let app_menu = submenu(&bar, "MOGA Sonido");
+    let quit = app_menu.itemAtIndex(index(&app_menu, "Quit MOGA Sonido")).expect("Quit");
     assert_eq!(quit.keyEquivalent().to_string(), "q", "⌘Q");
-    let hide = app_menu.itemAtIndex(index(&app_menu, "Hide SoundCraft")).expect("Hide");
+    let hide = app_menu.itemAtIndex(index(&app_menu, "Hide MOGA Sonido")).expect("Hide");
     assert!(hide.keyEquivalent().to_string().is_empty(), "⌘H stays Heal Separation");
 
     let dequeue = |event: &NSEvent| dequeue(&nsapp, event);

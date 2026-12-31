@@ -509,7 +509,7 @@ impl SoundApp {
         crate::control::drain(self, ctx);
         #[cfg(target_os = "macos")]
         crate::os_dialog::follow_control(self, ctx);
-        // After the drain, so a `ui.theme` or `ui.theme.color` request it accepted paints SoundCraft's own painting and
+        // After the drain, so a `ui.theme` or `ui.theme.color` request it accepted paints MOGA Sonido's own painting and
         // egui's widgets this frame. craft-ui took its root theme when the pass began, so its widgets follow from the
         // next frame.
         self.sync_look();
@@ -589,7 +589,7 @@ impl SoundApp {
         // Auditions go after the session that has their track.
         self.forward_auditions_in_frame();
         self.open_inserted();
-        // Plugin windows stay above SoundCraft's, where its questions are drawn. After the session went to the
+        // Plugin windows stay above MOGA Sonido's, where its questions are drawn. After the session went to the
         // player, so the window of a plugin the answer removed is gone and doesn't flash up again.
         if let Some(p) = &self.player {
             p.set_editors_aside(crate::framework::question_open(self, ctx));
@@ -604,7 +604,7 @@ impl SoundApp {
         // through the audio system that has not answered, and would hold the window up as the
         // output did (#2222). It opens on the first frame after the output is settled.
         let output_pending = self.player.as_ref().is_some_and(Player::output_pending);
-        // Here too and not only where the window is drawn: a hidden SoundCraft draws nothing, and an agent can close it.
+        // Here too and not only where the window is drawn: a hidden MOGA Sonido draws nothing, and an agent can close it.
         if !self.ui.show_tuner {
             self.release_tuner_input();
         }

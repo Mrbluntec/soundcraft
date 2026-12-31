@@ -734,8 +734,8 @@ fn save_attribute_preset(e: &mut Engine, p: &Value) -> Result<Value> {
         if held_name != Some(name.as_str()) || held_version != Some(ATTRIBUTE_PRESET_VERSION) {
             let what = match (held_name, held_version) {
                 (Some(n), Some(ATTRIBUTE_PRESET_VERSION)) => format!("the preset `{n}`"),
-                (Some(n), _) => format!("the preset `{n}` in a version this SoundCraft doesn't write"),
-                _ => "a file that is not a preset this SoundCraft reads".to_string(),
+                (Some(n), _) => format!("the preset `{n}` in a version this MOGA Sonido doesn't write"),
+                _ => "a file that is not a preset this MOGA Sonido reads".to_string(),
             };
             return Err(bad(CMD, format!("`{path}` already holds {what}: pass `replace: true` to write over it")));
         }
@@ -762,9 +762,9 @@ fn load_attribute_preset(_: &mut Engine, p: &Value) -> Result<Value> {
     match v.get("version").and_then(Value::as_u64) {
         Some(ATTRIBUTE_PRESET_VERSION) => {}
         Some(n) if n > ATTRIBUTE_PRESET_VERSION => {
-            return Err(crate::EngineError::Io(format!("{path}: preset version {n} is newer than this SoundCraft reads")));
+            return Err(crate::EngineError::Io(format!("{path}: preset version {n} is newer than this MOGA Sonido reads")));
         }
-        _ => return Err(crate::EngineError::Io(format!("{path}: the preset has no version this SoundCraft reads"))),
+        _ => return Err(crate::EngineError::Io(format!("{path}: the preset has no version this MOGA Sonido reads"))),
     }
     let attributes = super::mix::attributes_param(&json!({"attributes": v.get("attributes").cloned().unwrap_or(Value::Null)}), CMD)?
         .ok_or_else(|| crate::EngineError::Io(format!("{path}: the preset lists no attributes")))?;
@@ -2538,7 +2538,7 @@ fn route(e: &mut Engine, p: &Value, input: bool) -> Result<Value> {
 /// Longest MIDI output port label `track.midi_output` accepts.
 const MAX_MIDI_PORT_CHARS: usize = 256;
 
-/// Where MIDI and instrument tracks play their clips outside SoundCraft: one port and one
+/// Where MIDI and instrument tracks play their clips outside MOGA Sonido: one port and one
 /// channel (`MidiOutput`), or none. Every value is checked; a bad one changes nothing.
 fn midi_output(e: &mut Engine, p: &Value) -> Result<Value> {
     use soundcraft_model::MidiOutput;

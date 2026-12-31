@@ -1,6 +1,6 @@
 # Control protocol
 
-SoundCraft can be driven completely by other programs: scripts, test harnesses and AI agents.
+MOGA Sonido can be driven completely by other programs: scripts, test harnesses and AI agents.
 Every menu item, button, mouse gesture and keystroke maps to a **command** (or to synthetic
 input), and every command is reachable from:
 
@@ -16,7 +16,7 @@ input), and every command is reachable from:
 
 ## The agents channel
 
-While SoundCraft lets agents in (*Let AI agents use this window* on *Settings › AI Agents*; with the suite's
+While MOGA Sonido lets agents in (*Let AI agents use this window* on *Settings › AI Agents*; with the suite's
 `AI-MCP` flag, the ArtCraft Launcher's switch instead), the open window serves a second control channel for agents
 (loopback only, `agent-connection.json` in the settings folder, a challenge handshake with the
 token there; requests are limited to 1 MiB). It takes the methods below, every request inside the
@@ -161,7 +161,7 @@ When other transport requests are waiting (a `transport.play` sent just before, 
 
 A track preset (`track.save_preset`) holds no audio. For the sampler's sample (`sample`) and the impulse response of the IR Reverb in each insert slot (`insert_samples`, one entry per slot, `null` where there is none) it keeps the name, the length, the channel count and a fingerprint of the samples; `file` has the same for the audio file at its own rate, where that is known, so that a session at another rate finds it too. `track.load_preset` looks for that audio among the sources of the open session, whatever their names or ids. What it doesn't find is left out: the plugin loads with its settings, `missing_samples` has the names, and `warning` says what to load again. An older preset without these entries has only the source ids of the session that saved it, which are never used by themselves: the plugin loads without that audio, with `unverified_sample: true`. Where the open session has audio under such an id, `session_sources` lists it (`[{source, name}]`); if it is the right audio, load the preset again with those ids in `use_sources`. In the window, Load Track Preset asks that question.
 
-In the window, `options.low_latency_monitoring` also answers with `direct_monitoring`: whether the audio interface, and not SoundCraft, plays the monitored inputs now. It is `false` when no input is open, and when the input and the output aren't known to be one interface.
+In the window, `options.low_latency_monitoring` also answers with `direct_monitoring`: whether the audio interface, and not MOGA Sonido, plays the monitored inputs now. It is `false` when no input is open, and when the input and the output aren't known to be one interface.
 
 The `setup.click_countoff` command accepts a `note_value` denominator of 1, 2, 4, 8, 16, 32 or 64, including whole-number JSON values such as `4.0`. The command rejects unsupported denominators and non-boolean `dotted` values before changing any setting. For example, `{"note_value":4,"dotted":true}` selects a dotted-quarter click, giving two clicks per 6/8 bar. Omit `note_value` to keep the stored denominator or pass `null` to restore the meter-denominator click. The separate `dotted` flag remains stored and is used when an explicit note value is selected again. When a session contains an unsupported stored denominator, readback reports `null` to match the meter-based playback fallback.
 
@@ -235,7 +235,7 @@ a portal answer it uses Dark. Manual Light and Dark stay fixed when the OS appea
 An offscreen render without `--system-theme` supplies no OS appearance and therefore resolves
 System to Dark, or on Linux to the desktop's portal setting when one is available.
 When `ui.theme` or `ui.theme.color` requests arrive over the control channel, the look in force
-after a frame's drain paints SoundCraft's own painting and egui's widgets in that frame, and
+after a frame's drain paints MOGA Sonido's own painting and egui's widgets in that frame, and
 craft-ui's widgets from the next frame.
 
 `ui.plugin_skin {"plugin":"eq_7band","skin":"metal"}` sets how every window of that built-in plugin looks: `flat`,
@@ -294,7 +294,7 @@ or `"instrument"`. `window.plugin_close {"track","slot"}` closes a window. `wind
 window toggle does; making one reusable makes the old reusable window kept. Each reply gives the
 slot's `window` (`"reusable"`, `"kept"` or null) and every open window in `windows`. These are
 the window's own commands: `soundcraft-cli run` and a headless MCP session answer that they need
-the open SoundCraft window. (`transport.play` and `transport.record` work there with `seconds`; see
+the open MOGA Sonido window. (`transport.play` and `transport.record` work there with `seconds`; see
 [midi-input.md](midi-input.md#5-without-the-window).) A slot whose plugin isn't installed has no window: `window.plugin`
 refuses it. A plugin's own editor belongs to its slot's window: picking a hosted plugin for an
 insert opens both, and so does every click or `window.plugin` that puts its slot into a window; the
@@ -307,7 +307,7 @@ plugin was loaded again since, as after a change of audio device or track width;
 and open it again to get it back), `"pending"` (the session just changed, so the editor opens in a
 moment: send the command again to see), `"held"` (the plugin refused its saved settings, and its
 editor waits for the user to ask) or `"unavailable"` (no audio engine, or the plugin isn't loaded).
-The slot's SoundCraft window opens in every case.
+The slot's MOGA Sonido window opens in every case.
 
 File preview: `file.preview_audio {"path":"/samples/kick.wav"}` plays an audio file that is not in
 the session, as the Workspace window's Preview button does. `at`, in seconds, starts it further in, as

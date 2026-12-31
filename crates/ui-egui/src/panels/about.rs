@@ -7,11 +7,11 @@ pub(super) fn about(app: &mut SoundApp, ctx: &egui::Context) {
         return;
     }
     let tab_id = egui::Id::unique("about_tab");
-    let window = egui::Window::new(crate::localization::text("About SoundCraft"))
-        .id(egui::Id::unique("About SoundCraft"))
+    let window = egui::Window::new(crate::localization::text("About MOGA Sonido"))
+        .id(egui::Id::unique("About MOGA Sonido"))
         .default_size(vec2(820.0, 420.0))
         .collapsible(false);
-    crate::os_dialog::tool(ctx, window, &mut open, "About SoundCraft", crate::os_dialog::Size::Free(vec2(820.0, 420.0), egui::Vec2::ZERO), |ui| {
+    crate::os_dialog::tool(ctx, window, &mut open, "About MOGA Sonido", crate::os_dialog::Size::Free(vec2(820.0, 420.0), egui::Vec2::ZERO), |ui| {
         let mut tab = ui.data_mut(|d| d.get_temp::<u8>(tab_id)).unwrap_or(0);
         let labels = ["About", "Contributors", "Models"].map(|l| egui::RichText::new(crate::localization::text(l)));
         if let Some(i) = crate::preferences::folder_tabs(ui, "about_tabs", labels, usize::from(tab)) {

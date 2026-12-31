@@ -386,7 +386,7 @@ impl Drop for Input {
                 let what = match why {
                     Stuck::Open(r) => {
                         STUCK.lock().unwrap_or_else(PoisonError::into_inner).push(self.port.key());
-                        format!("it could not be closed (WinMM error {r}); it may stay silent until SoundCraft restarts")
+                        format!("it could not be closed (WinMM error {r}); it may stay silent until MOGA Sonido restarts")
                     }
                     Stuck::Buffers(n) => format!("{n} SysEx buffer(s) could not be released"),
                     Stuck::NoCloseNotice => "the system did not confirm that it closed".to_string(),

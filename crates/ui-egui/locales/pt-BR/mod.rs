@@ -32,7 +32,7 @@ pub(super) fn translate(source: &str) -> Option<&'static str> {
         "−∞" => "−∞",
         "⬆" => "⬆",
         "<factory default>" => "<padrão de fábrica>",
-        "About SoundCraft" => "Sobre o SoundCraft",
+        "About MOGA Sonido" => "Sobre o MOGA Sonido",
         "Add" => "Adicionar",
         "Add a row below" => "Adicionar uma linha abaixo",
         "Adds ±1 LSB triangular dither when writing 16- or 24-bit files. Leave it off when the master chain already dithers." => {
@@ -110,8 +110,8 @@ pub(super) fn translate(source: &str) -> Option<&'static str> {
         "Curve" => "Curva",
         "Delay (ticks)" => "Atraso (ticks)",
         "Delay compensation" => "Compensação de atraso",
-        "Memory: SoundCraft {}; session audio in memory {:.1} MB; disk read-ahead {:.1} MB" => {
-            "Memória: SoundCraft {}; áudio da sessão na memória {:.1} MB; leitura antecipada do disco {:.1} MB"
+        "Memory: MOGA Sonido {}; session audio in memory {:.1} MB; disk read-ahead {:.1} MB" => {
+            "Memória: MOGA Sonido {}; áudio da sessão na memória {:.1} MB; leitura antecipada do disco {:.1} MB"
         }
         "{:.0} MB" => "{:.0} MB",
         "Disk: {} files played from disk; {} samples read late, {} reads failed" => {
@@ -292,7 +292,7 @@ pub(super) fn translate(source: &str) -> Option<&'static str> {
         "Show track names" => "Mostrar nomes das faixas",
         "Smart Tool (F6+F7 / F7+F8)" => "Ferramenta inteligente (F6+F7 / F7+F8)",
         "Sort" => "Ordenar",
-        "SoundCraft" => "SoundCraft",
+        "MOGA Sonido" => "MOGA Sonido",
         "Spot to where it was recorded" => "Posicionar no ponto em que foi gravado",
         "Start" => "Início",
         "Start from the demo session" => "Começar pela sessão de demonstração",
@@ -663,9 +663,9 @@ fn menu_translate(source: &str) -> Option<&'static str> {
         "Lower Dock" => "Painel inferior",
         "MIDI" => "MIDI",
         "Audio" => "Áudio",
-        "SoundCraft Session" => "Sessão do SoundCraft",
-        "Loading SoundCraft…" => "Carregando o SoundCraft…",
-        "SoundCraft failed to start: {}" => "Falha ao iniciar o SoundCraft: {}",
+        "MOGA Sonido Session" => "Sessão do MOGA Sonido",
+        "Loading MOGA Sonido…" => "Carregando o MOGA Sonido…",
+        "MOGA Sonido failed to start: {}" => "Falha ao iniciar o MOGA Sonido: {}",
         "A browser with WebGPU or WebGL2 is required." => "É necessário um navegador com WebGPU ou WebGL2.",
         "Download failed: {}" => "Falha no download: {}",
         "MIDI Beat Clock..." => "Relógio de batida MIDI...",
@@ -680,11 +680,11 @@ fn menu_translate(source: &str) -> Option<&'static str> {
         "MIDI Live Mode" => "Modo MIDI ao vivo",
         "MIDI Operations Window" => "Janela de operações MIDI",
         "MIDI Studio..." => "Estúdio MIDI...",
-        "MIDI Studio is not available on this system yet: SoundCraft lists MIDI devices by the names the system gives them." => {
-            "O Estúdio MIDI ainda não está disponível neste sistema: o SoundCraft lista os dispositivos MIDI pelos nomes que o sistema lhes dá."
+        "MIDI Studio is not available on this system yet: MOGA Sonido lists MIDI devices by the names the system gives them." => {
+            "O Estúdio MIDI ainda não está disponível neste sistema: o MOGA Sonido lista os dispositivos MIDI pelos nomes que o sistema lhes dá."
         }
-        "{} opened: name your MIDI devices in its MIDI Studio window (Window > Show MIDI Studio). SoundCraft lists MIDI ports by the names the system reports." => {
-            "{} aberto: dê nomes aos seus dispositivos MIDI na janela MIDI Studio (Window > Show MIDI Studio). O SoundCraft lista as portas MIDI pelos nomes que o sistema informa."
+        "{} opened: name your MIDI devices in its MIDI Studio window (Window > Show MIDI Studio). MOGA Sonido lists MIDI ports by the names the system reports." => {
+            "{} aberto: dê nomes aos seus dispositivos MIDI na janela MIDI Studio (Window > Show MIDI Studio). O MOGA Sonido lista as portas MIDI pelos nomes que o sistema informa."
         }
         "Could not open the system's MIDI studio setup: {}" => "Não foi possível abrir a configuração de estúdio MIDI do sistema: {}",
         "MIDI Thru" => "MIDI Thru",
@@ -1426,8 +1426,8 @@ fn menu_translate(source: &str) -> Option<&'static str> {
         "GROUPS" => "GRUPOS",
         "Hide" => "Ocultar",
         "Hide Others" => "Ocultar outros",
-        "Hide SoundCraft" => "Ocultar SoundCraft",
-        "Quit SoundCraft" => "Sair do SoundCraft",
+        "Hide MOGA Sonido" => "Ocultar MOGA Sonido",
+        "Quit MOGA Sonido" => "Sair do MOGA Sonido",
         "Services" => "Serviços",
         "Settings..." => "Configurações...",
         "Show All" => "Mostrar tudo",
@@ -1490,8 +1490,8 @@ fn menu_translate(source: &str) -> Option<&'static str> {
         "Timecode rate" => "Taxa de timecode",
         "Triplet" => "Tercina",
         "Type" => "Tipo",
-        "Use Reconnect audio device in Setup › Playback Engine, or restart SoundCraft." => {
-            "Use Reconectar dispositivo de áudio em Configurar › Mecanismo de reprodução, ou reinicie o SoundCraft."
+        "Use Reconnect audio device in Setup › Playback Engine, or restart MOGA Sonido." => {
+            "Use Reconectar dispositivo de áudio em Configurar › Mecanismo de reprodução, ou reinicie o MOGA Sonido."
         }
         "Use Reconnect audio device in Setup › Playback Engine." => "Use Reconectar dispositivo de áudio em Configurar › Mecanismo de reprodução.",
         "Whole note" => "Nota inteira",
@@ -1501,13 +1501,13 @@ fn menu_translate(source: &str) -> Option<&'static str> {
         "is unavailable" => "está indisponível",
         "stopped providing audio at its configured rate" => "parou de fornecer áudio na taxa configurada",
         "asked to be reopened" => "pediu para ser reaberto",
-        "SoundCraft reopened it." => "O SoundCraft o reabriu.",
-        "SoundCraft reopened the device. The input opens again when you record or monitor." => {
-            "O SoundCraft reabriu o dispositivo. A entrada abre novamente ao gravar ou monitorar."
+        "MOGA Sonido reopened it." => "O MOGA Sonido o reabriu.",
+        "MOGA Sonido reopened the device. The input opens again when you record or monitor." => {
+            "O MOGA Sonido reabriu o dispositivo. A entrada abre novamente ao gravar ou monitorar."
         }
-        "SoundCraft reopens it in a moment." => "O SoundCraft o reabrirá em instantes.",
+        "MOGA Sonido reopens it in a moment." => "O MOGA Sonido o reabrirá em instantes.",
         "is available again" => "está disponível novamente",
-        "SoundCraft reopens it when it is back." => "O SoundCraft o reabrirá quando ele voltar.",
+        "MOGA Sonido reopens it when it is back." => "O MOGA Sonido o reabrirá quando ele voltar.",
         "marker" => "marcador",
         "modified" => "modificado",
         "movie offline" => "filme indisponível",
@@ -1818,11 +1818,11 @@ fn menu_translate(source: &str) -> Option<&'static str> {
         "Recovered “{name}”, but {n} audio file(s) are missing or cut off. Save it to keep the changes." => {
             "Recuperada “{name}”, mas {n} arquivo(s) de áudio estão ausentes ou incompletos. Salve para manter as alterações."
         }
-        "SoundCraft hit an internal error (see the log). Your changes were autosaved: save them, then restart SoundCraft." => {
-            "O SoundCraft encontrou um erro interno (consulte o registro). Suas alterações foram salvas automaticamente: salve-as e reinicie o SoundCraft."
+        "MOGA Sonido hit an internal error (see the log). Your changes were autosaved: save them, then restart MOGA Sonido." => {
+            "O MOGA Sonido encontrou um erro interno (consulte o registro). Suas alterações foram salvas automaticamente: salve-as e reinicie o MOGA Sonido."
         }
-        "SoundCraft hit an internal error (see the log). Restart SoundCraft to be safe." => {
-            "O SoundCraft encontrou um erro interno (consulte o registro). Reinicie o SoundCraft para garantir."
+        "MOGA Sonido hit an internal error (see the log). Restart MOGA Sonido to be safe." => {
+            "O MOGA Sonido encontrou um erro interno (consulte o registro). Reinicie o MOGA Sonido para garantir."
         }
         "Panel layout could not be restored: {error}" => "Não foi possível restaurar o layout dos painéis: {error}",
         "Panel move was not applied: {error}" => "Não foi possível aplicar a movimentação do painel: {error}",
@@ -1838,7 +1838,7 @@ fn menu_translate(source: &str) -> Option<&'static str> {
         "Suspend All Groups" => "Suspender todos os grupos",
         "Type to search preferences" => "Digite para pesquisar as preferências",
         "{name} loaded into the sampler" => "{name} carregado no sampler",
-        "SoundCraft Preferences" => "Preferências do SoundCraft",
+        "MOGA Sonido Preferences" => "Preferências do MOGA Sonido",
         "This preference is not available yet." => "Esta preferência ainda não está disponível.",
         "Additional Empty Bars in the Score Editor" => "Compassos vazios adicionais no editor de partitura",
         "Add New Playlists" => "Adicionar novas playlists",
@@ -2480,11 +2480,11 @@ error_templates! {
     "no track" => "nenhuma pista",
     "not a MIDI clip" => "não é um clipe MIDI",
     "not a MIDI or instrument track" => "não é uma pista MIDI ou de instrumento",
-    "not a SoundCraft clip group file" => "não é um arquivo de grupo de clipes do SoundCraft",
+    "not a MOGA Sonido clip group file" => "não é um arquivo de grupo de clipes do MOGA Sonido",
     "not a clip group file: {why}" => "não é um arquivo de grupo de clipes: {why}",
     "not a regular file" => "não é um arquivo comum",
-    "not a take SoundCraft recorded" => "não é uma tomada gravada pelo SoundCraft",
-    "not in a folder SoundCraft records into" => "não está em uma pasta em que o SoundCraft grava",
+    "not a take MOGA Sonido recorded" => "não é uma tomada gravada pelo MOGA Sonido",
+    "not in a folder MOGA Sonido records into" => "não está em uma pasta em que o MOGA Sonido grava",
     "nothing to clear: pass `clips` or `sources`, or select them in the Clip List" => "nada para limpar: informe `clips` ou `sources`, ou selecione-os na Lista de clipes",
     "nothing to import" => "nada para importar",
     "nothing to move into that folder" => "nada para mover para essa pasta",
@@ -2568,7 +2568,7 @@ error_templates! {
     "{name}: file is too large to import" => "{name}: o arquivo é grande demais para importar",
     "{name}: no audio" => "{name}: sem áudio",
     "{name}: too long for a sample (ten minutes of 192 kHz stereo at most)" => "{name}: longo demais para um sample (no máximo dez minutos de estéreo a 192 kHz)",
-    "{path}: not a SoundCraft track preset" => "{path}: não é um preset de pista do SoundCraft",
+    "{path}: not a MOGA Sonido track preset" => "{path}: não é um preset de pista do MOGA Sonido",
     "{path}: not a regular file" => "{path}: não é um arquivo comum",
     "{path}: too large to import" => "{path}: grande demais para importar",
     "{name} (video): {why}" => "{name} (vídeo): {why}",

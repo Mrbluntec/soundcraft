@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # The launcher inside the plain Nightly tarball (packaging/linux/nightly-launch.sh): craft-common-actions'
-# template rendered for SoundCraft. Every argument follows the profile tokens, the profile root is the
+# template rendered for MOGA Sonido. Every argument follows the profile tokens, the profile root is the
 # package identity under the XDG data home (or HOME), and a version query is asked in the Launcher's
 # own form so the GUI answers before any profile is read.
 set -euo pipefail
@@ -30,7 +30,7 @@ head -n 1 "$work/tree/soundcraft" | grep -qx '#!/bin/sh' || { echo "FAIL: soundc
 # A hand-unpacked tar has to start the private profile even when nobody passes a flag.
 export HOME="$work/home with space"
 unset XDG_DATA_HOME
-identity="ai.storyteller.soundcraft.nightly"
+identity="ec.moga.sonido.nightly"
 
 expect() {
   local root="$1"

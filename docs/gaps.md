@@ -1,10 +1,10 @@
-# Where SoundCraft falls short of Pro Tools
+# Where MOGA Sonido falls short of Pro Tools
 
 > **Last reviewed:** 2026-11-14 · **Last updated:** 2026-12-30 · **Change:** minor (G-03: AAF songs whose WAVs have several sample rates come in; previously minor: G-01: a directly chosen ALSA `hw:` interface opens every output; previously minor: G-01: the output opens at the chosen rate on interfaces that offer only their full width; previously minor: G-02: the MIDI Keyboard window plays and records through the live MIDI path, from the mouse (primary button), the computer keyboard and `midi.keyboard_send`; previously trivial: G-02: Setup › MIDI › MIDI Studio opens Audio MIDI Setup on macOS; previously trivial: mix blocks follow the device callback, up to 512 samples; previously minor: G-02 shrunk: MIDI and instrument tracks play to external MIDI ports; previously trivial: G-04: built-in and CLAP plugin parameters follow their lanes in steps of at most 64 samples; previously minor: G-01: with delay compensation on, takes line up with what was heard whatever latent plug-ins the session has; previously minor: G-01: monitored inputs are kept out of delay compensation, as in Pro Tools; previously minor: G-01: Setup › I/O routes named output paths to hardware channels, sends go to output paths as well as busses, and I/O Setup's Default restores the default output paths; previously trivial: G-14: the tests run on Windows and macOS in CI; previously minor: G-06: long imports play from disk at once; previously trivial: G-03: embedded AAF import now keeps gain lines, linear fades and markers; previously trivial: G-01: the open input says when it does not run at the chosen buffer; previously trivial: G-01: Window › System Usage also shows the dropouts the audio device reported (xruns); previously trivial: G-19: what of the shared craft-libs UI layer is done, and the hours left per phase; previously trivial: G-01: record-enable no longer forces input monitoring; Options > Monitor Input on Record-Enabled Tracks turns it back on, #42; previously minor: G-07: phase-1 mix-engine verification harness; previously minor: G-05: AU editors (#501); previously minor: G-02: `setup.midi_input_devices` switches the devices in the app; previously minor: G-19: the shared craft-libs UI layer is listed, with its phases; previously minor: G-01: latency reporting; previously minor: G-09: the zh-Hans catalog now covers the fixed UI strings, with a Han fallback and a web subset; previously minor: G-05: the signed macOS app and CLI carry the plugin-loading entitlements; previously minor: G-01: the Playback Engine shows the current device choice after a command changes it, and a buffer size the driver does not take is reported; previously trivial: G-04: Number of Loops accepts up to 1,000; crossfade remains open; previously minor: G-06: recording to disk is done (#84, long takes #888); streaming sources remain; previously minor: G-02 shrunk: MIDI input devices work; G-03: strict external-WAV AAF import; previously minor: G-05: plugin editors on Linux/X11; previously trivial: G-09: the pt-BR catalog now covers helper-passed tooltips, the status bar, the remove-session prompt and engine error text; G-08: Frequency Shifter, 28 processors; G-04: volume automation read at every sample, #1354; G-01: `setup.playback_engine` applies the device buffer in the desktop app; G-04: Clip Looping crossfade and loop count) · **Target:** Avid Pro Tools Ultimate 2026.4.1
 
 Every known shortfall, one entry each, ranked by how much it stops a Pro Tools user from doing
-real work in SoundCraft. This is the work list: pick from the top. Rows marked **alpha blocker**
-fail the core-workflow gate in [`roadmap.md`](roadmap.md#alpha-gate) and keep SoundCraft pre-alpha. Numbers and weights live in
+real work in MOGA Sonido. This is the work list: pick from the top. Rows marked **alpha blocker**
+fail the core-workflow gate in [`roadmap.md`](roadmap.md#alpha-gate) and keep MOGA Sonido pre-alpha. Numbers and weights live in
 [`target-app-parity.md`](target-app-parity.md); the plan that orders these into milestones is
 [`roadmap.md`](roadmap.md). Hours are Opus 5.5 agent-hours (calibration in target-app-parity.md).
 Estimates marked "≈" are judgements; issue numbers are `storytold/soundcraft` GitHub issues.
@@ -106,8 +106,8 @@ When you close a gap, delete its entry (or shrink it) in the same PR, and bump t
   mix's channels, the whole session lines up with these strip delay lines; otherwise the
   independent-path plan does. Arming or monitoring such a track during playback therefore switches
   the whole session between the two.
-  Options › Low Latency Monitoring (p.785, hardware-mixer monitoring) mutes SoundCraft's own copy of a
-  monitored input when one interface both records and plays, its effect sends included. SoundCraft can't
+  Options › Low Latency Monitoring (p.785, hardware-mixer monitoring) mutes MOGA Sonido's own copy of a
+  monitored input when one interface both records and plays, its effect sends included. MOGA Sonido can't
   switch on an interface's own monitor mix, and with two devices the option does nothing.
 - **Done (2026-10-25):** Window › System Usage shows the audio callback's load (render time over
   buffer duration, average and peak) and counts late callbacks (dropouts) and the
@@ -223,11 +223,11 @@ When you close a gap, delete its entry (or shrink it) in the same PR, and bump t
   pass into one clip), audition from the MIDI editor (`midi_editor.rs:288`), MIDI
   input on FreeBSD and the web. `setup.midi_input_devices` switches the devices in the app (and
   without the window for that run). Setup › MIDI › MIDI Studio opens Audio MIDI Setup
-  on macOS, whose device names SoundCraft lists, as in Pro Tools (Reference Guide p.196); Windows
+  on macOS, whose device names MOGA Sonido lists, as in Pro Tools (Reference Guide p.196); Windows
   and Linux have no MIDI Studio Setup window (custom names for MIDI ports and instruments, p.201–203)
   and the item says so; `setup.midi_studio`'s `devices` list is still only names in the session.
 - **Impact:** you can play and record a keyboard and play hardware synths from tracks, but not
-  play them live through SoundCraft or sync other gear.
+  play them live through MOGA Sonido or sync other gear.
 - **Estimate:** ≈ 8–15 h (thru, note chasing and default programs, clock out, merge/loop takes,
   controller path).
 
@@ -300,7 +300,7 @@ launch #142; Linux #45, #107.
 - **Fixed (pending release):** the `com.apple.security.cs.disable-library-validation` and
   `com.apple.security.cs.allow-unsigned-executable-memory` entitlements are now in
   `entitlements.plist` and applied to the app and the CLI (#153, #149); verify on a signed build
-  with `codesign -d --entitlements - SoundCraft.app` and a third-party VST3.
+  with `codesign -d --entitlements - MOGA Sonido.app` and a third-party VST3.
 - **Missing:** Embedded CLAP
   GUIs on macOS (#485). VST3 and embedded CLAP editors are hosted on Windows and Linux/X11. (AU
   Cocoa views are hosted since #501; AUv3 view controllers wait for AUv3 loading.)
@@ -414,9 +414,9 @@ See [`ui-parity.md`](ui-parity.md). ≈ 60–100 h.
   (`framework.rs`: commands, focus, keys, overlays, window embedding), panel docking through
   `DockArea` (`docking.rs`), the framework dialog host, font loading, the Preferences draft, the
   command palette (#2160), the chord types and shortcut overrides from `craft-keymap`, sixteen
-  of the `Tokens` colours resolved from a `craft-theme` definition and SoundCraft's theme given to
+  of the `Tokens` colours resolved from a `craft-theme` definition and MOGA Sonido's theme given to
   craft-ui's runtime (#2349, #2425), the close buttons (#2404), the Undo History list (#2428), and four groups of
-  dialogs on the shared parameter dialog (#2364, #2408, #2431, #2592). Still SoundCraft's own: the
+  dialogs on the shared parameter dialog (#2364, #2408, #2431, #2592). Still MOGA Sonido's own: the
   menu bar (`menus.rs`; #2860 moves it onto `craft-menu`), the shortcut table (`shortcuts.rs`),
   the other dialogs (new tracks, Strip Silence, Spot, recent sessions, recovery, files, the
   operation windows, AudioSuite; #2798 is the next group), the other `Tokens` colours

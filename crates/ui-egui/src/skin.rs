@@ -489,7 +489,7 @@ impl Skin {
         p.image(parts.id, to, uv, Color32::WHITE);
     }
 
-    /// Draws a display's `body` in the colours it has in the look: behind dark glass SoundCraft's dark ones, whatever the theme.
+    /// Draws a display's `body` in the colours it has in the look: behind dark glass MOGA Sonido's dark ones, whatever the theme.
     pub fn display<R>(&self, body: impl FnOnce() -> R) -> R {
         if self.flat { body() } else { crate::theme::in_dark(body) }
     }
@@ -627,7 +627,7 @@ pub(crate) fn backdrop(look: Look) -> Option<Color32> {
 pub(crate) fn dress<R>(ui: &mut Ui, skin: Option<&Skin>, body: impl FnOnce(&mut Ui) -> R) -> R {
     let Some(skin) = skin else { return body(ui) };
     if !skin.flat {
-        // The pictures have SoundCraft's own colours, and words in one the user set may not read on them.
+        // The pictures have MOGA Sonido's own colours, and words in one the user set may not read on them.
         return crate::theme::in_colors(ui, crate::theme::builtin_tokens(mode()), body);
     }
     for style in [egui::TextStyle::Body, egui::TextStyle::Button] {

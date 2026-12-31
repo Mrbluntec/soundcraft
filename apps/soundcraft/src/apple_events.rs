@@ -1,11 +1,11 @@
 //! macOS: sessions and media opened from Finder (double-click, Open With, a drop on the Dock icon)
-//! or with `open -a SoundCraft file.scraft`.
+//! or with `open -a MOGA Sonido file.scraft`.
 //!
 //! macOS doesn't put these paths on the command line. LaunchServices sends the app a
 //! `kAEOpenDocuments` ('odoc') Apple event. winit 0.30 owns the application delegate and doesn't
 //! answer it, so AppKit hands the files to `NSDocumentController`, which fails with "The document
-//! … could not be opened. SoundCraft cannot open files in the "SoundCraft Session" format." when
-//! the double-click starts SoundCraft, and does nothing when SoundCraft is already running.
+//! … could not be opened. MOGA Sonido cannot open files in the "MOGA Sonido Session" format." when
+//! the double-click starts MOGA Sonido, and does nothing when MOGA Sonido is already running.
 //!
 //! Handling the event takes Objective-C class declarations, i.e. `unsafe`, which this workspace
 //! forbids. The `fmv-macos-events` crate (PhotoCraft, PdfCraft, EffectCraft and DesignCraft use the
@@ -15,7 +15,7 @@
 //! arrived in order ([`apply`]), opening each path the way a file dropped on the window opens.
 //!
 //! The crate answers the 'quit' Apple event too (the Dock's Quit, logging out). [`apply`] runs it
-//! as SoundCraft's own Quit: unsaved changes are asked about first (a take still recording is
+//! as MOGA Sonido's own Quit: unsaved changes are asked about first (a take still recording is
 //! stopped). AppKit's handler ended the process at once and left the changes to autosave recovery.
 //! While a Save Changes question waits for its answer, what arrived after it waits too, so a later
 //! open or quit can't take the place of the action the question belongs to; when the question is
@@ -24,7 +24,7 @@
 //! minimized window is restored and brought to the front when a request asks such a question. The session that is already open isn't opened
 //! again (its window just comes to the front), and when a session fails to open, the files that
 //! came with it aren't imported into the session that is still open.
-//! A hidden SoundCraft (⌘H) is unhidden when either event arrives, so that it can come to the front
+//! A hidden MOGA Sonido (⌘H) is unhidden when either event arrives, so that it can come to the front
 //! to ask; with nothing unsaved, the window shows for a moment before the app quits.
 
 use std::collections::VecDeque;
@@ -141,7 +141,7 @@ fn is_open_session(app: &SoundApp, path: &Path) -> bool {
 /// window (a session replaces the open one, asking first when it has changes; audio and MIDI
 /// import); a quit runs the way the Quit menu item does. When a request asks to save, the window
 /// is restored if minimized and comes to the front, so the question isn't left behind other apps
-/// or out of sight. (A hidden SoundCraft was already unhidden when the request arrived, see
+/// or out of sight. (A hidden MOGA Sonido was already unhidden when the request arrived, see
 /// [`AppleEvents::connect`].)
 ///
 /// While a Save Changes question waits for its answer (one a request asked, or one already up),

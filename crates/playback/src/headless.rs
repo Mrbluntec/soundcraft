@@ -205,7 +205,7 @@ impl Devices {
         let refused = |why: &str| Err(EngineError::Disabled(id.into(), why.into()));
         if e.session().tracks.iter().any(|t| t.mixer.record_arm && !t.inactive && t.kind == soundcraft_model::TrackKind::Audio) {
             return refused(
-                "an audio track is record-enabled, and recording audio needs the open SoundCraft window: without it only MIDI and instrument tracks record",
+                "an audio track is record-enabled, and recording audio needs the open MOGA Sonido window: without it only MIDI and instrument tracks record",
             );
         }
         if !soundcraft_engine::io::records_midi(e) {
@@ -280,7 +280,7 @@ fn default_output(e: &Engine) -> Player {
 /// `seconds` of a command that plays or records: without a window it has to say when to stop.
 fn seconds(id: &str, p: &Value, longest: f64) -> Result<f64, EngineError> {
     let Some(v) = p.get("seconds") else {
-        return Err(EngineError::Disabled(id.into(), "it needs the open SoundCraft window, or `seconds`: how long to run without it".into()));
+        return Err(EngineError::Disabled(id.into(), "it needs the open MOGA Sonido window, or `seconds`: how long to run without it".into()));
     };
     v.as_f64().filter(|s| *s > 0.0 && *s <= longest).ok_or_else(|| bad(id, format!("`seconds` has to be a number above 0 and at most {longest}")))
 }

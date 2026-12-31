@@ -128,8 +128,8 @@ fn shown_names(ports: PortNames) -> PortNames {
 }
 
 /// The listed ports (`(system name, port)`) the output list offers: on ALSA (`alsa`) not
-/// SoundCraft's own ([`crate::midi::own_alsa_port`]), such as the port an open MIDI input
-/// receives on (`SoundCraft:in`), which would send straight back into SoundCraft.
+/// MOGA Sonido's own ([`crate::midi::own_alsa_port`]), such as the port an open MIDI input
+/// receives on (`MOGA Sonido:in`), which would send straight back into MOGA Sonido.
 fn offered<P>(ports: Vec<(Option<String>, P)>, alsa: bool) -> Vec<(Option<String>, P)> {
     ports.into_iter().filter(|(name, _)| !(alsa && name.as_deref().is_some_and(crate::midi::own_alsa_port))).collect()
 }
@@ -528,13 +528,13 @@ mod tests {
 
     #[test]
     fn soundcrafts_own_alsa_ports_are_not_offered_as_outputs() {
-        // What a Linux machine with only the kernel's Midi Through lists once SoundCraft has
-        // opened that input: the connection's own port "SoundCraft:in" is not a destination.
-        let found = listed(&[("Midi Through:Midi Through Port-0 14:0", "14:0"), ("SoundCraft:in 128:0", "128:0")]);
+        // What a Linux machine with only the kernel's Midi Through lists once MOGA Sonido has
+        // opened that input: the connection's own port "MOGA Sonido:in" is not a destination.
+        let found = listed(&[("Midi Through:Midi Through Port-0 14:0", "14:0"), ("MOGA Sonido:in 128:0", "128:0")]);
         let kept: Vec<_> = offered(found, true).into_iter().map(|(name, _)| name.unwrap_or_default()).collect();
         assert_eq!(kept, ["Midi Through:Midi Through Port-0 14:0"]);
         // CoreMIDI and WinMM lists are kept whole.
-        let other = listed(&[("IAC Driver Bus 1", "1"), ("SoundCraft", "2"), ("MIDIOUT2 (Model 12)", "3")]);
+        let other = listed(&[("IAC Driver Bus 1", "1"), ("MOGA Sonido", "2"), ("MIDIOUT2 (Model 12)", "3")]);
         assert_eq!(offered(other.clone(), false), other);
         assert_eq!(offered(other.clone(), true), other);
     }

@@ -1,6 +1,6 @@
 [package]
 name = "soundcraft-engine"
-description = "SoundCraft command engine: commands, undo, editing operations, import/export, bounce, parity catalog"
+description = "MOGA Sonido command engine: commands, undo, editing operations, import/export, bounce, parity catalog"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
@@ -46,7 +46,7 @@ tempfile = "3"
 winsafe = { version = "0.0.29", features = ["kernel"] }
 
 # Unix: inspect native publication errors; Linux also preserves access lists and security labels.
-# The account SoundCraft runs as decides which kept copies it trusts and which files it may replace.
+# The account MOGA Sonido runs as decides which kept copies it trusts and which files it may replace.
 [target.'cfg(unix)'.dependencies]
 rustix = { version = "1", features = ["fs", "process"] }
 

@@ -9,7 +9,7 @@ use soundcraft_ui_egui::docking;
 pub(crate) use soundcraft_automation::profile::PORTABLE_MARKER;
 use soundcraft_automation::profile::Platform;
 
-/// SoundCraft's settings folder, resolved from the variable lookup `get` (see `Env::from_lookup`):
+/// MOGA Sonido's settings folder, resolved from the variable lookup `get` (see `Env::from_lookup`):
 /// a validated Nightly profile, otherwise the Stable folder `soundcraft-cli mcp` also finds
 /// (`soundcraft_automation::profile::config_dir_with`: `$SOUNDCRAFT_CONFIG_DIR`, `portable.txt`
 /// beside the executable, the platform default).
@@ -54,7 +54,7 @@ pub fn start_ui(path: &Path) -> Start {
                 let names: Vec<_> = settings.unknown.iter().map(|(at, _)| at.join(".")).collect();
                 log::warn!("Settings with a value this version doesn't know use their default: {}", names.join(", "));
                 notices.push(text(
-                    "This version of SoundCraft doesn't know some of your settings, so those use their defaults. They stay in the settings file.",
+                    "This version of MOGA Sonido doesn't know some of your settings, so those use their defaults. They stay in the settings file.",
                 ));
             }
             if settings.layout_unreadable {
@@ -77,12 +77,12 @@ pub fn start_ui(path: &Path) -> Start {
             log::warn!("The settings file is kept as {}", kept.display());
             let name = kept.file_name().unwrap_or_default().to_string_lossy().into_owned();
             localized_format!(
-                "Your settings file was damaged, so SoundCraft started with default settings. The old file is kept as {name}.",
+                "Your settings file was damaged, so MOGA Sonido started with default settings. The old file is kept as {name}.",
                 name = name
             )
         }
         None => {
-            text("Your settings could not be read, so SoundCraft started with default settings. Settings you change now are not saved.").to_owned()
+            text("Your settings could not be read, so MOGA Sonido started with default settings. Settings you change now are not saved.").to_owned()
         }
     };
     Start { ui: UiState::default(), notice: Some(notice), save }
@@ -956,8 +956,8 @@ mod config_tests {
     #[test]
     fn config_unset_override_keeps_platform_defaults() {
         let vars = [("HOME", "/user"), ("APPDATA", "/roaming"), ("XDG_CONFIG_HOME", "/xdg")];
-        assert_eq!(resolve(Platform::Mac, &vars), Some(PathBuf::from("/user/Library/Application Support/SoundCraft")));
-        assert_eq!(resolve(Platform::Windows, &vars), Some(PathBuf::from("/roaming/SoundCraft")));
+        assert_eq!(resolve(Platform::Mac, &vars), Some(PathBuf::from("/user/Library/Application Support/MOGA Sonido")));
+        assert_eq!(resolve(Platform::Windows, &vars), Some(PathBuf::from("/roaming/MOGA Sonido")));
         assert_eq!(resolve(Platform::Other, &vars), Some(PathBuf::from("/xdg/soundcraft")));
         assert_eq!(resolve(Platform::Other, &[("HOME", "/user")]), Some(PathBuf::from("/user/.config/soundcraft")));
         for platform in [Platform::Mac, Platform::Windows, Platform::Other] {
@@ -971,7 +971,7 @@ mod config_tests {
         let _ = std::fs::remove_dir_all(&exe);
         std::fs::create_dir_all(&exe).unwrap();
         let vars = [("APPDATA", "/roaming")];
-        assert_eq!(resolve_with_exe(&vars, &exe), Some(PathBuf::from("/roaming/SoundCraft")), "no marker: the profile");
+        assert_eq!(resolve_with_exe(&vars, &exe), Some(PathBuf::from("/roaming/MOGA Sonido")), "no marker: the profile");
         std::fs::write(exe.join("portable.txt"), b"").unwrap();
         assert_eq!(resolve_with_exe(&vars, &exe), Some(exe.join("SoundCraftData")));
         assert!(exe.join("SoundCraftData").is_dir());
@@ -980,7 +980,7 @@ mod config_tests {
         // A data folder that can't be made (a file is in the way) falls back to the profile.
         std::fs::remove_dir_all(exe.join("SoundCraftData")).unwrap();
         std::fs::write(exe.join("SoundCraftData"), b"").unwrap();
-        assert_eq!(resolve_with_exe(&vars, &exe), Some(PathBuf::from("/roaming/SoundCraft")));
+        assert_eq!(resolve_with_exe(&vars, &exe), Some(PathBuf::from("/roaming/MOGA Sonido")));
         std::fs::remove_dir_all(exe).unwrap();
     }
 

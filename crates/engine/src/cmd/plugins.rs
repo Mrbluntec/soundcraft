@@ -298,7 +298,7 @@ fn set_format(e: &mut Engine, p: &Value) -> Result<Value> {
     const ID: &str = "plugins.set_format";
     let format = format_param(ID, p, &FORMATS)?;
     if !available(format) {
-        return Err(bad(ID, format!("{} plugins aren't available in this build of SoundCraft", format.id())));
+        return Err(bad(ID, format!("{} plugins aren't available in this build of MOGA Sonido", format.id())));
     }
     let on = match p.get("on") {
         None | Some(Value::Null) => None,
@@ -2269,7 +2269,7 @@ mod tests {
         let _ = std::fs::remove_dir_all(&dir);
     }
     /// Apple's own Audio Units ship with every Mac. A scan reads the system's list again (so a unit installed while
-    /// SoundCraft runs is found) and a plain list answers from the list already made. Other tests in this binary scan
+    /// MOGA Sonido runs is found) and a plain list answers from the list already made. Other tests in this binary scan
     /// too, so the count is only ever compared with what it was before.
     #[cfg(target_os = "macos")]
     #[test]

@@ -945,7 +945,7 @@ const STOPPED_PLAN: &str = "stopped";
 /// The folders that recording's session has recorded into since it started: saving the session
 /// somewhere else meanwhile leaves the running takes where they were begun.
 const TAKE_FOLDERS: &str = "take-folders.json";
-/// A new token each time the work in the folder is recovered: a SoundCraft that found the folder
+/// A new token each time the work in the folder is recovered: a MOGA Sonido that found the folder
 /// before stops offering it. The folder itself can stay, to be offered at a later start.
 const RECOVERED: &str = "recovered";
 /// [`RECOVERED`] while it is written.
@@ -2503,7 +2503,7 @@ struct DestinationNote {
 }
 
 impl DestinationNotes {
-    const CONTENTS: &'static [u8] = b"SoundCraft pending directory confirmation v1\n";
+    const CONTENTS: &'static [u8] = b"MOGA Sonido pending directory confirmation v1\n";
 
     fn marker(child: &Path) -> PathBuf {
         // The filesystem can return another case or Unicode spelling on retry.
@@ -2689,7 +2689,7 @@ impl Leftover {
         self.unanswered.as_ref()
     }
 
-    /// Another SoundCraft recovered, saved or discarded it since it was found: its session is no
+    /// Another MOGA Sonido recovered, saved or discarded it since it was found: its session is no
     /// longer there, or the folder that stays says so. When that can't be told, it counts as still
     /// there.
     pub fn gone(&self) -> bool {
@@ -2709,7 +2709,7 @@ impl Leftover {
         }
         let token = format!("{:016x}{:016x}", random(), random());
         if write_atomically(&self.dir.join(RECOVERED), token.as_bytes()).is_err() {
-            log::warn!("autosave: a recovery couldn't be marked, so another SoundCraft may still offer it");
+            log::warn!("autosave: a recovery couldn't be marked, so another MOGA Sonido may still offer it");
         }
     }
 
@@ -3257,7 +3257,7 @@ fn saved_since(file: &Path, time: SystemTime, len: Option<u64>) -> bool {
 /// before a later one couldn't be read) isn't repaired; when a later file of its take is taken,
 /// so is it, and it is returned with the files already placed: it only holds its place in the
 /// take, for the files after it to go where they were recorded. A take file the plan names that
-/// isn't a take SoundCraft recorded, in a folder it records into (for `e`, in its Media
+/// isn't a take MOGA Sonido recorded, in a folder it records into (for `e`, in its Media
 /// Folders), is left untouched and added to `skipped`, and ends its take there. So does a Media
 /// Folder that isn't available while its take's next part is looked for ([`next_part`]). For a
 /// Media Folder take, `keep_plan` says why a later recovery may still place it ([`why_kept`]); it
@@ -3352,7 +3352,7 @@ fn unfinished_takes(
 /// later: the Media Catalog is off, its folder is there but not one of `media` (the connected
 /// Media Folders in use), or its folder isn't connected. `None` when no later recovery can
 /// repair it: its folder is connected and listed, and the file is there but isn't usable (not a
-/// regular file, or not a take SoundCraft recorded, such as one cut short before its header was
+/// regular file, or not a take MOGA Sonido recorded, such as one cut short before its header was
 /// whole), so keeping the plan would only ask again at every launch.
 fn why_kept(e: &Engine, file: &Path, media: &[PathBuf], err: &std::io::Error) -> Option<PlanKept> {
     #[cfg(any(unix, windows))]
@@ -3532,10 +3532,10 @@ fn repair_take(path: &Path, file: &Path, folders: &[PathBuf], channels: usize, r
     }
     let folder = file.parent().and_then(|d| present(std::fs::canonicalize(d), "resolving the folder of a take"));
     if !folder.is_some_and(|d| folders.contains(&d)) {
-        return Err(refuse("not in a folder SoundCraft records into"));
+        return Err(refuse("not in a folder MOGA Sonido records into"));
     }
     // A WAV header holds no more channels than this: the plan is damaged.
-    let channels = u16::try_from(channels).map_err(|_| refuse("not a take SoundCraft recorded"))?;
+    let channels = u16::try_from(channels).map_err(|_| refuse("not a take MOGA Sonido recorded"))?;
     let header = |rate, frames| take_header(path, rate, channels, frames);
     let block = u64::from(channels.max(1)) * 4;
     // As long at any rate.
@@ -3549,7 +3549,7 @@ fn repair_take(path: &Path, file: &Path, folders: &[PathBuf], channels: usize, r
         Err(e) if e.kind() == std::io::ErrorKind::UnexpectedEof => None,
         Err(e) => return Err(e),
     };
-    let rate = rate.ok_or_else(|| refuse("not a take SoundCraft recorded"))?;
+    let rate = rate.ok_or_else(|| refuse("not a take MOGA Sonido recorded"))?;
     let audio = f.metadata()?.len().saturating_sub(expected.len() as u64);
     let frames = audio / block;
     rewrite_header(&mut f, &head, &header(rate, frames)?)?;
@@ -3695,7 +3695,7 @@ pub fn claim(left: &Leftover) -> Result<Claim> {
         c.selected = Some(left.clone());
         c
     });
-    claim.ok_or_else(|| EngineError::Io("this unsaved work is gone, or another SoundCraft is recovering it".into()))
+    claim.ok_or_else(|| EngineError::Io("this unsaved work is gone, or another MOGA Sonido is recovering it".into()))
 }
 
 impl Claim {
@@ -4031,7 +4031,7 @@ mod folder {
 }
 
 /// The autosave folder of a session confined to automation roots, in one of its write roots.
-pub const AGENT_FOLDER: &str = "SoundCraft Autosave";
+pub const AGENT_FOLDER: &str = "MOGA Sonido Autosave";
 
 /// Delete the [`AGENT_FOLDER`] `root` when nothing is in it; any other autosave folder stays.
 pub(crate) fn remove_if_unused(root: &Path) {
@@ -8303,7 +8303,7 @@ mod tests {
                 remove(d.join(RECORDING));
                 no_audio(d);
             }),
-            ("a file SoundCraft doesn't know", &|d| {
+            ("a file MOGA Sonido doesn't know", &|d| {
                 remove(d.join(SESSION));
                 remove(d.join(RECORDING));
                 no_audio(d);

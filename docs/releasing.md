@@ -1,18 +1,18 @@
-# Releasing SoundCraft
+# Releasing MOGA Sonido
 
 Every push to the `release` branch runs `.github/workflows/release.yml`. The workflow builds
 signed installers for macOS, Windows, Linux, FreeBSD and the web, then creates or updates a
-**draft** GitHub Release named `SoundCraft v<version>`. Nobody sees a draft until a maintainer
+**draft** GitHub Release named `MOGA Sonido v<version>`. Nobody sees a draft until a maintainer
 publishes it.
 
-This file describes how SoundCraft is released.
-User-facing names say **SoundCraft**. Files, binaries and ids stay lowercase
-(`soundcraft-<version>-<platform>-<arch>.<ext>`, `ai.storyteller.soundcraft`).
+This file describes how MOGA Sonido is released.
+User-facing names say **MOGA Sonido**. Files, binaries and ids stay lowercase
+(`soundcraft-<version>-<platform>-<arch>.<ext>`, `ec.moga.sonido`).
 
 ## Cutting a release
 
 1. **Bump the version** on `main`. The only place it lives is `[workspace.package] version` in
-   the root `Cargo.toml`; the app reads it from `CARGO_PKG_VERSION` (*About SoundCraft*,
+   the root `Cargo.toml`; the app reads it from `CARGO_PKG_VERSION` (*About MOGA Sonido*,
    `soundcraft --version`, `soundcraft-cli --version`).
 
    ```sh
@@ -23,7 +23,7 @@ User-facing names say **SoundCraft**. Files, binaries and ids stay lowercase
    Commit the change (`Cargo.toml` + `Cargo.lock`) through the normal review flow.
 2. **Merge `main` into `release`** (or fast-forward it) and push. The workflow starts by itself.
 3. **Wait for the draft.** After about 30 to 60 minutes (notarization and the FreeBSD VM are the
-   slow parts), the Releases page has a draft `SoundCraft v0.2.0`, tagged `v0.2.0` on the pushed
+   slow parts), the Releases page has a draft `MOGA Sonido v0.2.0`, tagged `v0.2.0` on the pushed
    commit, with every artifact and `SHA256SUMS.txt`. The notes are generated from the merged PRs.
 4. **Check it.** Download an installer or two and look at the job summaries. Any `::warning::`
    there means a signing secret was missing and that artifact is unsigned.
@@ -60,13 +60,13 @@ drafted.
 
 For macOS, `<arch>` is `aarch64` for Apple silicon, `x86_64` for Intel, or `universal` during the transition.
 
-The from-source Flatpak manifest (`packaging/linux/flatpak/ai.storyteller.soundcraft.yml`) is
+The from-source Flatpak manifest (`packaging/linux/flatpak/ec.moga.sonido.yml`) is
 kept ready for a Flathub submission; the release's `.flatpak` bundles come from
-`ai.storyteller.soundcraft.bundle.yml` (see Linux below).
+`ec.moga.sonido.bundle.yml` (see Linux below).
 
 ### Audio libraries
 
-SoundCraft plays and records through [cpal](https://github.com/RustAudio/cpal): CoreAudio on
+MOGA Sonido plays and records through [cpal](https://github.com/RustAudio/cpal): CoreAudio on
 macOS, WASAPI on Windows, ALSA on Linux, PulseAudio on FreeBSD, and WebAudio in the browser.
 
 - **Linux** builds need the ALSA headers (`libasound2-dev` and `pkg-config` on Ubuntu). The binary
@@ -77,19 +77,19 @@ macOS, WASAPI on Windows, ALSA on Linux, PulseAudio on FreeBSD, and WebAudio in 
   output device cannot open, the transport continues using its silent clock.
 - **Flatpak**: alsa-lib and its PulseAudio plugin come with the freedesktop runtime; the
   manifests grant `--socket=pulseaudio` (PipeWire's pulse server answers on it). No raw ALSA
-  devices and no JACK: SoundCraft doesn't use either.
+  devices and no JACK: MOGA Sonido doesn't use either.
 - **Web**: browsers start audio only after a user gesture, so the first click in the page may be
   needed before sound plays. The web build has no recording.
 
 ### macOS
 
 `packaging/macos/package.sh` builds `aarch64-apple-darwin` and `x86_64-apple-darwin` with
-`MACOSX_DEPLOYMENT_TARGET=11.0`, joins them with `lipo`, and assembles `SoundCraft.app`:
+`MACOSX_DEPLOYMENT_TARGET=11.0`, joins them with `lipo`, and assembles `MOGA Sonido.app`:
 
-- `Info.plist` is generated from `Info.plist.in`. The bundle id is `ai.storyteller.soundcraft`.
-  It declares the `.scraft` session type (`ai.storyteller.soundcraft.session`, MIME
+- `Info.plist` is generated from `Info.plist.in`. The bundle id is `ec.moga.sonido`.
+  It declares the `.scraft` session type (`ec.moga.sonido.session`, MIME
   `application/x-soundcraft-session`, role Editor, rank Owner) and lists WAV, AIFF/AIFC, FLAC,
-  MP3 and MIDI as Viewer/Alternate, so SoundCraft appears under *Open With* without taking over
+  MP3 and MIDI as Viewer/Alternate, so MOGA Sonido appears under *Open With* without taking over
   the default player. `NSMicrophoneUsageDescription` explains the recording prompt.
 - **Signing** goes inside-out with the hardened runtime and a secure timestamp. The executable is
   signed first, then the bundle. There's no `--deep` on the final signature. `entitlements.plist`
@@ -103,7 +103,7 @@ macOS, WASAPI on Windows, ALSA on Linux, PulseAudio on FreeBSD, and WebAudio in 
   ticket is stapled to the app. The app goes on a DMG (`hdiutil`, with an `Applications` link).
   The DMG is signed, notarized and stapled too.
   Its Finder window (background, icon size and positions) comes from
-  [`packaging/macos/dmg/`](../packaging/macos/dmg/README.md), and its volume is named `SoundCraft`
+  [`packaging/macos/dmg/`](../packaging/macos/dmg/README.md), and its volume is named `MOGA Sonido`
   without the version, which the window's background needs; the DMG file name keeps the version.
 - **CLI:** the universal `soundcraft-cli` is signed with the hardened runtime, zipped and
   notarized.
@@ -128,9 +128,9 @@ nor the portable zip needs the Visual C++ redistributable.
 - The script checks both PE headers: the machine type matches `-Arch`, `soundcraft.exe` is a GUI
   app (no console window) and `soundcraft-cli.exe` a console app.
 - `soundcraft.wxs` (WiX v5) is a dual-scope package (per-user by default into
-  `%LOCALAPPDATA%\Programs\ArtCraft\SoundCraft`, per-machine into `Program Files\ArtCraft\SoundCraft` (`Program Files (x86)` for the 32-bit build),
+  `%LOCALAPPDATA%\Programs\ArtCraft\MOGA Sonido`, per-machine into `Program Files\ArtCraft\MOGA Sonido` (`Program Files (x86)` for the 32-bit build),
   see `packaging/windows/INSTALLATION.md`) with an advertised Start
-  Menu shortcut. SoundCraft becomes the default app for `.scraft` and is listed under *Open with*
+  Menu shortcut. MOGA Sonido becomes the default app for `.scraft` and is listed under *Open with*
   for `.wav`, `.aif`, `.aiff`, `.flac`, `.mp3`, `.mid` and `.midi`. It also registers App Paths
   (Win+R `soundcraft`). The MSI version is the numeric `X.Y.Z`; same-version upgrades let release
   candidates replace each other. The upgrade code `EE53D3E5-D0AE-40F9-808D-9417FDEBF61A` is fixed
@@ -145,7 +145,7 @@ Locally on Windows: `dotnet tool install -g wix --version 5.0.2`, then
 ### Linux
 
 `packaging/linux/package.sh` stages one FHS tree and makes every format from it: both binaries,
-`ai.storyteller.soundcraft.desktop` (with `MimeType=` for sessions, WAV, AIFF, FLAC, MP3 and
+`ec.moga.sonido.desktop` (with `MimeType=` for sessions, WAV, AIFF, FLAC, MP3 and
 MIDI), hicolor icons from 16 px to 512 px plus a scalable SVG, AppStream metainfo, and a
 shared-mime-info file declaring `application/x-soundcraft-session` (`*.scraft`), and
 `soundcraft-cli`'s man pages and bash, zsh and fish completions. The `man-and-completions` example,
@@ -163,7 +163,7 @@ Debian's zsh reads instead.
   `postinst.sh` hook refreshes the desktop, MIME and icon caches.
 - **.tar.gz** for people who manage their own `/opt` or `~/.local`.
 - **Flatpak**: the `flatpak` job runs `packaging/linux/flatpak-bundle.sh` on the Linux job's
-  tarball (no Rust build) with `flatpak/ai.storyteller.soundcraft.bundle.yml`, then installs the
+  tarball (no Rust build) with `flatpak/ec.moga.sonido.bundle.yml`, then installs the
   bundle and runs `soundcraft-cli --version` in the sandbox. A release build signs the bundle's
   commit with the ArtCraft Linux release key and embeds the public key. Whoever makes a bundle
   chooses the key inside it, so check every bundle you install by hand against the release key,
@@ -172,10 +172,10 @@ Debian's zsh reads instead.
   1. Download the ArtCraft Linux release key from <https://getartcraft.com/keys/artcraft.asc>.
   2. Run `gpg --show-keys artcraft.asc` and check that the primary fingerprint is
      `2B76741B414AAD6CD33E631213A005C0B9D7C3ED`. If it isn't, stop.
-  3. Only if `ai.storyteller.soundcraft` is already installed from an earlier, unsigned bundle:
+  3. Only if `ec.moga.sonido` is already installed from an earlier, unsigned bundle:
      turn on verification with that key for the installation's origin, **before** installing the
      first signed bundle over it:
-     `flatpak remote-modify --user --gpg-verify --gpg-import=artcraft.asc "$(flatpak info --user --show-origin ai.storyteller.soundcraft)"`.
+     `flatpak remote-modify --user --gpg-verify --gpg-import=artcraft.asc "$(flatpak info --user --show-origin ec.moga.sonido)"`.
      Such an origin keeps signature verification off, even when a signed bundle is installed over
      it. Enabling it after that upgrade is not enough, because the upgrade itself was not verified.
   4. Install the bundle, checked against the same key:
@@ -187,13 +187,13 @@ Debian's zsh reads instead.
   signed can't be checked or installed this way. For a system-wide installation, use `--system`
   instead of `--user` in each command.
 
-  Before installing a prerelease bundle, check where an installed SoundCraft came from
-  (`flatpak info --user --show-origin ai.storyteller.soundcraft`). If it is the shared ArtCraft
+  Before installing a prerelease bundle, check where an installed MOGA Sonido came from
+  (`flatpak info --user --show-origin ec.moga.sonido`). If it is the shared ArtCraft
   remote (`artcraft-oci`, or the name you gave it), first run
-  `flatpak uninstall --user ai.storyteller.soundcraft`, without `--delete-data` so your data
+  `flatpak uninstall --user ec.moga.sonido`, without `--delete-data` so your data
   stays. The prerelease then gets its own origin. Installed over the shared one, it would empty
   that remote's address, and no ArtCraft app would update from it any more. A Nightly bundle is a
-  prerelease too; its app ID is `ai.storyteller.soundcraft.nightly`.
+  prerelease too; its app ID is `ec.moga.sonido.nightly`.
 
   A stable bundle's origin updates from the ArtCraft OCI repository, but a signed one only when
   the `release` environment variable `LINUX_OCI_SIGNATURES_READY` is `1` (set it once the
@@ -205,14 +205,14 @@ Debian's zsh reads instead.
   it by hand. The lookaside
   needs Flatpak 1.18 or newer (older releases such as Ubuntu 24.04's 1.14 don't accept the option;
   upgrade Flatpak first):
-  `flatpak remote-modify --user --signature-lookaside=https://getartcraft.com/oci-signatures "$(flatpak info --user --show-origin ai.storyteller.soundcraft)"`.
+  `flatpak remote-modify --user --signature-lookaside=https://getartcraft.com/oci-signatures "$(flatpak info --user --show-origin ec.moga.sonido)"`.
 
   Both manifests use the freedesktop
   25.08 runtime with Wayland/X11, `dri`, PulseAudio and `xdg-music`; other files go through the
   portals. For the VST3 and CLAP hosts they grant `~/.vst3` and `~/.clap` read-only and mount
   Flathub's `org.freedesktop.LinuxAudio.Plugins` extensions (pointed to by `VST3_PATH` and
   `CLAP_PATH`); system plugin folders aren't visible in the sandbox.
-  `ai.storyteller.soundcraft.yml` builds from source for Flathub and needs vendored crates
+  `ec.moga.sonido.yml` builds from source for Flathub and needs vendored crates
   (`cargo-sources.json` from `flatpak-cargo-generator.py`); the commands are in its header.
 
 Binaries are built on Ubuntu 22.04 and need **glibc ≥ 2.35**. X11, Wayland, xkbcommon, Vulkan
@@ -263,7 +263,7 @@ are written with `umask 077` and deleted in `always()`/`finally` steps.
 ## Icons
 
 `assets/app-icon/icon.svg` is the canonical icon: a **placeholder** singing nightingale, drawn as
-original SVG in the three-colour icon palette (ink, paper, SoundCraft teal `#14a9c4`); see
+original SVG in the three-colour icon palette (ink, paper, MOGA Sonido teal `#14a9c4`); see
 `assets/app-icon/README.md`. `packaging/icons.sh` regenerates the 1024 px PNG, the macOS 512 px
 window icon, the `.icns`, the `.ico` (packed by `cargo xtask ico`) and the hicolor PNGs from it.
 It needs `resvg`, plus `iconutil` on macOS. The outputs are committed, so packaging never needs

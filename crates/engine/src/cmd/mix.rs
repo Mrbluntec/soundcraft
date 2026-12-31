@@ -1170,7 +1170,7 @@ impl<'a> ParameterValueResolver<'a> {
 
     /// Display text at min, default and max: the live instance when it is this plugin, otherwise
     /// the plugin's own text when a temporary instance already exists or this failure is allowed
-    /// to create one, otherwise SoundCraft's formatting.
+    /// to create one, otherwise MOGA Sonido's formatting.
     fn examples(&mut self, param: &soundcraft_dsp::ParamInfo, allow_instance: bool) -> String {
         let min = param.min;
         let default = param.default;

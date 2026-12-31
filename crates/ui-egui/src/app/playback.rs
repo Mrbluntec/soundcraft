@@ -18,7 +18,7 @@ pub(super) fn take_unread() -> &'static str {
 
 /// What the notice says next, once the plan of the take is on disk.
 pub(super) fn take_waits() -> &'static str {
-    crate::localization::text("It is waiting to be placed: reconnect the folder, then quit SoundCraft and open it again to recover the take.")
+    crate::localization::text("It is waiting to be placed: reconnect the folder, then quit MOGA Sonido and open it again to recover the take.")
 }
 
 /// Whether another automation-write pass is due: the transport moved at least
@@ -608,7 +608,7 @@ impl SoundApp {
             let how = match self.take_unsaved.then(|| self.save_waiting_take_plan()) {
                 Some(Err(fix)) => fix,
                 _ => crate::localization::text(
-                    "Reconnect the folder, then quit SoundCraft and open it again to recover that take before recording another.",
+                    "Reconnect the folder, then quit MOGA Sonido and open it again to recover that take before recording another.",
                 )
                 .into(),
             };
@@ -982,7 +982,7 @@ impl SoundApp {
         if let Some(dir) = &self.fallback_take_dir {
             return Ok(dir.clone());
         }
-        let dir = soundcraft_engine::autosave::create_unique_folder(&std::env::temp_dir(), "SoundCraft")
+        let dir = soundcraft_engine::autosave::create_unique_folder(&std::env::temp_dir(), "MOGA Sonido")
             .map_err(|e| format!("temporary take folder: {e}"))?;
         self.fallback_take_dir = Some(dir.clone());
         Ok(dir)
@@ -3248,7 +3248,7 @@ mod tests {
         stop_an_unread_take_then_relaunch(false, false);
     }
 
-    /// The same after Stop and then SoundCraft's own Quit, which lets unsaved edits go: the plan
+    /// The same after Stop and then MOGA Sonido's own Quit, which lets unsaved edits go: the plan
     /// of the unread take isn't an edit and stays for the next launch.
     #[test]
     fn a_media_folder_take_stop_cant_read_outlives_quit() {
@@ -3748,7 +3748,7 @@ mod tests {
 
     /// A take whose file is gone while another take of the recording is in the same Media Folder was
     /// deleted: Stop keeps no plan for it, doesn't say it is waiting or tell to quit and open
-    /// SoundCraft again. Any other file in the folder doesn't show that: it can be what a drive that
+    /// MOGA Sonido again. Any other file in the folder doesn't show that: it can be what a drive that
     /// is away left at its path, so the plan stays.
     #[test]
     fn stop_gives_up_a_missing_take_only_beside_another_take_of_the_recording() {
@@ -4042,7 +4042,7 @@ mod tests {
     }
 
     /// A device lost while recording a take Stop couldn't read says how to get the device back
-    /// when quitting and opening SoundCraft again, which reopens the devices as well, isn't what
+    /// when quitting and opening MOGA Sonido again, which reopens the devices as well, isn't what
     /// recovers the take: with no autosave folder, or an autosave that can't be written.
     #[test]
     fn a_device_lost_while_recording_says_how_to_reconnect_it_unless_a_relaunch_recovers_the_take() {

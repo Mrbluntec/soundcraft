@@ -1,5 +1,5 @@
 //! Record Safe: a track that nothing may record-enable. It is kept with the session's flags, by
-//! track, so an older SoundCraft opens the session as before.
+//! track, so an older MOGA Sonido opens the session as before.
 
 use soundcraft_model::{Session, TrackId};
 
