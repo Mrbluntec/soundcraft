@@ -29,8 +29,11 @@ use crate::{Backend, Headless, Remote};
 
 /// The id the ArtCraft Launcher's app list names MOGA Sonido by (its catalog id).
 pub const LAUNCHER_APP_ID: &str = "soundcraft";
-/// The app's name in messages and its default agent folder (`Documents/ArtCraft/Agents/MOGA Sonido`).
+/// The app's name in messages.
 pub const APP_NAME: &str = "MOGA Sonido";
+/// The app's default agent folder in `Documents/ArtCraft/Agents`. `default_folder` takes only plain ASCII
+/// names, so this can't be the name people read.
+pub const AGENT_FOLDER_NAME: &str = "MOGA-Sonido";
 /// The desktop app's file name beside the CLI (without `.exe`).
 pub const APP_EXE: &str = "soundcraft";
 /// The agent settings in the settings folder: `{"controlPort", "readRoot", "writeRoot",
@@ -211,7 +214,7 @@ impl LiveConfig {
             launch: None,
             launch_timeout: shared::LAUNCH_TIMEOUT,
             allowed: allowed_now,
-            default_folder: shared::default_folder(APP_NAME),
+            default_folder: shared::default_folder(AGENT_FOLDER_NAME),
             headless,
         }
     }

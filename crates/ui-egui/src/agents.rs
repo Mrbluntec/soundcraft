@@ -7,7 +7,7 @@
 //! framework's (`craft_automation::agents::AgentSwitch` and `AgentLink`). MOGA Sonido supplies its
 //! agent settings (saved by the desktop app, [`SETTINGS_COMMAND`]), runs the requests that arrive
 //! through its own control methods ([`crate::control`]), and keeps them inside the agent folders:
-//! the folders set on the AI Agents page of Preferences, or `Documents/ArtCraft/Agents/MOGA Sonido`
+//! the folders set on the AI Agents page of Preferences, or `Documents/ArtCraft/Agents/MOGA-Sonido`
 //! for an empty one ([`AgentScope`], made by the desktop app with the same folder checks a
 //! headless agent session runs under).
 
@@ -23,6 +23,9 @@ use soundcraft_engine::file_access::RootError;
 
 use crate::control::{AgentScope, ControlRequest};
 
+/// The app's default agent folder in `Documents/ArtCraft/Agents`. `default_folder` takes only plain ASCII
+/// names, so this can't be the name people read.
+pub const AGENT_FOLDER_NAME: &str = "MOGA-Sonido";
 /// The UI command the AI Agents page runs to change the agent settings.
 pub const SETTINGS_COMMAND: &str = "ui.agent_settings";
 
@@ -75,7 +78,7 @@ impl Agents {
             scope_for,
             channel: None,
             scope: None,
-            default_folder: craft_control::agents::default_folder("MOGA Sonido"),
+            default_folder: craft_control::agents::default_folder(AGENT_FOLDER_NAME),
         }
     }
 
@@ -208,6 +211,13 @@ mod tests {
     use craft_control::agents::CONNECTION_FILE;
     use soundcraft_engine::file_access::AutomationRoots;
     use std::path::Path;
+
+    /// The default folder resolves: an app name with a space or an accent gives none, and agents would be refused.
+    #[test]
+    fn agents_have_a_default_folder() {
+        let folder = craft_control::agents::default_folder(AGENT_FOLDER_NAME).expect("a default agent folder");
+        assert!(folder.ends_with("ArtCraft/Agents/MOGA-Sonido"), "{}", folder.display());
+    }
 
     /// A fresh, empty folder for one test.
     fn folder(tag: &str) -> PathBuf {

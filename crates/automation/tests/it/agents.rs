@@ -289,3 +289,11 @@ fn a_damaged_settings_file_lets_no_agent_in() {
     }
     let _ = std::fs::remove_dir_all(dir);
 }
+
+/// The default folder resolves: an app name with a space or an accent gives none, and agents would be refused.
+#[test]
+fn agents_have_a_default_folder() {
+    let folder =
+        LiveConfig::new("settings".into(), Box::new(|| Ok(Headless::new(Engine::default())))).default_folder.expect("a default agent folder");
+    assert!(folder.ends_with("ArtCraft/Agents/MOGA-Sonido"), "{}", folder.display());
+}

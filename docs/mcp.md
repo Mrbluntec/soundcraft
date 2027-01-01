@@ -52,7 +52,7 @@ window after letting agents in.
 
 In the window an agent's files stay inside the agent folders: the folders saved in `agents.json`
 (`readRoot`, `writeRoot`; shown on *Settings › AI Agents* where the suite's `AI-MCP` flag is
-on), or `Documents/ArtCraft/Agents/MOGA Sonido` for one left empty. Every file a command reads or
+on), or `Documents/ArtCraft/Agents/MOGA-Sonido` for one left empty. Every file a command reads or
 writes, what its queued input runs and a screenshot path go through the same checks as the
 automation roots [below](#confining-file-access), and nothing is written in MOGA Sonido's settings
 folder. An agent can't change the agent settings or the person's keyboard shortcuts (nor by input it
