@@ -8,6 +8,10 @@
 /// prompt shows both, and an AppImage's menu entry gets the icon.
 #[cfg(not(target_arch = "wasm32"))]
 pub const UPDATE_APP: craft_update::app::App = craft_update::app::App {
+    name: "MOGA Sonido",
+    repo: "Mrbluntec/soundcraft",
+    developer: "MOGA",
+    bundle_id_override: Some("ec.moga.sonido"),
     icon_png: Some(include_bytes!("../../../assets/app-icon/hicolor/128x128/apps/ec.moga.sonido.png")),
     accent: Some([0x1f, 0xa5, 0xc9]),
     ..craft_update::suite::SOUNDCRAFT
