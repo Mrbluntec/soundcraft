@@ -3690,8 +3690,18 @@ pub struct Claim {
 
 /// Take `left` for as long as the claim lives; an error when it is gone or taken.
 pub fn claim(left: &Leftover) -> Result<Claim> {
+    // A program this process is just starting holds a copy of its locks until it runs, also of one let go meanwhile,
+    // such as the one `leftovers` looked with: wait that out, but not for another MOGA Sonido that keeps it.
+    let start = Instant::now();
+    let taken = loop {
+        let taken = Claim::take(&left.dir);
+        if taken.is_some() || !left.dir.is_dir() || start.elapsed() >= Duration::from_millis(250) {
+            break taken;
+        }
+        std::thread::sleep(Duration::from_millis(2));
+    };
     // (`Claim::discard` deletes the session first)
-    let claim = Claim::take(&left.dir).filter(|_| left.location().join(SESSION).is_file()).map(|mut c| {
+    let claim = taken.filter(|_| left.location().join(SESSION).is_file()).map(|mut c| {
         c.selected = Some(left.clone());
         c
     });
@@ -4706,6 +4716,27 @@ mod tests {
         saver.close(false);
         saver.flush().unwrap();
         assert_eq!(std::fs::read_dir(root).unwrap().count(), 0);
+    }
+
+    #[test]
+    fn a_lock_held_for_a_moment_does_not_refuse_a_recovery() {
+        let dir = Gone(folder("held-briefly"));
+        let root = dir.0.join("Autosave");
+        let e = Engine::default();
+        let mut saver = Autosave::create(&root, "Song").unwrap();
+        saver.write(e.session(), None, None).unwrap();
+        drop(saver);
+        let left = leftovers(&root).remove(0);
+        let held = Claim::take(&left.dir).unwrap();
+        std::thread::scope(|scope| {
+            scope.spawn(move || {
+                std::thread::sleep(Duration::from_millis(40));
+                drop(held);
+            });
+            assert!(claim(&left).is_ok(), "it waits for a lock that is let go soon");
+        });
+        let _held = claim(&left).unwrap();
+        assert!(claim(&left).is_err(), "one that is kept still refuses");
     }
 
     // Simulating this outage requires renaming a directory with an open lock file.

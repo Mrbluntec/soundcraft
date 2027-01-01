@@ -29,7 +29,7 @@ pub fn session_bundle(session: &Session) -> Result<(Vec<u8>, Session)> {
 /// [`session_bundle`], refused when it would hold more than `limits` allows.
 fn session_bundle_within(session: &Session, limits: BundleLimits) -> Result<(Vec<u8>, Session)> {
     let shared = craft_scraft_format::BundleLimits { entries: limits.entries, bytes: limits.bytes, session_bytes: session_limit() };
-    craft_scraft_format::write_bundle(session, shared).map_err(|error| EngineError::Io(error.to_string()))
+    craft_scraft_format::write_bundle(session, shared).map_err(|error| EngineError::Io(super::session_message(error)))
 }
 
 /// Save as a bundle named after `path`'s file name, delivered through the host ([`write_file`]).
@@ -58,7 +58,7 @@ pub fn open_session_bytes(e: &mut Engine, name: &str, bytes: &[u8]) -> Result<Ve
     } else {
         (super::session_bytes_text(name, bytes)?, std::collections::HashMap::new())
     };
-    let mut s = Session::from_json(&text).map_err(|err| EngineError::Io(format!("{name}: {err}")))?;
+    let mut s = Session::from_json(&text).map_err(|err| EngineError::Io(format!("{name}: {}", super::session_message(err))))?;
     let mut missing = Vec::new();
     // Several sources may share one file (native sessions do): decode each path once and share the result.
     let mut decoded: std::collections::HashMap<String, Option<Arc<SourceAudio>>> = std::collections::HashMap::new();

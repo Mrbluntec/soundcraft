@@ -89,7 +89,7 @@ fn templates(folder: &std::path::Path) -> crate::Result<Vec<Value>> {
 /// What the template at `path` starts, as [`templates`] lists it.
 fn template_summary(name: String, path: String) -> Value {
     let read = crate::io::read_session_text(&path)
-        .and_then(|text| soundcraft_model::Session::from_json(&text).map_err(|err| crate::EngineError::Io(err.to_string())));
+        .and_then(|text| soundcraft_model::Session::from_json(&text).map_err(|err| crate::EngineError::Io(crate::io::session_message(err))));
     let s = match read {
         Ok(s) => s,
         Err(err) => return json!({"path": path, "name": name, "error": err.to_string()}),

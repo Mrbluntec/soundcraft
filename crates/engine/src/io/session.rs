@@ -644,7 +644,7 @@ pub(super) fn load_session(
 ) -> Result<LoadedSession> {
     let text = read_session_text(path)?;
     let seen = blake3::hash(text.as_bytes());
-    let mut s = Session::from_json(&text).map_err(|err| EngineError::Io(err.to_string()))?;
+    let mut s = Session::from_json(&text).map_err(|err| EngineError::Io(crate::io::session_message(err)))?;
     let mut missing = Vec::new();
     let samples: std::collections::HashSet<_> = s.tracks.iter().flat_map(crate::plugin_sources).collect();
     reader.rate = s.sample_rate.hz();
@@ -976,6 +976,22 @@ mod save_tests {
         assert_eq!(e.session().tracks.len(), crate::demo::demo_engine().session().tracks.len());
         let err = e.execute("file.import_session_data", &json!({"path": path.to_string_lossy()})).unwrap_err().to_string();
         assert!(err.contains("too large to open"), "{err}");
+    }
+
+    /// The shared session format names the program SoundCraft; what the person reads says MOGA Sonido, and a folder
+    /// called SoundCraft keeps its name.
+    #[test]
+    fn a_refused_session_names_this_program() {
+        let dir = Scratch::new("SoundCraft-refused");
+        for (file, bytes) in [("Text.scraft", b"no session".as_slice()), ("Bytes.scraft", b"\xff\xfe".as_slice())] {
+            let path = dir.0.join(file);
+            std::fs::write(&path, bytes).unwrap();
+            let err = open_session(&mut crate::demo::demo_engine(), &path).unwrap_err().to_string();
+            assert!(err.contains("not a MOGA Sonido session"), "{err}");
+        }
+        let newer = soundcraft_model::SessionError::Version(99);
+        assert_eq!(crate::io::session_message(newer), "session file version 99 is newer than this MOGA Sonido supports");
+        assert_eq!(crate::io::session_message("/home/a/SoundCraft/x.scraft: no"), "/home/a/SoundCraft/x.scraft: no");
     }
 
     #[test]

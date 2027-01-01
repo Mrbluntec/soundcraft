@@ -602,7 +602,7 @@ fn keep_used_media(s: &mut Session) {
 fn template_session(path: &str, rate: Option<SampleRate>) -> Result<Session> {
     let refused = |why: String| bad("session.new", format!("cannot use the template: {why}"));
     let text = crate::io::read_session_text(path).map_err(|err| refused(err.to_string()))?;
-    let mut s = Session::from_json(&text).map_err(|err| refused(format!("{path}: {err}")))?;
+    let mut s = Session::from_json(&text).map_err(|err| refused(format!("{path}: {}", crate::io::session_message(err))))?;
     if let Some(rate) = rate
         && rate != s.sample_rate
     {

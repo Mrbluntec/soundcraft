@@ -215,7 +215,7 @@ fn an_instrument_menu_searches_as_soon_as_it_opens() {
 #[test]
 fn an_insert_search_on_an_instrument_track_picks_one_row() {
     install_clap_fixture();
-    let query = "soundcraft tests";
+    let query = "moga sonido tests";
     let rows = search_rows(query);
     let hosted_instrument = rows.iter().position(|r| r.id == "clap:org.soundcraft.test.synth").expect("the fixture instrument is a row");
     let first_effect = rows.iter().position(|r| !r.instrument).expect("the query matches fixture effects");
@@ -250,7 +250,7 @@ fn a_favorite_effect_leads_a_mixed_insert_search() {
     engine.execute("plugins.set_favorite", &json!({"plugin": gain, "value": true})).unwrap();
     let mut h = harness(engine);
     open_quick(&mut h, "Insert A for Keys");
-    type_text(&mut h, "soundcraft tests");
+    type_text(&mut h, "moga sonido tests");
     press(&mut h, Key::Enter);
     let track = &h.state().engine.session().tracks[0];
     assert_eq!(track.mixer.inserts[0].as_ref().map(|i| i.plugin.as_str()), Some(gain));

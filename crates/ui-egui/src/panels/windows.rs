@@ -1060,7 +1060,8 @@ fn disk_cache_row(app: &mut SoundApp, ui: &mut egui::Ui) {
         match app.run("setup.disk_cache", json!({"limit_mb": limit})) {
             Ok(r) => {
                 if r["saved"] != true {
-                    app.ui.status = crate::localization::text("The memory limit applies until MOGA Sonido closes. It could not be saved.").to_string();
+                    app.ui.status =
+                        crate::localization::text("The memory limit applies until MOGA Sonido closes. It could not be saved.").to_string();
                 }
             }
             Err(e) => app.ui.status = e,

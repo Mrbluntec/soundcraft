@@ -370,6 +370,11 @@ pub fn definitions(system_fonts: bool) -> FontDefinitions {
     if let Some(symbols) = load(SYMBOLS, "", None, system_fonts) {
         add_fallback(&mut fonts, "system-symbols", symbols);
     }
+    // The ▲ and ▼ of a sorted list's header: a desktop whose sans-serif is Noto Sans has them in neither of its faces.
+    #[cfg(any(target_os = "linux", target_os = "freebsd"))]
+    if system_fonts && let Some(symbols) = load_from_fontconfig("sans-serif:charset=25b2 25bc", None, Some(0x25B2)) {
+        add_fallback(&mut fonts, "system-symbols", symbols);
+    }
     lead_with_app_faces(&mut fonts, MONO_FACE);
     fonts
 }
@@ -417,6 +422,24 @@ mod tests {
         }
         // Face 0 of the Noto Sans CJK collection is Japanese; the Simplified-Chinese face is 2.
         assert!(HAN.iter().filter(|(p, _)| p.ends_with("NotoSansCJK-Regular.ttc")).all(|(_, i)| *i == 2));
+    }
+
+    /// The sort arrows draw in the bold family, where the headers of the plug-in manager and the workspace put them, also
+    /// when the desktop's sans-serif face lacks them (Noto Sans does).
+    #[cfg(target_os = "linux")]
+    #[test]
+    fn sort_arrows_draw_in_every_family_when_the_system_has_them() {
+        if load_from_fontconfig("sans-serif:charset=25b2 25bc", None, Some(0x25B2)).is_none() {
+            return;
+        }
+        let ctx = egui::Context::default();
+        ctx.set_fonts(definitions(true));
+        let mut output = ctx.run_ui(egui::RawInput::default(), |_| {});
+        output.textures_delta.clear();
+        for family in [FontFamily::Proportional, FontFamily::Monospace, FontFamily::Name("bold".into())] {
+            let font = egui::FontId::new(13.0, family.clone());
+            assert!(ctx.fonts_mut(|f| f.has_glyphs(&font, "▲▼")), "{family:?}");
+        }
     }
 
     /// The macOS collections list Traditional faces first and PingFang may be an on-demand asset,

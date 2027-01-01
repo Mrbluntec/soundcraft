@@ -925,7 +925,7 @@ fn import_session_data_here(e: &mut Engine, p: &Value) -> Result<Value> {
     let id = "file.import_session_data";
     let path = str_param(p, "path").filter(|x| !x.trim().is_empty()).ok_or_else(|| bad(id, "`path` required"))?.to_string();
     let text_v = crate::io::read_session_text(&path)?;
-    let mut other = Session::from_json(&text_v).map_err(|err| EngineError::Io(format!("{path}: {err}")))?;
+    let mut other = Session::from_json(&text_v).map_err(|err| EngineError::Io(format!("{path}: {}", crate::io::session_message(err))))?;
     crate::no_input::upgrade_legacy_inputs(&mut other);
     crate::upgrade_legacy_mod_delays(&mut other);
     let names = list_param(p, id, "tracks", "track names")?;
