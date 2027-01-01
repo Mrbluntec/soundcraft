@@ -2,7 +2,7 @@
 
 use serde_json::{Value, json};
 use soundcraft_engine::Engine;
-use soundcraft_engine::autosave::{self, AGENT_FOLDER, Autosaver, leftovers};
+use soundcraft_engine::autosave::{self, AGENT_FOLDER, AGENT_FOLDER_BEFORE, Autosaver, leftovers};
 use soundcraft_engine::file_access::{AutomationRoots, confine};
 use soundcraft_engine::recovery::{self, Keeper};
 use std::path::{Path, PathBuf};
@@ -478,6 +478,28 @@ fn saving_leaves_no_autosave_folder_in_an_agents_write_root() {
             !work.join(AGENT_FOLDER).exists()
         });
         assert!(gone, "while the session is still open");
+    });
+    drop(e);
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+/// Work an agent left before the app was renamed is still found, and its folder goes once it is empty.
+#[test]
+fn work_left_in_the_agent_folder_before_the_rename_is_found() {
+    let dir = folder("renamed");
+    let work = dir.join("work");
+    std::fs::create_dir_all(&work).unwrap();
+    let mut before = Engine::default();
+    before.execute("track.new", &json!({"name": "Vocal"})).unwrap();
+    let w = Autosaver::new(work.join(AGENT_FOLDER_BEFORE));
+    w.write(before.session_arc(), None, None);
+    drop(w);
+    let mut e = session(&dir);
+    confine(AutomationRoots::new(&[&work], &[&work]).unwrap().as_ref(), || {
+        let left = found(&mut e);
+        assert_eq!(left.len(), 1, "{left:?}");
+        run(&mut e, "session.recovery.discard", json!({"dir": left[0]["dir"]}));
+        assert!(found(&mut e).is_empty());
     });
     drop(e);
     let _ = std::fs::remove_dir_all(&dir);

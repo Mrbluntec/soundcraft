@@ -2,7 +2,7 @@
 //! [`Autosaver`] and recovery question, `soundcraft-cli mcp` this one. The `session.recovery.*`
 //! commands work with both, on the same folders.
 
-use crate::autosave::{self, AGENT_FOLDER, Autosaver, Leftover, PlanKept};
+use crate::autosave::{self, AGENT_FOLDER, AGENT_FOLDER_BEFORE, Autosaver, Leftover, PlanKept};
 use crate::cmd::{bad, flag_param, str_param};
 use crate::file_access::{self, Access};
 use crate::model::Session;
@@ -260,7 +260,12 @@ struct Found {
 /// Look for unsaved work. Nothing is deleted.
 fn found(e: &Engine) -> Found {
     let mut found = Found::default();
-    for folder in folders(e) {
+    let mut folders = folders(e);
+    // (work an agent left before the app was renamed)
+    if let Some(roots) = confined() {
+        folders.extend(roots.write_folders().map(|f| f.join(AGENT_FOLDER_BEFORE)));
+    }
+    for folder in folders {
         match autosave::find(&folder) {
             Ok(work) => {
                 found.work.extend(work);

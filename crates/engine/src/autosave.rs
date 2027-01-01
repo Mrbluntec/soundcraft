@@ -2504,6 +2504,8 @@ struct DestinationNote {
 
 impl DestinationNotes {
     const CONTENTS: &'static [u8] = b"MOGA Sonido pending directory confirmation v1\n";
+    /// The contents the app gave a note before it was renamed.
+    const CONTENTS_BEFORE: &'static [u8] = b"SoundCraft pending directory confirmation v1\n";
 
     fn marker(child: &Path) -> PathBuf {
         // The filesystem can return another case or Unicode spelling on retry.
@@ -2515,11 +2517,12 @@ impl DestinationNotes {
 
     fn identify(path: &Path) -> Option<DestinationNote> {
         use std::io::Read;
-        marker_file(path.parent()?, path.file_name()?.to_str()?, Self::CONTENTS.len() as u64).then_some(())?;
+        let (folder, name) = (path.parent()?, path.file_name()?.to_str()?);
+        let contents = [Self::CONTENTS, Self::CONTENTS_BEFORE].into_iter().find(|c| marker_file(folder, name, c.len() as u64))?;
         let mut file = open_plain(path)?;
-        let mut bytes = [0; Self::CONTENTS.len()];
+        let mut bytes = vec![0; contents.len()];
         file.read_exact(&mut bytes).ok()?;
-        (bytes == Self::CONTENTS).then_some(())?;
+        (bytes == contents).then_some(())?;
         Some(DestinationNote {
             path: path.to_owned(),
             #[cfg(any(unix, windows))]
@@ -2597,6 +2600,18 @@ fn an_interrupted_destination_note_still_requires_confirmation_but_does_not_bloc
     assert_eq!(parents, std::slice::from_ref(&base));
     notes.confirmed();
     assert!(std::fs::read(&note).unwrap().is_empty());
+}
+
+#[test]
+fn a_note_from_before_the_rename_is_recognized_and_removed() {
+    let root = tempfile::tempdir().unwrap();
+    let base = root.path().canonicalize().unwrap();
+    let missing = Path::new("New");
+    let note = DestinationNotes::marker(&base.join(missing));
+    write_synced(&note, DestinationNotes::CONTENTS_BEFORE).unwrap();
+    let notes = DestinationNotes::prepare(&base, missing, false, &mut Vec::new(), history::sync).unwrap();
+    notes.confirmed();
+    assert!(!note.exists());
 }
 
 #[cfg(any(unix, windows))]
@@ -4042,10 +4057,12 @@ mod folder {
 
 /// The autosave folder of a session confined to automation roots, in one of its write roots.
 pub const AGENT_FOLDER: &str = "MOGA Sonido Autosave";
+/// The [`AGENT_FOLDER`] of the app before it was renamed: work left in it can still be recovered.
+pub const AGENT_FOLDER_BEFORE: &str = "SoundCraft Autosave";
 
 /// Delete the [`AGENT_FOLDER`] `root` when nothing is in it; any other autosave folder stays.
 pub(crate) fn remove_if_unused(root: &Path) {
-    if root.file_name().is_some_and(|n| n == AGENT_FOLDER) {
+    if root.file_name().is_some_and(|n| n == AGENT_FOLDER || n == AGENT_FOLDER_BEFORE) {
         // (fails, as it should, while anything is in it)
         let _ = std::fs::remove_dir(root);
     }
